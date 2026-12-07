@@ -1,6 +1,6 @@
 {
   "runId": "47776051228",
-  "updatedAt": "2026-12-07T07:57:40.097Z",
-  "status": "initializing",
-  "message": "WhatsApp istemcisi başlatılıyor..."
+  "updatedAt": "2026-12-07T07:57:54.430Z",
+  "status": "authenticated",
+  "message": "WhatsApp oturumu doğrulandı."
 }

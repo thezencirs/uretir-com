@@ -1,13 +1,6 @@
 {
-  "runId": "47681298051",
-  "updatedAt": "2026-12-06T17:49:22.208Z",
-  "status": "completed",
-  "targets": {
-    "haberai": "fotoğraflı özet gönderildi · 06.12.2026 20:48:50",
-    "finansai": "fotoğraflı özet gönderildi · 06.12.2026 20:48:58",
-    "puanai": "fotoğraflı içerik gönderildi · 06.12.2026 20:49:07",
-    "indirimai": "fotoğraflı özet gönderildi · 06.12.2026 20:49:12",
-    "arabaai": "fotoğraflı içerik gönderildi · 06.12.2026 20:49:17",
-    "evai": "fotoğraflı içerik gönderildi · 06.12.2026 20:49:21"
-  }
+  "runId": "47720185815",
+  "updatedAt": "2026-12-07T00:06:54.613Z",
+  "status": "initializing",
+  "message": "WhatsApp istemcisi başlatılıyor..."
 }

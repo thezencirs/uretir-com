@@ -1,6 +1,13 @@
 {
   "runId": "48502591061",
-  "updatedAt": "2026-12-10T08:14:00.706Z",
-  "status": "authenticated",
-  "message": "WhatsApp oturumu doğrulandı."
+  "updatedAt": "2026-12-10T08:14:40.695Z",
+  "status": "completed",
+  "targets": {
+    "haberai": "fotoğraflı özet gönderildi · 10.12.2026 11:14:12",
+    "finansai": "fotoğraflı özet gönderildi · 10.12.2026 11:14:18",
+    "puanai": "fotoğraflı içerik gönderildi · 10.12.2026 11:14:26",
+    "indirimai": "fotoğraflı özet gönderildi · 10.12.2026 11:14:30",
+    "arabaai": "fotoğraflı içerik gönderildi · 10.12.2026 11:14:35",
+    "evai": "fotoğraflı içerik gönderildi · 10.12.2026 11:14:40"
+  }
 }

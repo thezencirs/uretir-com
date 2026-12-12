@@ -228,7 +228,11 @@ export default async function ProvinceSeoPage({ params }: PageProps) {
       </section>
 
       <div className="mt-10">
-        <WhatsAppGrowthBanner />
+        <WhatsAppGrowthBanner
+          toolSlug="haber-ai"
+          pagePath={`/haber-ai/il/${province.slug}`}
+          customHeading={`${province.name} ve 81 İl Son Dakika Bültenini WhatsApp'tan Takip Edin`}
+        />
       </div>
 
       {/* 81 İl İç Linkleme Dizini */}

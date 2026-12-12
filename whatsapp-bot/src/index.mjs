@@ -822,27 +822,90 @@ async function sendMessage(channel, body, target, item = {}) {
         filename: "uretir-hook-card.png",
       };
 
-      let primaryError = null;
+      // Strategy 1: Meta's native WAWebPrepRawMedia.prepRawMedia().sendToChat() (handles @newsletter natively)
+      let errNative = null;
       try {
-        const msg = await window.WWebJS.sendMessage(chat, "", {
-          media: mediaInfo,
-          caption: body,
-          sendMediaAsHd: true,
-          linkPreview: false,
-          parseVCards: false,
+        const file = window.WWebJS.mediaInfoToFile(mediaInfo);
+        const OpaqueData = window.require("WAWebMediaOpaqueData");
+        const opaqueData = await OpaqueData.createFromData(file, mediaInfo.mimetype);
+        const mediaPrep = window.require("WAWebPrepRawMedia").prepRawMedia(opaqueData, {
+          asSticker: false,
+          asGif: false,
+          isPtt: false,
+          asDocument: false,
+          maxDimension: 2560,
         });
-        await new Promise((resolve) => setTimeout(resolve, 1500));
-        const serverId = msg?.serverId || null;
-        const ack = Number(msg?.ack ?? 1);
-        const id = idOf(msg);
-        if (msg && (serverId || ack >= 1 || id)) {
-          return { ok: true, withMedia: true, id, serverId, ack };
+        await mediaPrep.waitForPrep();
+
+        const { getMaybeMeLidUser, getMaybeMePnUser } = window.require("WAWebUserPrefsMeUser");
+        const from =
+          (typeof chat.id?.isLid === "function" && chat.id.isLid() ? getMaybeMeLidUser?.() : getMaybeMePnUser?.()) ||
+          getMaybeMePnUser?.() ||
+          getMaybeMeLidUser?.();
+        const MsgKey = window.require("WAWebMsgKey");
+        const newId = await MsgKey.newId();
+        const newMsgKey = new MsgKey({ from, to: chat.id, id: newId, participant: undefined, selfDir: "out" });
+
+        const sendOpts = {
+          caption: body,
+          isCaptionByUser: true,
+          addEvenWhilePreparing: false,
+          type: "image",
+          productMsgOptions: {
+            id: newMsgKey,
+            ack: 0,
+            from,
+            to: chat.id,
+            local: true,
+            self: "out",
+            t: Math.floor(Date.now() / 1000),
+            isNewMsg: true,
+            type: "image",
+            caption: body,
+          },
+        };
+
+        const addedPromise = new Promise((resolve) => {
+          const timer = setTimeout(() => resolve(null), 12000);
+          if (chat.msgs?.on) {
+            chat.msgs.on("add", function onAdd(m) {
+              if (m?.self === "out" || m?.caption === body) {
+                clearTimeout(timer);
+                chat.msgs.off?.("add", onAdd);
+                resolve(m);
+              }
+            });
+          } else {
+            clearTimeout(timer);
+            resolve(null);
+          }
+        });
+
+        const sendRes =
+          mediaPrep.sendToChat.length === 1
+            ? await mediaPrep.sendToChat({ chat, options: sendOpts })
+            : await mediaPrep.sendToChat(chat, sendOpts);
+        const addedMsg = await Promise.race([
+          addedPromise,
+          new Promise((r) => setTimeout(() => r(null), 3000)),
+        ]);
+        const models = chat.msgs?.getModelsArray?.() || [];
+        const latestMsg = addedMsg || models[models.length - 1] || null;
+        if (sendRes || latestMsg) {
+          return {
+            ok: true,
+            withMedia: true,
+            method: "native_prepRawMedia",
+            id: idOf(latestMsg) || newId,
+            serverId: latestMsg?.serverId || null,
+            ack: Number(latestMsg?.ack ?? 1),
+          };
         }
-      } catch (err1) {
-        primaryError = String(err1?.stack || err1?.message || err1);
+      } catch (e1) {
+        errNative = String(e1?.stack || e1?.message || e1);
       }
 
-      // Secondary direct Newsletter media job fallback (never drops the visual!)
+      // Strategy 2: Direct WAWebNewsletterSendMessageJob with wa-js 2.3000.x msgData contract (no deprecated msg.avParams)
       try {
         const mediaData = await window.WWebJS.processMediaData(mediaInfo, {
           forceSticker: false,
@@ -877,23 +940,27 @@ async function sendMessage(channel, body, target, item = {}) {
           self: "out",
           t: Math.floor(Date.now() / 1000),
           isNewMsg: true,
+          type: plainMedia.type || "image",
         };
         delete rawMsg.__x_id;
         rawMsg.id = newMsgKey;
 
         const MsgModel = window.require("WAWebCollections").Msg.modelClass;
         const msg = new MsgModel(rawMsg);
-        const msgData = window.require("WAWebMsgDataFromModel").msgDataFromMsgModel(msg);
+        const msgData = await window.require("WAWebMsgDataFromModel").msgDataFromMsgModel(msg);
         await window.require("WAWebNewsletterUpdateMsgsRecordsJob").addNewsletterMsgsRecords([msgData]);
         chat.msgs?.add?.(msg);
         chat.t = msg.t;
 
-        const resp = await window.require("WAWebNewsletterSendMessageJob").sendNewsletterMessageJob({
-          msg,
+        const newsletterJid = typeof chat.id.toJid === "function" ? chat.id.toJid() : chat.id.toString();
+        const jobSender = window.require("WAWebNewsletterSendMessageJob");
+        const resp = await jobSender.sendNewsletterMessageJob({
           type: "media",
-          newsletterJid: chat.id.toJid(),
-          mediaMetadata: msg.avParams(),
+          msgData: rawMsg,
+          msg,
+          newsletterJid,
           mediaHandle: mediaData.mediaHandle ?? plainMedia.mediaHandle ?? null,
+          ...(typeof msg.avParams === "function" ? { mediaMetadata: msg.avParams() } : { mediaMetadata: plainMedia }),
         });
         if (resp?.success) {
           msg.t = resp.ack?.t ?? msg.t;
@@ -904,6 +971,7 @@ async function sendMessage(channel, body, target, item = {}) {
         return {
           ok: true,
           withMedia: true,
+          method: "direct_newsletterJob",
           id: idOf(msg),
           serverId: resp?.serverId || msg.serverId || null,
           ack: 1,
@@ -913,7 +981,7 @@ async function sendMessage(channel, body, target, item = {}) {
           ok: false,
           withMedia: false,
           reason: "media_upload_failed",
-          mediaError: `primary=${primaryError} | direct=${String(err2?.stack || err2?.message || err2)}`,
+          mediaError: `native=${errNative} | direct=${String(err2?.stack || err2?.message || err2)}`,
         };
       }
     },

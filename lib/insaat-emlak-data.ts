@@ -165,6 +165,131 @@ export const INSAAT_GUIDES: InsaatGuide[] = [
     officialUrl: "https://www.csb.gov.tr",
     updatedAt: "2026-07-25",
   },
+  {
+    id: "cati-gunes-enerjisi-ges-maliyeti",
+    slug: "cati-gunes-enerjisi-ges-kurulum-maliyeti-ve-amortisman",
+    title: "Çatı Güneş Enerjisi (GES) Kurulum Maliyeti, kW Hesabı ve Elektrik Faturası Amortismanı",
+    shortTitle: "Çatı Güneş Paneli (GES) Maliyeti & Amortisman",
+    badge: "5 kW – 10 kW EV GES · MAHSUPLAŞMA",
+    institution: "EPDK Lisanssız Elektrik Üretim Yönetmeliği & TEDAŞ Çatı GES Usul Esasları",
+    metricSummary: "5 kW Konut Çatı GES: ~140.000–195.000 TL · 10 kW Villa/İşletme GES: ~250.000–340.000 TL · 3,5–5 Yıl Amortisman",
+    summary:
+      "Müstakil ev, villa, apartman ortak alanı ve KOBİ çatılarında lisanssız güneş enerjisi santrali (GES) kurulum maliyetini, gereken panel sayısını/çatı alanını (m²) ve aylık mahsuplaşmayla yatırımın kaç yılda kendini amorti ettiğini hesaplar.",
+    seoDescription:
+      "Ev çatı güneş enerjisi (GES) kurulum maliyeti ne kadar? 5 kW ve 10 kW güneş paneli fiyatları, gerekli çatı alanı ve elektrik faturası amortisman süresi hesaplama.",
+    highlights: [
+      "1 kW güneş enerjisi kurulu gücü Türkiye ortalamasında yılda yaklaşık 1.350 – 1.550 kWh elektrik üretir ve ~6 m² çatı alanı ister",
+      "10 kW'a (25 kW cephe/çatı) kadar konut çatı GES projelerinde şirket kurmadan abonelik üzerinden aylık tüketim-üretim mahsuplaşması yapılır",
+      "On-Grid (şebeke bağlantılı) sistemlerde batarya maliyeti olmadığı için yatırım geri dönüş süresi 3,5 – 5 yıl aralığına iner",
+    ],
+    steps: [
+      "Son 12 aylık elektrik faturalarınızdaki toplam kWh tüketimini ve sözleşme gücünüzü (kW) kontrol edin.",
+      "Bölgenizdeki elektrik dağıtım şirketine (EDAŞ) Çağrı Mektubu başvurusu yaparak çatı statik uygunluk belgesini sunun.",
+      "TEDAŞ proje onayı ve çift yönlü sayaç değişimi sonrasında üretilen fazla elektriği şebekeyle mahsuplaştırmaya başlayın.",
+    ],
+    officialUrl: "https://www.epdk.gov.tr",
+    updatedAt: "2026-12-12",
+  },
+  {
+    id: "prefabrik-tiny-house-celik-ev",
+    slug: "prefabrik-tiny-house-ve-celik-ev-anahtar-teslim-fiyatlari",
+    title: "Prefabrik Ev, Tiny House ve Hafif Çelik Villa Anahtar Teslim Fiyatları & İmar / Ruhsat Kuralları",
+    shortTitle: "Prefabrik Ev, Çelik Villa & Tiny House Fiyatları",
+    badge: "2+1 & 3+1 ANAHTAR TESLİM · RUHSAT REHBERİ",
+    institution: "3194 Sayılı İmar Kanunu & Planlı Alanlar / Köy Yerleşik Alanı İmar Yönetmeliği",
+    metricSummary: "2+1 (80–100 m²) Prefabrik: Su Basmanı + Ruhsat Dahil Anahtar Teslim · Hafif Çelik: 50+ Yıl Yapısal Ömür",
+    summary:
+      "Fabrika üretimi prefabrik konut, galvaniz hafif çelik villa ve plakalı/ruhsatlı Tiny House modellerinin su basmanı (temel betonu), nakliye, şantiye montajı, ıslak hacim ve belediye/il özel idaresi yapı ruhsatı dahil gerçek maliyetini açıklar.",
+    seoDescription:
+      "Prefabrik ev ve hafif çelik ev anahtar teslim fiyatları: 2+1 100 m² prefabrik ev su basmanı ve ruhsat dahil kaça mal olur, tarlaya prefabrik ev veya Tiny House konur mu?",
+    highlights: [
+      "Üretici katalog fiyatlarına genellikle temel betonu (su basmanı), zemin şap/seramik, mutfak dolabı ve yapı ruhsatı dahil değildir (+%35–45 ek bütçe gerekir)",
+      "Prefabrik evler de betonarme evler gibi 3194 sayılı İmar Kanunu'na tabidir; belediye veya İl Özel İdaresinden Yapı Ruhsatı alınması zorunludur",
+      "Tarla vasıflı arazilerde en az %5 bağ/tarım imarı ve yola cephe şartı sağlanmadan ruhsatsız sabit yapı yapılması yıkım ve para cezasına tabidir",
+    ],
+    steps: [
+      "Arsanızın belediye veya İl Özel İdaresinden imar durumunu (konut imarlı veya köy yerleşik alanı içi) yazılı olarak teyit edin.",
+      "Üretici firmayla sözleşme yaparken temel betonu, çatı kaplaması, ısı yalıtım kalınlığı ve nakliye/konaklama kalemlerini yazılı netleştirin.",
+      "Mimari/statik dosya ile yapı ruhsatını aldıktan sonra su basmanını döküp fabrika montajını başlatın.",
+    ],
+    officialUrl: "https://www.csb.gov.tr",
+    updatedAt: "2026-12-12",
+  },
+  {
+    id: "isi-yalitimi-mantolama-cati-maliyeti",
+    slug: "isi-yalitimi-mantolama-ve-cati-tadilat-maliyeti",
+    title: "Apartman Dış Cephe Mantolama (Isı Yalıtımı) ve Çatı Yenileme m² Maliyeti & Daire Payı Hesaplama",
+    shortTitle: "Dış Cephe Mantolama & Çatı m² Maliyeti",
+    badge: "%45 ENERJİ TASARRUFU · EKB ZORUNLULUĞU",
+    institution: "5627 Sayılı Enerji Verimliliği Kanunu & TS 825 Binalarda Isı Yalıtım Kuralları",
+    metricSummary: "Taş Yünü / EPS Karbonlu Mantolama (İskele + İşçilik + Boya Dahil m² Birim Fiyat) · Arsa Payına Göre Daire Bölüşümü",
+    summary:
+      "Apartman ve müstakil binalarda EPS karbonlu veya taş yünü dış cephe mantolama ile çatı aktarma/izolasyon uygulamalarının iskele, fileli sıva ve silikonlu dış cephe boyası dahil m² maliyetini ve Kat Mülkiyeti Kanunu'na göre daire başı ödeme payını hesaplar.",
+    seoDescription:
+      "Dış cephe mantolama m² fiyatları ve daire başı maliyet hesaplama: Taş yünü vs karbonlu EPS ısı yalıtımı farkı, Enerji Kimlik Belgesi (EKB) ve apartman karar nisabı.",
+    highlights: [
+      "Kat Mülkiyeti Kanunu Madde 42 uyarınca ısı yalıtımı (mantolama) kararı kat maliklerinin sayı ve arsa payı çoğunluğuyla (%51) alınır",
+      "Ortak cephe ve çatı giderleri aksi sözleşmede yazmıyorsa eşit değil, her dairenin tapudaki 'Arsa Payı' oranına göre paylaştırılır",
+      "TS 825 standardına uygun 5–8 cm taş yünü veya grafitli EPS mantolama doğalgaz ısıtma faturasında %35 – %45 tasarruf sağlar",
+    ],
+    steps: [
+      "Kat malikleri genel kurulunda sayı ve arsa payı çoğunluğuyla mantolama kararını karar defterine işleyin.",
+      "En az 3 uygulayıcı firmadan malzeme markası, levha kalınlığı/yoğunluğu (DNS), dübel sayısı ve iskele dahil teknik şartnameli teklif alın.",
+      "Uygulama bitiminde binanız için en az C sınıfı Enerji Kimlik Belgesini (EKB) düzenletin.",
+    ],
+    officialUrl: "https://beptr.csb.gov.tr",
+    updatedAt: "2026-12-12",
+  },
+  {
+    id: "yapi-ruhsati-iskan-yapi-denetim",
+    slug: "yapi-ruhsati-iskan-harci-ve-yapi-denetim-ucreti-hesaplama",
+    title: "Yapı Ruhsatı, Yapı Denetim Hizmet Bedeli, SGK Asgari İşçilik ve İskân Harcı Hesaplama",
+    shortTitle: "Yapı Ruhsatı, Yapı Denetim & İskân Maliyeti",
+    badge: "RESMÎ HARÇLAR & YAPI DENETİM HAVUZU",
+    institution: "Belediyeler, ÇŞİDB Ulusal Yapı Denetim Sistemi (UDS) & SGK İlişiksizlik Servisi",
+    metricSummary: "Yapı Denetim Hizmet Bedeli (%1,5 + KDV) + Belediye Ruhsat/İmar Harçları + SGK Asgari İşçilik İlişiksizlik Belgesi",
+    summary:
+      "İnşaata başlamadan önce ödenen mimari/mühendislik proje, zemin etüdü, belediye ruhsat harcı ve UDS yapı denetim hizmet bedeli ile inşaat bitiminde Yapı Kullanma İzin Belgesi (İskân) ve cins tashihi almak için gereken SGK ilişiksizlik maliyetini açıklar.",
+    seoDescription:
+      "Yapı ruhsatı, yapı denetim ücreti ve iskân harcı ne kadar tutar? SGK inşaat asgari işçilik hesaplama, ilişiksizlik belgesi ve kat mülkiyetine geçiş rehberi.",
+    highlights: [
+      "Yapı denetim kuruluşu müteahhit tarafından seçilemez; Bakanlığın UDS elektronik havuz sisteminden otomatik atanır",
+      "İskân (Yapı Kullanma İzni) alınabilmesi için SGK'dan inşaat m² maliyetine göre hesaplanan Asgari İşçilik İlişiksizlik Belgesi zorunludur",
+      "İskân alındıktan sonra tapuda kat irtifakından Kat Mülkiyetine (cins tashihi) geçilerek bireysel elektrik/su/doğalgaz aboneliği açılır",
+    ],
+    steps: [
+      "Zemin etüdü ve 4 ana proje (mimari, statik, elektrik, mekanik) onaylandıktan sonra UDS yapı denetim ilk taksitini ve belediye ruhsat harcını yatırın.",
+      "İnşaat süresince çalışan ustaların SGK primlerini inşaat dosyası üzerinden eksiksiz bildirerek asgari işçilik barajını tamamlayın.",
+      "SGK ilişiksizlik yazısı ve yapı denetim iş bitirme tutanağıyla belediyeden İskân belgenizi teslim alın.",
+    ],
+    officialUrl: "https://uds.csb.gov.tr",
+    updatedAt: "2026-12-12",
+  },
+  {
+    id: "komple-daire-banyo-mutfak-tadilati",
+    slug: "banyo-mutfak-ve-komple-daire-tadilat-maliyeti-hesaplama",
+    title: "Komple Daire, Mutfak ve Banyo Yenileme (Anahtar Teslim Tadilat) Maliyeti Hesaplama",
+    shortTitle: "Komple Ev, Mutfak & Banyo Tadilat Maliyeti",
+    badge: "TESİSAT + SERAMİK + DOLAP + BOYA",
+    institution: "Anahtar Teslim İç Mimari Tadilat Kalemleri & Kat Mülkiyeti Tadilat Kuralları",
+    metricSummary: "Banyo Komple Yenileme · Mutfak Dolabı & Tezgâh · Elektrik/Su Tesisatı, Parke, Pimapen ve Boya Kalem Kırılımı",
+    summary:
+      "2+1 veya 3+1 eski bir daireyi baştan sona yenilerken kırım-moloz atımı, temiz/pis su ve elektrik tesisatı değişimi, banyo seramik-duşakabin, mutfak dolabı-kuvars tezgâh, laminat parke, çelik kapı, PVC doğrama ve boya kalemlerinin bütçe planlamasını sunar.",
+    seoDescription:
+      "Komple daire tadilat maliyeti hesaplama: 100 m² 3+1 ev yenileme, banyo tadilatı ve mutfak dolabı yaptırma fiyatları ne kadar? Ruhsat gerektirmeyen tadilatlar.",
+    highlights: [
+      "Taşıyıcı kolon, kiriş ve perde duvarlara kesinlikle müdahale edilemez; taşıyıcı olmayan basit iç onarımlar (boya, seramik, dolap, tesisat) ruhsat gerektirmez",
+      "20 yaş üstü dairelerde seramik kapatılmadan önce PPRC su borularının ve elektrik sigorta/kablo tesisatının yenilenmesi su kaçağı riskini sıfırlar",
+      "Toplam tadilat bütçesinde beklenmeyen kırım/şap düzeltmeleri için %15 ihtiyat payı ayrılması önerilir",
+    ],
+    steps: [
+      "Tadilat öncesinde yapılacak iş kalemlerini (m² seramik, metre tül mutfak dolabı, adet kapı/pencere) net bir metraj listesine dökün.",
+      "Önce kırım-moloz ve gizli tesisat (su, kalorifer, elektrik) işlerini bitirip basınç testi yaptıktan sonra şap/seramik aşamasına geçin.",
+      "Islak hacim, doğrama ve ilk kat boyanın ardından parke, kapı ve mutfak/banyo montajıyla tadilatı tamamlayın.",
+    ],
+    officialUrl: "https://www.csb.gov.tr",
+    updatedAt: "2026-12-12",
+  },
 ];
 
 export type EmlakGuide = {
@@ -333,6 +458,131 @@ export const EMLAK_GUIDES: EmlakGuide[] = [
     ],
     officialUrl: "https://hazirbeyan.gib.gov.tr",
     updatedAt: "2026-07-25",
+  },
+  {
+    id: "dask-zorunlu-deprem-sigortasi",
+    slug: "dask-zorunlu-deprem-sigortasi-ve-konut-sigortasi-hesaplama",
+    title: "DASK Zorunlu Deprem Sigortası Prim Hesaplama, m² İnşaat Bedeli ve Teminat Tavanı",
+    shortTitle: "DASK Zorunlu Deprem Sigortası Hesaplama",
+    badge: "TAPU & ABONELİKTE ZORUNLU · ENFLASYON KORUMALI",
+    institution: "Doğal Afet Sigortaları Kurumu (DASK) & SEDDK Tarife ve Talimatı",
+    metricSummary: "7 Risk Bölgesi × Yapı Tarzı × Brüt m² · Yenilemede %20'ye Varan İndirim + Enflasyon Endeksli Teminat Artışı",
+    summary:
+      "Tapu alım-satımında, konut kredisinde ve elektrik/su/doğalgaz abonelik işlemlerinde zorunlu olan DASK poliçesinin deprem risk bölgesine, bina yaşına ve brüt yüzölçümüne (m²) göre prim hesabını ve ihtiyari konut sigortasıyla farkını açıklar.",
+    seoDescription:
+      "DASK zorunlu deprem sigortası fiyatları ve hesaplama: 100 m² evin DASK ücreti ne kadar, azami teminat tutarı kaç TL oldu, e-Devlet DASK poliçe sorgulama.",
+    highlights: [
+      "DASK yalnızca bina (duvar, tavan, temel, merdiven) hasarını teminat tavanına kadar karşılar; eşya ve tam piyasa değeri farkı için Konut Sigortası eklenmelidir",
+      "Poliçe her yıl vadesi dolmadan yenilenirse %10–%20 yenileme indirimi, 2000 yılı sonrası inşa edilen binalara ise ek %10 yapı indirimi uygulanır",
+      "Enflasyon korumalı tarife sayesinde poliçedeki azami teminat tutarı her ay TÜİK Yİ-ÜFE artışına paralel otomatik yükselir",
+    ],
+    steps: [
+      "e-Devlet 'Adres Kodu (UAVT) Sorgulama' ekranından 10 haneli Ulusal Adres Veri Tabanı kodunuzu ve tapudaki brüt m² bilgisini öğrenin.",
+      "Banka veya sigorta acentesinden DASK poliçenizi kestirip 10 haneli poliçe numarasını e-Devlet 'DASK Poliçe Sorgulama' ekranından doğrulayın.",
+      "Bina yeniden yapım değeri DASK üst limitini aşıyorsa aradaki fark için tamamlayıcı İhtiyari Deprem / Konut Sigortası teklifi alın.",
+    ],
+    officialUrl: "https://www.dask.gov.tr",
+    updatedAt: "2026-12-12",
+  },
+  {
+    id: "emlak-vergisi-muafiyeti-hesaplama",
+    slug: "emlak-vergisi-muafiyeti-ve-hesaplama-rehberi",
+    title: "Belediye Emlak Vergisi Hesaplama ve Tek Konut (Emekli, Ev Hanımı, Engelli) Sıfır Oranlı Muafiyet",
+    shortTitle: "Emlak Vergisi Hesaplama & Emekli Muafiyeti",
+    badge: "BÜYÜKŞEHİR BİNDE 2 · TEK EVDE 0 TL MUAFİYET",
+    institution: "1319 Sayılı Emlak Vergisi Kanunu & Belediyeler / e-Devlet Sicil Bildirimi",
+    metricSummary: "Konut: Binde 1 (Büyükşehir Binde 2) · İş Yeri: Binde 2 (Büyükşehir Binde 4) · Arsa: Binde 3 (Büyükşehir Binde 6)",
+    summary:
+      "Her yıl Mayıs ve Kasım aylarında iki eşit taksitte belediyelere ödenen konut, iş yeri, arsa ve arazi Emlak Vergisi oranlarını; emekli, ev hanımı, işsiz, engelli ve şehit/gazi yakınlarının 200 m² altı tek konut sıfır oranlı vergi muafiyetini açıklar.",
+    seoDescription:
+      "Emlak vergisi nasıl hesaplanır, ne zaman ödenir? Emekli, ev hanımı ve engelli tek konut emlak vergisi muafiyeti dilekçesi ve geriye dönük 5 yıllık iade alma.",
+    highlights: [
+      "Türkiye sınırları içinde brüt 200 m²'yi geçmeyen tek konutu olan emekliler (çalışmayan), geliri olmayan ev hanımları, işsizler ve engelliler 0 TL emlak vergisi öder",
+      "Engelli vatandaşlarda ve gazilerde tek konut emlak vergisi muafiyeti için çalışmama veya ek gelir olmama şartı da aranmaz",
+      "Muafiyet hakkı olup geçmiş yıllarda yanlışlıkla emlak vergisi ödeyenler belediyeye başvurarak geriye dönük 5 yıllık ödemelerini iade alabilir",
+    ],
+    steps: [
+      "Taşınmaz satın aldığınız yılın sonuna kadar belediyeye (veya e-Devlet üzerinden) Emlak Vergisi Bildirimi verin.",
+      "Tek konut muafiyet şartını taşıyorsanız belediye emlak servisine bir kez 'Tek Mesken Muafiyet Taahhütnamesi' teslim edin.",
+      "Muafiyet kapsamı dışındaki taşınmazlar için 1. taksiti 31 Mayıs, 2. taksiti 30 Kasım'a kadar e-Belediye üzerinden ödeyin.",
+    ],
+    officialUrl: "https://www.gib.gov.tr",
+    updatedAt: "2026-12-12",
+  },
+  {
+    id: "emlakci-komisyonu-tahliye-taahhutnamesi",
+    slug: "emlakci-komisyonu-hizmet-bedeli-ve-kira-sozlesmesi-kurallari",
+    title: "Emlakçı Komisyonu (%2 + %2), Kira Hizmet Bedeli ve Tahliye Taahhütnamesi Yasal Kuralları",
+    shortTitle: "Emlakçı Komisyonu & Kira Sözleşmesi Hakları",
+    badge: "TAŞINMAZ TİCARETİ YÖNETMELİĞİ · TBK",
+    institution: "Ticaret Bakanlığı Taşınmaz Ticareti Hakkında Yönetmelik & Türk Borçlar Kanunu",
+    metricSummary: "Satışta Üst Sınır: %2 Alıcı + %2 Satıcı (+%20 KDV) · Kiralamada Üst Sınır: En Fazla 1 Aylık Kira Bedeli (+%20 KDV)",
+    summary:
+      "Konut ve iş yeri satış veya kiralamalarında Yetki Belgeli emlak işletmelerinin talep edebileceği yasal tavan hizmet bedelini, depozito (en fazla 3 kira) kurallarını, e-Devlet kira sözleşmesini ve geçerli tahliye taahhütnamesi şartlarını açıklar.",
+    seoDescription:
+      "Emlakçı komisyonu yasal olarak yüzde kaç, kim öder? Kiralık evde emlakçı ücreti, 3 kira depozito sınırı ve kira sözleşmesiyle aynı gün imzalanan tahliye taahhütnamesi.",
+    highlights: [
+      "Satış işlemlerinde toplam hizmet bedeli KDV hariç satış bedelinin %4'ünü (%2 alıcı + %2 satıcı; yazılı anlaşma varsa tek taraftan %4) aşamaz",
+      "Kiralama işlemlerinde emlak komisyonu üst sınırı KDV hariç bir aylık kira bedelidir",
+      "Yargıtay içtihadına göre kira sözleşmesiyle aynı tarihte (eve girmeden önce) imzalatılan tahliye taahhütnameleri serbest irade taşımadığından geçersiz sayılabilir",
+    ],
+    steps: [
+      "Çalışacağınız emlak danışmanının Ticaret Bakanlığı TTBS (Taşınmaz Ticareti Bilgi Sistemi) Yetki Belgesi numarasını sorgulayın.",
+      "Kira sözleşmesini e-Devlet 'Kira Sözleşmesi İşlemleri' üzerinden veya yazılı olarak yapıp depozitoyu vadeli/güvenceli banka hesabına yatırın.",
+      "Ödediğiniz emlak hizmet bedeli karşılığında mutlaka KDV dahil resmî e-Arşiv faturanızı talep edin.",
+    ],
+    officialUrl: "https://ttbs.gtb.gov.tr",
+    updatedAt: "2026-12-12",
+  },
+  {
+    id: "veraset-intikal-miras-tapu",
+    slug: "veraset-ve-intikal-vergisi-miras-tapu-devri-hesaplama",
+    title: "Miras Kalan Ev ve Arsalarda Veraset ve İntikal Vergisi ile Tapu İntikal Harcı Hesaplama",
+    shortTitle: "Miras Tapu İntikali & Veraset Vergisi",
+    badge: "TAPU İNTİKAL HARCI 0 TL · E-DEVLET BAŞVURU",
+    institution: "Gelir İdaresi Başkanlığı (İnteraktif Vergi Dairesi) & Tapu ve Kadastro Genel Müdürlüğü",
+    metricSummary: "Miras Tapu İntikalinde %4 Tapu Harcı Alınmaz (Sadece Döner Sermaye) · Eş ve Çocuklara Yüksek Vergi İstisnası",
+    summary:
+      "Vefat sonrası mirasçılara kalan konut, arsa, tarla ve banka mevduatlarının veraset ilamıyla (mirasçılık belgesi) intikal sürecini, eş ve çocuk başına düşen vergisiz istisna tutarını ve WebTapu üzerinden harçsız tapu devrini adım adım anlatır.",
+    seoDescription:
+      "Miras kalan evin tapu devri (intikal) masrafı ve veraset intikal vergisi hesaplama: Eş ve çocuk istisna sınırı, veraset beyannamesi süresi ve WebTapu başvurusu.",
+    highlights: [
+      "Miras (intikal) yoluyla tapu tescilinde normal satıştaki %4 tapu harcı alınmaz; yalnızca TKGM döner sermaye hizmet bedeli ödenir",
+      "Her bir çocuk ve eş için ayrı ayrı yüksek tutarlı Veraset ve İntikal Vergisi istisnası uygulanır; istisnayı aşan kısım %1'den başlayan düşük dilimle3 yılda 6 taksitte ödenir",
+      "Vefat Türkiye'de gerçekleşmişse 4 ay içinde İnteraktif Vergi Dairesinden Veraset ve İntikal Vergisi Beyannamesi verilmelidir",
+    ],
+    steps: [
+      "Noterden veya Sulh Hukuk Mahkemesinden Mirasçılık Belgesi (Veraset İlamı) alın ve belediyeden taşınmazların vefat yılı rayiç bedel yazısını temin edin.",
+      "ivd.gib.gov.tr (İnteraktif Vergi Dairesi) üzerinden Veraset ve İntikal Vergisi Beyannamesini onaylayıp 'İlişiksizlik Yazısı' oluşturun.",
+      "Mirasçılardan sadece birinin WebTapu üzerinden intikal başvurusu yapması tüm mirasçılar adına elbirliği/paylı tapu tescili için yeterlidir.",
+    ],
+    officialUrl: "https://ivd.gib.gov.tr",
+    updatedAt: "2026-12-12",
+  },
+  {
+    id: "ilk-evim-konut-kredisi-ltv-pesinat",
+    slug: "ilk-evim-dusuk-faizli-konut-kredisi-ve-pesinat-hesaplama",
+    title: "İlk Kez Ev Alacaklara Konut Kredisi Ekspertiz Oranı (LTV), Peşinat ve Dosya Masrafı Hesaplama",
+    shortTitle: "İlk Ev Konut Kredisi Peşinat & Ekspertiz",
+    badge: "İLK EVİNİ ALANA YÜKSEK KREDİ · 2. EVE %22,5 SINIRI",
+    institution: "BDDK Konut Kredisi LTV Kararları & Enerji Sınıfına (A/B/C) Göre Kredi Oranları",
+    metricSummary: "İlk Konut Alımında Ekspertiz Değerinin %80–90'ına Varan Kredi · Üzerine Kayıtlı Evi Olana %75 Daraltılmış Limit",
+    summary:
+      "BDDK'nın ilk kez ev sahibi olacaklar ile halihazırda kendisi, eşi veya 18 yaş altı çocuğu üzerine konut tapusu bulunanlara uyguladığı farklı kredi/ekspertiz (LTV) oranlarını, gereken asgari peşinatı ve ekspertiz/ipotek/tahsis masraflarını hesaplar.",
+    seoDescription:
+      "İlk kez ev alacaklara konut kredisi ne kadar çıkar, yüzde kaç peşinat gerekir? BDDK birinci ev ve ikinci ev ekspertiz kredi kullanım oranları ve masraf tablosu.",
+    highlights: [
+      "Kendisi, eşi veya 18 yaş altı çocuğunun üzerine kayıtlı en az 1 konutu (veya %50'den fazla hissesi) olanlarda konut kredisi LTV limiti %75 oranında daraltılır",
+      "A ve B Enerji Kimlik Belgesi (EKB) sınıfındaki sıfır konutlarda ilk evini alanlar için kredi kullanım oranı C sınıfı ve ikinci el konutlardan daha yüksektir",
+      "Konut kredisinde banka dosya masrafı (kredi tahsis ücreti) yasal olarak kredi anaparasının binde 5'ini (%0,5) geçemez ve BSMV'den muaftır",
+    ],
+    steps: [
+      "e-Devlet 'Tapu Bilgileri Sorgulama' ekranından hane halkı üzerinde tam veya >%50 hisseli mesken tapusu olup olmadığını kontrol edin.",
+      "Alacağınız evin Enerji Kimlik Belgesi (EKB) sınıfını ve tahmini SPK ekspertiz değerini baz alarak gereken net peşinatı hesaplayın.",
+      "En az 3 kamu ve özel bankadan sadece faiz oranını değil, hayat/konut sigortası ve ekspertiz dahil Yıllık Maliyet Oranını (YMO) karşılaştırarak teklif alın.",
+    ],
+    officialUrl: "https://www.bddk.org.tr",
+    updatedAt: "2026-12-12",
   },
 ];
 

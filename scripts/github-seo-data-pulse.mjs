@@ -30,24 +30,25 @@ const API_ENDPOINTS = [
 const SEO_ENDPOINTS = [
   "/sitemap.xml",
   "/robots.txt",
+  "/feed.xml",
   "/",
   "/gelismeler?kategori=teknoloji",
   "/tesvik-ai/dogum-ve-cocuk-yardimi",
   "/memur-ai/kpss-sartsiz-kamu-isci-alimi-ve-iskur-iup",
   "/insaat-ai/mustakil-ev-ve-villa-insaat-maliyeti-hesaplama",
   "/emlak-ai/tufe-kira-artis-orani-ve-kira-zammi-hesaplama",
-  "/haber-ai?city=34",
-  "/haber-ai?city=06",
-  "/haber-ai?city=35",
-  "/haber-ai?city=16",
-  "/haber-ai?city=07",
-  "/haber-ai?city=01",
-  "/haber-ai?city=42",
-  "/haber-ai?city=27",
-  "/haber-ai?city=61",
-  "/haber-ai?city=25",
-  "/haber-ai?city=21",
-  "/haber-ai?city=55",
+  "/haber-ai/il/istanbul",
+  "/haber-ai/il/ankara",
+  "/haber-ai/il/izmir",
+  "/haber-ai/il/bursa",
+  "/haber-ai/il/antalya",
+  "/haber-ai/il/adana",
+  "/haber-ai/il/konya",
+  "/haber-ai/il/gaziantep",
+  "/haber-ai/il/trabzon",
+  "/haber-ai/il/erzurum",
+  "/haber-ai/il/diyarbakir",
+  "/haber-ai/il/samsun",
 ];
 
 async function checkEndpoint(url) {
@@ -86,16 +87,37 @@ async function main() {
 
   const seoResults = [];
   let sitemapUrlCount = 0;
+  let sitemapUrls = [];
   for (const p of SEO_ENDPOINTS) {
     const url = `${SITE_URL}${p}`;
     const r = await checkEndpoint(url);
     if (p === "/sitemap.xml" && r.text) {
-      sitemapUrlCount = (r.text.match(/<loc>/g) || []).length;
+      sitemapUrls = [...r.text.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+      sitemapUrlCount = sitemapUrls.length;
     }
     seoResults.push({ path: p, url, ok: r.ok, status: r.status, elapsedMs: r.elapsedMs, bytes: r.bytes });
   }
 
   console.log(`🗺️ Sitemap.xml toplam indekslenen URL sayısı: ${sitemapUrlCount}`);
+
+  if (sitemapUrls.length > 0 && SITE_URL === "https://www.uretir.com") {
+    try {
+      const indexNowRes = await fetch("https://api.indexnow.org/indexnow", {
+        method: "POST",
+        headers: { "Content-Type": "application/json; charset=utf-8" },
+        body: JSON.stringify({
+          host: "www.uretir.com",
+          key: "uretir2026indexnow81tr2026",
+          keyLocation: "https://www.uretir.com/uretir2026indexnow81tr2026.txt",
+          urlList: sitemapUrls.slice(0, 250),
+        }),
+        signal: AbortSignal.timeout(15_000),
+      });
+      console.log(`🚀 IndexNow arama motoru bildirimi -> HTTP ${indexNowRes.status} (${sitemapUrls.length} URL)`);
+    } catch (err) {
+      console.warn(`IndexNow bildirimi atlandı: ${err?.message || String(err)}`);
+    }
+  }
 
   const report = {
     checkedAt: new Date().toISOString(),

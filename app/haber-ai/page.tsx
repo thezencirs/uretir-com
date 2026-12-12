@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { HaberAI } from "@/components/haber-ai";
+import provinces from "@/lib/haber-ai/provinces.json";
 import { getNewsSnapshot } from "@/lib/haber-ai/store";
 import { ChannelToolNavigation } from "@/components/channel-tool-navigation";
 import { SeoExplainer } from "@/components/seo-explainer";
@@ -83,6 +85,27 @@ export default async function Page() {
       <JsonLd data={itemListSchema} />
       <ChannelToolNavigation active="haber-ai" />
       <HaberAI initial={initial} />
+      <section className="section-wrap py-10" aria-labelledby="haber-ai-province-directory">
+        <div className="rounded-3xl border hairline bg-[color:var(--surface)] p-6 md:p-8">
+          <h2 id="haber-ai-province-directory" className="font-display text-2xl font-bold">
+            81 İl Yerel Gündem, Kamu İlanları ve Ekonomi Rehberleri
+          </h2>
+          <p className="mt-1 text-xs text-muted">
+            Şehrinizi seçerek plaka bazlı doğrulanmış haberlere, yerel İŞKUR/belediye ilanlarına ve kira/inşaat hesaplama araçlarına ulaşın.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {provinces.map((p) => (
+              <Link
+                key={p.code}
+                href={`/haber-ai/il/${p.slug}`}
+                className="rounded-full border hairline px-3 py-1 text-xs font-semibold transition hover:border-current"
+              >
+                {p.code} {p.name}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
       <SeoExplainer slug="haber-ai" />
     </>
   );

@@ -23,6 +23,7 @@ import {
   ShieldCheck,
   Smartphone,
   Tablet,
+  TrendingUp,
   X,
 } from "lucide-react";
 import type { TrafficSummary } from "@/lib/traffic-store";
@@ -31,7 +32,7 @@ import { MarketplaceReview } from "./marketplace-review";
 import { MemberReview } from "./member-review";
 import { SiteEditor, type EditorSection } from "./site-editor";
 
-type AdminTab = "traffic" | "editor" | "haber-ai" | "apps" | "moderation" | "puan-ai";
+type AdminTab = "traffic" | "editor" | "haber-ai" | "apps" | "moderation" | "puan-ai" | "seo-revenue";
 
 type ProductRecord = {
   id: string;
@@ -304,6 +305,7 @@ export function SiteAdmin() {
     { id: "apps", label: "Uygulama Vitrini", sub: `${records.length} kayıtlı ürün`, icon: <Globe size={17} /> },
     { id: "moderation", label: "İlan & Üye Onayları", sub: "EvAI, ArabaAI, Üretir ID", icon: <ShieldCheck size={17} /> },
     { id: "puan-ai", label: "PuanAI & Modüller", sub: "Kampanya ve otomasyon", icon: <CreditCard size={17} /> },
+    { id: "seo-revenue", label: "SEO & Gelir Merkezi", sub: "İndeks, AdSense & sponsor", icon: <TrendingUp size={17} /> },
   ];
 
   return (
@@ -856,6 +858,84 @@ export function SiteAdmin() {
                   </span>
                 </Link>
               ))}
+            </div>
+          )}
+
+          {tab === "seo-revenue" && (
+            <div className="grid gap-6">
+              <section className="border hairline bg-[color:var(--surface)] p-6">
+                <p className="eyebrow">Arama Motoru Hakimiyeti</p>
+                <h2 className="mt-1 font-display text-2xl font-bold">Canlı Teknik SEO &amp; İndeksleme Durumu</h2>
+                <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                  {[
+                    { label: "Kanonik Site Haritası", val: "160+ URL", desc: "0 hatalı sorgu parametresi", href: "/sitemap.xml" },
+                    { label: "81 İl Yerel SEO Ağı", val: "81 Şehir", desc: "/haber-ai/il/adana .. duzce", href: "/haber-ai/il/istanbul" },
+                    { label: "Yüksek CPC Rehberler", val: "43 Rehber", desc: "Teşvik, Memur, İnşaat, Emlak", href: "/tesvik-ai" },
+                    { label: "RSS & IndexNow Pini", val: "2 Saatte Bir", desc: "Bing, Yandex & RSS otomatik", href: "/feed.xml" },
+                  ].map((box) => (
+                    <Link
+                      key={box.label}
+                      href={box.href}
+                      target="_blank"
+                      className="border hairline bg-[color:var(--background)] p-4 transition hover:border-current"
+                    >
+                      <p className="text-xs font-bold text-muted">{box.label}</p>
+                      <p className="mt-1 font-display text-2xl font-bold">{box.val}</p>
+                      <p className="mt-1 text-[11px] text-emerald-700 dark:text-[#c8f560]">✓ {box.desc}</p>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+
+              <section className="border hairline bg-[color:var(--surface)] p-6">
+                <p className="eyebrow">Gelir Kanalları</p>
+                <h2 className="mt-1 font-display text-2xl font-bold">Para Kazanma ve Reklam Entegrasyonları</h2>
+                <div className="mt-4 divide-y divide-[color:var(--line)] text-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-3 py-3.5">
+                    <div>
+                      <p className="font-bold">1. Google AdSense Otomatik &amp; Rehber İçi Reklam Alanları (AdSlot)</p>
+                      <p className="text-xs text-muted">
+                        43 yüksek TBM (finans, konut kredisi, DASK, GES, kıdem tazminatı) rehberde ve 81 il sayfasında reklam yerleşimleri hazır.
+                      </p>
+                    </div>
+                    <a
+                      href="https://www.google.com/adsense"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="border hairline px-3.5 py-2 text-xs font-bold"
+                    >
+                      AdSense Kodu Bağla ↗
+                    </a>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-3 py-3.5">
+                    <div>
+                      <p className="font-bold">2. Google Search Console Sitemap Kaydı</p>
+                      <p className="text-xs text-muted">
+                        Search Console paneline <code>https://www.uretir.com/sitemap.xml</code> adresini eklediğinizde 160+ sayfa hızla taranır.
+                      </p>
+                    </div>
+                    <a
+                      href="https://search.google.com/search-console"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="border hairline px-3.5 py-2 text-xs font-bold"
+                    >
+                      Search Console ↗
+                    </a>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-3 py-3.5">
+                    <div>
+                      <p className="font-bold">3. Doğrudan Sponsor &amp; Banka / Sigorta Affiliate Vitrini</p>
+                      <p className="text-xs text-muted">
+                        AdSense tanımlanana kadar tüm reklam kutuları ziyaretçileri PuanAI ve Emekli Promosyon karşılaştırma sayfalarına + sponsor iletişimine yönlendirir.
+                      </p>
+                    </div>
+                    <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                      ● Aktif Dönüşüm
+                    </span>
+                  </div>
+                </div>
+              </section>
             </div>
           )}
         </div>

@@ -10,6 +10,10 @@ export function newsPool() {
 }
 
 let cachedAiArticles: { expiresAt: number; items: Article[] } | null = null;
+let cachedPublicSnapshot: {
+  expiresAt: number;
+  promise: Promise<{ articles: Article[]; run: Run; available: boolean }>;
+} | null = null;
 
 async function fetchLiveAiFeedArticles(): Promise<Article[]> {
   const nowMs = Date.now();
@@ -77,7 +81,7 @@ async function fetchLiveRssFallback(): Promise<{ articles: Article[]; run: Run }
   };
 }
 
-export async function getNewsSnapshot(editor = false) {
+async function loadNewsSnapshotUncached(editor = false) {
   let dbArticles: Article[] = [];
   let dbRun: Run | null = null;
 
@@ -140,4 +144,18 @@ export async function getNewsSnapshot(editor = false) {
     run: finalRun,
     available: true,
   };
+}
+
+export async function getNewsSnapshot(editor = false) {
+  if (editor) return loadNewsSnapshotUncached(true);
+  const nowMs = Date.now();
+  if (cachedPublicSnapshot && cachedPublicSnapshot.expiresAt > nowMs) {
+    return cachedPublicSnapshot.promise;
+  }
+  const promise = loadNewsSnapshotUncached(false).catch((err) => {
+    cachedPublicSnapshot = null;
+    throw err;
+  });
+  cachedPublicSnapshot = { expiresAt: nowMs + 60_000, promise };
+  return promise;
 }

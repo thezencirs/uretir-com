@@ -94,12 +94,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.95,
   }));
 
-  // 81 Province News Map SEO URLs
+  // 81 Province News Map Canonical SEO URLs
   const provinceNewsRoutes: MetadataRoute.Sitemap = provinces.map((p) => ({
-    url: absoluteUrl(`/haber-ai?city=${p.code}`),
+    url: absoluteUrl(`/haber-ai/il/${p.slug}`),
     lastModified: now,
     changeFrequency: "hourly" as const,
-    priority: 0.82,
+    priority: 0.86,
   }));
 
   const categoryRoutes = categories

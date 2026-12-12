@@ -55,7 +55,11 @@ const homeFaqSchema = {
   })),
 };
 
-export function HomeCommandHub() {
+export function HomeCommandHub({
+  customHome,
+}: {
+  customHome?: { eyebrow: string; title: string; description: string };
+} = {}) {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [activeCluster, setActiveCluster] = useState<string>("all");
@@ -171,21 +175,25 @@ export function HomeCommandHub() {
         <div className="rounded-3xl border border-black/10 bg-white/90 p-6 shadow-lg dark:border-white/15 dark:bg-[#0c1222] md:p-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="inline-flex items-center gap-2 rounded-full bg-[#c8f560]/25 px-3.5 py-1 text-xs font-extrabold tracking-wider text-black dark:bg-[#c8f560]/20 dark:text-[#c8f560]">
-              <Sparkles size={14} /> ÜRETİR EVRENİ · 5 GALAKSİ &amp; 12 CANLI HESAPLAMA ARACI
+              <Sparkles size={14} /> {customHome?.eyebrow ?? "ÜRETİR EVRENİ · 5 GALAKSİ & 12 CANLI HESAPLAMA ARACI"}
             </span>
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted">
               <ShieldCheck size={15} className="text-emerald-500" /> e-Devlet, Kariyer Kapısı, TKGM, TOKİ &amp; TCMB Kaynaklı
             </span>
           </div>
 
-          <h1 id="home-command-heading" className="mt-4 font-display text-3xl font-bold tracking-tight md:text-5xl">
-            Aile yardımı, memur alımı, inşaat/emlak maliyeti ve finans için tek karar merkezi.
+          <h1 id="home-command-heading" className="mt-4 whitespace-pre-line font-display text-3xl font-bold tracking-tight md:text-5xl">
+            {customHome?.title ?? "Aile yardımı, memur alımı, inşaat/emlak maliyeti ve finans için tek karar merkezi."}
           </h1>
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted md:text-base">
-            Hane gelirinize göre çıkan <strong>aile ve devlet yardımlarını (TeşvikAI)</strong>, KPSS puanınıza göre{" "}
-            <strong>güncel kamu/memur ilanlarını (MemurAI)</strong>, <strong>müstakil ev inşaat maliyeti ve arsa TAKS/KAKS hesabını (İnşaatAI)</strong>,{" "}
-            <strong>TÜFE kira zammı ve tapu harcını (EmlakAI)</strong> ve banka puan/faizlerini saniyeler içinde hesaplayın.
-          </p>
+          {customHome?.description ? (
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted md:text-base">{customHome.description}</p>
+          ) : (
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted md:text-base">
+              Hane gelirinize göre çıkan <strong>aile ve devlet yardımlarını (TeşvikAI)</strong>, KPSS puanınıza göre{" "}
+              <strong>güncel kamu/memur ilanlarını (MemurAI)</strong>, <strong>müstakil ev inşaat maliyeti ve arsa TAKS/KAKS hesabını (İnşaatAI)</strong>,{" "}
+              <strong>TÜFE kira zammı ve tapu harcını (EmlakAI)</strong> ve banka puan/faizlerini saniyeler içinde hesaplayın.
+            </p>
+          )}
 
           <form action="/ara" method="get" onSubmit={handleSearch} className="mt-6 flex flex-col gap-3 sm:flex-row" role="search">
             <div className="relative flex-1">

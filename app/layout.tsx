@@ -4,6 +4,7 @@ import "./globals.css";
 import "./channel-tools.css";
 import "leaflet/dist/leaflet.css";
 import { AnalyticsEventBridge } from "@/components/analytics-event-bridge";
+import { TrafficTracker } from "@/components/traffic-tracker";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { JsonLd } from "@/components/json-ld";
@@ -155,12 +156,14 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <GoogleSiteVerification />
         <GoogleMonetization />
         <GoogleAnalytics />
+        <Script id="vercel-web-analytics" src="/_vercel/insights/script.js" strategy="afterInteractive" />
         <Script id="theme-init" strategy="beforeInteractive">{`(() => { document.documentElement.lang = /^\\/en(?:\\/|$)/.test(location.pathname) ? "en" : "tr"; try { const saved = localStorage.getItem("uretir-theme"); const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; document.documentElement.classList.toggle("dark", dark); } catch {} })()`}</Script>
         <a href="#main-content" className="skip-link">
           Ana içeriğe geç
         </a>
         <JsonLd data={[organizationSchema, websiteSchema, siteNavigationSchema]} />
         <AnalyticsEventBridge />
+        <TrafficTracker />
         <LiveLanguageProvider>
           <Header />
           <main id="main-content" tabIndex={-1}>

@@ -2,20 +2,18 @@ name: WhatsApp six-channel publisher
 
 on:
   schedule:
-    - cron: "7,37 * * * *"
+    # Günde sadece 2 seçkin görselli yayın: Sabah 09:30 TSİ (06:30 UTC) ve Akşam 19:30 TSİ (16:30 UTC)
+    - cron: "30 6,16 * * *"
   workflow_dispatch:
     inputs:
       force_publish:
-        description: "Zaman penceresi beklemeden 6 kanala anında yayın gönder"
+        description: "Zaman penceresi beklemeden 6 kanala anında görselli yayın gönder"
         required: false
         default: "1"
       reset_auth:
         description: "Eski bozuk IndexedDB oturum anahtarlarını sıfırla ve temiz QR üret"
         required: false
         default: "0"
-  workflow_run:
-    workflows: ["Production smoke checks"]
-    types: [completed]
   push:
     paths:
       - ".github/workflows/whatsapp-publisher.yml"

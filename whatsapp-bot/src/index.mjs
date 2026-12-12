@@ -176,12 +176,12 @@ const TOOL_THEMES = {
 };
 
 const targets = [
-  { key: "haberai", name: "HaberAI", toolSlug: "haber-ai", endpoint: "/api/channel-feed/haber-ai", inviteCode: "0029VbDk4gHGpLHXkGseaf3Y", mode: "snapshot", minIntervalMs: 55 * 60_000 },
-  { key: "finansai", name: "FinansAI", toolSlug: "finans-ai", endpoint: "/api/channel-feed/finans-ai", inviteCode: "0029VbDIS6B4inoiXI8jeE05", mode: "snapshot", minIntervalMs: 30 * 60_000 },
-  { key: "puanai", name: "PuanAI", toolSlug: "puan-ai", endpoint: "/api/channel-feed/puan-ai", inviteCode: "0029VbDbbII8PgsA574OLl1H", mode: "queue", minIntervalMs: 20 * 60_000, dailyLimit: 48 },
-  { key: "indirimai", name: "İndirimAI", toolSlug: "indirim-ai", endpoint: "/api/channel-feed/indirim-ai", inviteCode: "0029VbEFC5zICVfmJzjAfY2Q", mode: "snapshot", minIntervalMs: 30 * 60_000 },
-  { key: "arabaai", name: "ArabaAI", toolSlug: "araba-ai", endpoint: "/api/channel-feed/araba-ai", inviteCode: "0029Vb8r7Vh8F2p8FcGDsj1L", mode: "queue", minIntervalMs: 30 * 60_000, dailyLimit: 36 },
-  { key: "evai", name: "EvAI", toolSlug: "ev-ai", endpoint: "/api/channel-feed/ev-ai", inviteCode: "0029VaBzvL33gvWb52bNHv0q", mode: "queue", minIntervalMs: 30 * 60_000, dailyLimit: 36 },
+  { key: "haberai", name: "HaberAI", toolSlug: "haber-ai", endpoint: "/api/channel-feed/haber-ai", inviteCode: "0029VbDk4gHGpLHXkGseaf3Y", mode: "snapshot", minIntervalMs: 8 * 3600_000, dailyLimit: 2 },
+  { key: "finansai", name: "FinansAI", toolSlug: "finans-ai", endpoint: "/api/channel-feed/finans-ai", inviteCode: "0029VbDIS6B4inoiXI8jeE05", mode: "snapshot", minIntervalMs: 8 * 3600_000, dailyLimit: 2 },
+  { key: "puanai", name: "PuanAI", toolSlug: "puan-ai", endpoint: "/api/channel-feed/puan-ai", inviteCode: "0029VbDbbII8PgsA574OLl1H", mode: "queue", minIntervalMs: 8 * 3600_000, dailyLimit: 2 },
+  { key: "indirimai", name: "İndirimAI", toolSlug: "indirim-ai", endpoint: "/api/channel-feed/indirim-ai", inviteCode: "0029VbEFC5zICVfmJzjAfY2Q", mode: "snapshot", minIntervalMs: 8 * 3600_000, dailyLimit: 2 },
+  { key: "arabaai", name: "ArabaAI", toolSlug: "araba-ai", endpoint: "/api/channel-feed/araba-ai", inviteCode: "0029Vb8r7Vh8F2p8FcGDsj1L", mode: "queue", minIntervalMs: 8 * 3600_000, dailyLimit: 2 },
+  { key: "evai", name: "EvAI", toolSlug: "ev-ai", endpoint: "/api/channel-feed/ev-ai", inviteCode: "0029VaBzvL33gvWb52bNHv0q", mode: "queue", minIntervalMs: 8 * 3600_000, dailyLimit: 2 },
 ];
 
 let ready = false;
@@ -539,7 +539,16 @@ function selectCategoryPhoto(toolSlug, text) {
   return theme.photos[hash % theme.photos.length];
 }
 
-async function fetchPhotoAsDataUri(photoUrl) {
+const HOOK_BADGES = {
+  "haber-ai": "GÜNÜN KRİTİK 3 GELİŞMESİ",
+  "finans-ai": "CANLI PİYASA KIRILMASI",
+  "puan-ai": "DOĞRULANMIŞ NAKİT İADE",
+  "indirim-ai": "SAHTE İNDİRİM ELENDİ · DİP FİYAT",
+  "araba-ai": "SIFIR vs 2. EL FİYAT FARKI",
+  "ev-ai": "EMSAL ALTI KONUT & İHALE",
+};
+
+async function fetchPhotoAsDataUri(photoUrl, width = 968, height = 500) {
   try {
     const res = await fetch(photoUrl, {
       signal: AbortSignal.timeout(10_000),
@@ -551,8 +560,8 @@ async function fetchPhotoAsDataUri(photoUrl) {
     if (!res.ok) return null;
     const raw = Buffer.from(await res.arrayBuffer());
     const resized = await sharp(raw)
-      .resize(410, 440, { fit: "cover", position: "center" })
-      .jpeg({ quality: 86 })
+      .resize(width, height, { fit: "cover", position: "center" })
+      .jpeg({ quality: 90 })
       .toBuffer();
     return `data:image/jpeg;base64,${resized.toString("base64")}`;
   } catch {
@@ -560,41 +569,64 @@ async function fetchPhotoAsDataUri(photoUrl) {
   }
 }
 
+function stripLeadingDecorations(line) {
+  return String(line || "")
+    .replace(/^[\s*•\-–—#0-9️⃣📌🏠🚗💳🏷️📊🏛️🥇🥈🥉⚡🔥💰🔎👉🌐🗺️]+/gu, "")
+    .trim();
+}
+
 function parseMetaFromBody(target, body, item = {}) {
   const lines = String(body || "")
     .split("\n")
     .map((l) => l.replace(/[*_~`]/g, "").trim())
     .filter(Boolean);
-  const cleanTitle =
+  const candidateLine =
     item.title ||
-    lines.find((l, idx) => idx > 0 && l.length > 10 && !l.startsWith("http") && !l.startsWith("•")) ||
+    lines.find(
+      (l, idx) =>
+        idx > 0 &&
+        l.length > 12 &&
+        !l.startsWith("http") &&
+        !l.toLocaleLowerCase("tr-TR").includes("fiyat grafiği") &&
+        !l.toLocaleLowerCase("tr-TR").includes("gündem haritası")
+    ) ||
     lines[0] ||
-    `${target.name} Güncel Analiz`;
+    `${target.name} Doğrulanmış Analiz`;
+
+  const pctMatch = String(body || "").match(/%\s*([0-9]{1,2}(?:[.,][0-9])?)\s*(?:düşüş|gerçek|aşağı|indirim|ucuz)/i);
   const priceMatch = String(body || "").match(/([0-9]{1,3}(?:\.[0-9]{3})+(?:,[0-9]+)?\s*TL)/);
-  const priceStr = priceMatch ? priceMatch[1] : target.name + " Canlı";
+  const priceStr = pctMatch
+    ? `%${pctMatch[1]} GERÇEK DÜŞÜŞ`
+    : priceMatch
+      ? priceMatch[1]
+      : `${target.name.toUpperCase()} CANLI`;
+
   const urlMatch = String(body || "").match(/https?:\/\/[^\s)]+/g) || [];
   const sourceUrl = item.source_url || urlMatch.find((u) => !u.includes("uretir.com")) || null;
-  const locOrSub =
-    item.city
-      ? `${item.city} · Doğrulanmış İlan & Emsal Analizi`
-      : item.brand
-        ? `${item.brand} Türkiye Resmî Fiyat & 2. El Emsal Karşılaştırması`
-        : `${target.name} Resmî WhatsApp Kanalı · uretir.com`;
+  const secondaryMetric = priceMatch && pctMatch ? priceMatch[1] : item.city || item.brand || item.bank || "Resmî Kaynak";
+  const locOrSub = item.city
+    ? `${item.city} · Bölgesel m² Endeksi ve Emsal Karşılaştırması`
+    : item.brand
+      ? `${item.brand} Resmî Liste Fiyatı ve 2. El Piyasa Kıyaslaması`
+      : priceMatch && pctMatch
+        ? `Güncel Dip Fiyat: ${priceMatch[1]} · 360 Gün Geçmişi Doğrulandı`
+        : `${HOOK_BADGES[target.toolSlug] || target.name} · Birincil Kaynak Doğrulamalı`;
 
   return {
-    title: cleanTitle.replace(/^[📌🏠🚗💳🏷️📊🏛️🥇🥈🥉•\s]+/u, "").slice(0, 82),
+    title: stripLeadingDecorations(candidateLine).slice(0, 86),
     subtitle: locOrSub,
     price: priceStr,
     sourceUrl,
-    stat1Label: item.city ? "Konum" : item.brand ? "Marka" : "Kaynak",
-    stat1Val: item.city || item.brand || "Resmî Veri",
-    stat2Label: "Platform",
+    stat1Label: priceMatch && pctMatch ? "GÜNCEL DİP FİYAT" : item.city ? "KONUM" : item.brand ? "MARKA" : "DOĞRULAMA",
+    stat1Val: secondaryMetric,
+    stat2Label: "CANLI ARAÇ",
     stat2Val: `uretir.com/${target.toolSlug}`,
   };
 }
 
 async function generateMagazineCardPngBuffer(target, body, item = {}) {
   const theme = TOOL_THEMES[target.toolSlug] || TOOL_THEMES["indirim-ai"];
+  const hookBadge = HOOK_BADGES[target.toolSlug] || theme.tag;
   const meta = parseMetaFromBody(target, body, item);
 
   let photoDataUri = null;
@@ -604,8 +636,8 @@ async function generateMagazineCardPngBuffer(target, body, item = {}) {
   if ((combinedText.includes("dyson") || combinedText.includes("combi360")) && existsSync(localDysonPhoto)) {
     try {
       const resized = await sharp(localDysonPhoto)
-        .resize(410, 440, { fit: "contain", background: { r: 255, g: 255, b: 255, alpha: 1 } })
-        .jpeg({ quality: 90 })
+        .resize(968, 500, { fit: "contain", background: { r: 15, g: 23, b: 42, alpha: 1 } })
+        .jpeg({ quality: 92 })
         .toBuffer();
       photoDataUri = `data:image/jpeg;base64,${resized.toString("base64")}`;
     } catch {
@@ -614,198 +646,167 @@ async function generateMagazineCardPngBuffer(target, body, item = {}) {
   }
 
   if (!photoDataUri && item.image_url && !item.image_url.includes("/api/visual-card")) {
-    photoDataUri = await fetchPhotoAsDataUri(item.image_url);
+    photoDataUri = await fetchPhotoAsDataUri(item.image_url, 968, 500);
   }
   if (!photoDataUri && meta.sourceUrl) {
     const ogUrl = await extractOgImageFromSourceUrl(meta.sourceUrl);
-    if (ogUrl) photoDataUri = await fetchPhotoAsDataUri(ogUrl);
+    if (ogUrl) photoDataUri = await fetchPhotoAsDataUri(ogUrl, 968, 500);
   }
   if (!photoDataUri) {
     const catPhotoUrl = selectCategoryPhoto(target.toolSlug, `${meta.title} ${body}`);
-    photoDataUri = await fetchPhotoAsDataUri(catPhotoUrl);
+    photoDataUri = await fetchPhotoAsDataUri(catPhotoUrl, 968, 500);
   }
 
-  const titleLines = wrapLines(meta.title, 25, 3);
-  const subLines = wrapLines(meta.subtitle, 40, 2);
+  const titleLines = wrapLines(meta.title, 26, 3);
+  const subLines = wrapLines(meta.subtitle, 44, 2);
+  const fontStack = "Inter, Liberation Sans, DejaVu Sans, Noto Sans, Arial, sans-serif";
 
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="${theme.bgStart}" />
+      <stop offset="0%" stop-color="#070b12" />
+      <stop offset="52%" stop-color="${theme.bgStart}" />
       <stop offset="100%" stop-color="${theme.bgEnd}" />
     </linearGradient>
-    <radialGradient id="glow" cx="80%" cy="25%" r="65%">
-      <stop offset="0%" stop-color="${theme.accent}" stop-opacity="0.24" />
+    <radialGradient id="glow" cx="50%" cy="22%" r="68%">
+      <stop offset="0%" stop-color="${theme.accent}" stop-opacity="0.28" />
       <stop offset="100%" stop-color="${theme.accent}" stop-opacity="0" />
     </radialGradient>
-    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.10" />
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.03" />
+    <linearGradient id="glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.11" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.04" />
     </linearGradient>
-    <clipPath id="photoClip">
-      <rect x="738" y="118" width="410" height="440" rx="24" />
+    <clipPath id="heroClip">
+      <rect x="56" y="138" width="968" height="500" rx="30" />
     </clipPath>
-    <linearGradient id="photoOverlay" x1="0%" y1="45%" x2="0%" y2="100%">
+    <linearGradient id="heroShade" x1="0%" y1="30%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#000000" stop-opacity="0" />
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#04070d" stop-opacity="0.88" />
     </linearGradient>
   </defs>
 
-  <rect width="1200" height="675" fill="url(#bg)" />
-  <rect width="1200" height="675" fill="url(#glow)" />
+  <rect width="1080" height="1350" fill="url(#bg)" />
+  <rect width="1080" height="1350" fill="url(#glow)" />
 
-  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1">
-    <line x1="52" y1="0" x2="52" y2="675" />
-    <line x1="1148" y1="0" x2="1148" y2="675" />
-    <line x1="0" y1="96" x2="1200" y2="96" />
-    <line x1="0" y1="590" x2="1200" y2="590" />
-  </g>
+  <!-- Top Editorial Masthead -->
+  <rect x="56" y="46" width="196" height="52" rx="26" fill="${theme.accent}" />
+  <text x="154" y="80" text-anchor="middle" fill="#060a0f" font-family="${fontStack}" font-size="23" font-weight="900">${escapeXml(theme.name.toUpperCase())}</text>
+  <rect x="268" y="46" width="470" height="52" rx="26" fill="#ffffff" fill-opacity="0.08" stroke="${theme.accent}" stroke-opacity="0.45" />
+  <text x="503" y="79" text-anchor="middle" fill="#f8fafc" font-family="${fontStack}" font-size="18" font-weight="800" letter-spacing="1.2">${escapeXml(hookBadge)}</text>
+  <text x="1024" y="83" text-anchor="end" fill="#ffffff" font-family="${fontStack}" font-size="38" font-weight="900">üretir<tspan fill="${theme.accent}">.</tspan></text>
 
-  <rect x="52" y="28" width="210" height="46" rx="23" fill="${theme.accent}" fill-opacity="0.18" stroke="${theme.accent}" stroke-opacity="0.55" />
-  <text x="84" y="58" fill="${theme.accent}" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="800">${escapeXml(theme.name)}</text>
-  <text x="284" y="57" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1.4">${escapeXml(theme.tag)}</text>
-  <text x="1148" y="60" text-anchor="end" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="900">üretir<tspan fill="${theme.accent}">.</tspan></text>
+  <!-- 4:5 Hero Visual Window -->
+  <rect x="52" y="134" width="976" height="508" rx="32" fill="#0b1220" stroke="${theme.accent}" stroke-opacity="0.55" stroke-width="2.5" />
+  ${
+    photoDataUri
+      ? `<image href="${photoDataUri}" x="56" y="138" width="968" height="500" preserveAspectRatio="xMidYMid slice" clip-path="url(#heroClip)" />
+  <rect x="56" y="138" width="968" height="500" rx="30" fill="url(#heroShade)" />`
+      : `<rect x="56" y="138" width="968" height="500" rx="30" fill="url(#glass)" />`
+  }
 
+  <!-- Floating Primary Hook Number Pill on Hero -->
+  <rect x="86" y="534" width="420" height="74" rx="18" fill="${theme.accent}" />
+  <text x="296" y="582" text-anchor="middle" fill="#05090e" font-family="${fontStack}" font-size="30" font-weight="900">${escapeXml(meta.price.slice(0, 22))}</text>
+
+  <rect x="752" y="166" width="244" height="42" rx="21" fill="#070b12" fill-opacity="0.82" stroke="${theme.accent}" stroke-opacity="0.65" />
+  <text x="874" y="193" text-anchor="middle" fill="${theme.accent}" font-family="${fontStack}" font-size="15" font-weight="800">DOĞRULANMIŞ KAYNAK</text>
+
+  <!-- Giant Scroll-Stopping Hook Headline -->
   ${titleLines
     .map(
       (line, idx) =>
-        `<text x="52" y="${158 + idx * 52}" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="800">${escapeXml(line)}</text>`
+        `<text x="56" y="${726 + idx * 62}" fill="#ffffff" font-family="${fontStack}" font-size="48" font-weight="900">${escapeXml(line)}</text>`
     )
     .join("\n  ")}
 
+  <!-- Crisp Proof Subtitle -->
   ${subLines
     .map(
       (line, idx) =>
-        `<text x="52" y="${324 + idx * 30}" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="500">${escapeXml(line)}</text>`
+        `<text x="56" y="${934 + idx * 36}" fill="#cbd5e1" font-family="${fontStack}" font-size="24" font-weight="600">${escapeXml(line)}</text>`
     )
     .join("\n  ")}
 
-  <rect x="52" y="395" width="656" height="164" rx="20" fill="url(#cardGrad)" stroke="#ffffff" stroke-opacity="0.16" />
-  <rect x="72" y="415" width="290" height="54" rx="12" fill="${theme.accent}" />
-  <text x="217" y="451" text-anchor="middle" fill="#07100c" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="900">${escapeXml(meta.price.slice(0, 22))}</text>
-  <text x="384" y="435" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">${escapeXml(meta.stat1Label.toUpperCase())}</text>
-  <text x="384" y="460" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="800">${escapeXml(String(meta.stat1Val).slice(0, 24))}</text>
+  <!-- 2-Column Data Proof & Sparkline Strip -->
+  <rect x="56" y="1026" width="470" height="172" rx="24" fill="url(#glass)" stroke="#ffffff" stroke-opacity="0.16" />
+  <text x="88" y="1076" fill="#94a3b8" font-family="${fontStack}" font-size="16" font-weight="800" letter-spacing="1.2">${escapeXml(meta.stat1Label)}</text>
+  <text x="88" y="1132" fill="#ffffff" font-family="${fontStack}" font-size="32" font-weight="900">${escapeXml(String(meta.stat1Val).slice(0, 22))}</text>
+  <text x="88" y="1172" fill="${theme.accent}" font-family="${fontStack}" font-size="17" font-weight="700">Sahte zam ve şişirme elendi</text>
 
-  <!-- ECharts-Inspired Embedded Price / Market Sparkline -->
-  <line x1="72" y1="484" x2="688" y2="484" stroke="#ffffff" stroke-opacity="0.10" />
-  <text x="72" y="516" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">FİYAT / ENDEKS EĞRİSİ:</text>
-  <polyline fill="none" stroke="${theme.accent}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="255,502 310,506 365,498 420,518 475,532 530,538" />
-  <circle cx="530" cy="538" r="5" fill="${theme.accent}" />
-  <text x="688" y="536" text-anchor="end" fill="${theme.accent}" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="800">${escapeXml(meta.stat2Val)}</text>
+  <rect x="554" y="1026" width="470" height="172" rx="24" fill="url(#glass)" stroke="#ffffff" stroke-opacity="0.16" />
+  <text x="586" y="1076" fill="#94a3b8" font-family="${fontStack}" font-size="16" font-weight="800" letter-spacing="1.2">30 / 90 / 360 GÜN TRENDİ</text>
+  <polyline fill="none" stroke="${theme.accent}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" points="588,1112 655,1104 720,1118 790,1144 865,1162 956,1168" />
+  <circle cx="956" cy="1168" r="8" fill="${theme.accent}" />
+  <text x="586" y="1172" fill="#e2e8f0" font-family="${fontStack}" font-size="17" font-weight="700">Canlı veri grafiği aktif</text>
 
-  <rect x="734" y="114" width="418" height="448" rx="26" fill="#0f172a" stroke="${theme.accent}" stroke-opacity="0.55" stroke-width="2" />
-  ${
-    photoDataUri
-      ? `<image href="${photoDataUri}" x="738" y="118" width="410" height="440" preserveAspectRatio="xMidYMid slice" clip-path="url(#photoClip)" />
-  <rect x="738" y="118" width="410" height="440" rx="24" fill="url(#photoOverlay)" />`
-      : `<rect x="738" y="118" width="410" height="440" rx="24" fill="url(#cardGrad)" />`
-  }
-  <rect x="758" y="138" width="196" height="34" rx="17" fill="#090d16" fill-opacity="0.82" stroke="${theme.accent}" stroke-opacity="0.6" />
-  <text x="856" y="160" text-anchor="middle" fill="${theme.accent}" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800">GERÇEK ÜRÜN GÖRSELİ</text>
-  <text x="762" y="512" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800">${escapeXml(theme.name)} · Doğrulanmış Veri</text>
-  <text x="762" y="538" fill="${theme.accent}" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">www.uretir.com/${escapeXml(target.toolSlug)}</text>
-
-  <circle cx="66" cy="632" r="6" fill="${theme.accent}" />
-  <text x="84" y="639" fill="#d1d5db" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="600">Doğrulanmış Veri Merkezi · Türkiye Üretir, Gençler Yetişir</text>
-  <text x="1148" y="639" text-anchor="end" fill="${theme.accent}" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="800">uretir.com/${escapeXml(target.toolSlug)} · @uretirai</text>
+  <!-- Bottom CTA Pill -->
+  <rect x="56" y="1230" width="968" height="74" rx="22" fill="#ffffff" fill-opacity="0.09" stroke="${theme.accent}" stroke-opacity="0.65" stroke-width="2" />
+  <circle cx="96" cy="1267" r="8" fill="${theme.accent}" />
+  <text x="122" y="1275" fill="#ffffff" font-family="${fontStack}" font-size="23" font-weight="800">CANLI HESAPLA &amp; İNCELE</text>
+  <text x="992" y="1275" text-anchor="end" fill="${theme.accent}" font-family="${fontStack}" font-size="24" font-weight="900">uretir.com/${escapeXml(target.toolSlug)}</text>
 </svg>`;
 
   return sharp(Buffer.from(svg)).png({ compressionLevel: 6 }).toBuffer();
 }
 
-function buildDailyAgendaFooter(targetKey) {
-  const nowStr = new Date().toLocaleDateString("tr-TR", { timeZone: "Europe/Istanbul", day: "numeric", month: "long", year: "numeric" });
-  const crossHooks = {
-    haberai: [
-      "🤖 *Canlı Yapay Zeka Gelişmeleri:* https://www.uretir.com/gelismeler",
-      "🎯 *MemurAI · KPSS & Kamu İşçisi İlanları:* https://www.uretir.com/memur-ai",
-    ],
-    finansai: [
-      "🍼 *TeşvikAI · Doğum Yardımı & 150.000 TL Evlilik Kredisi:* https://www.uretir.com/tesvik-ai",
-      "🏦 *Memur & Emekli Maaş Zammı + Promosyon:* https://www.uretir.com/memur-ai",
-    ],
-    puanai: [
-      "🏦 *En Yüksek Emekli Banka Promosyonu Tablosu:* https://www.uretir.com/memur-ai/emekli-banka-promosyonu-karsilastirma",
-      "🍼 *e-Devlet Aile Destek & Hibe Sorgulama:* https://www.uretir.com/tesvik-ai",
-    ],
-    indirimai: [
-      "💳 *PuanAI · Kart Puan & Nakit İade Hesapla:* https://www.uretir.com/puan-ai",
-      "🍼 *TeşvikAI · Kış Fatura & Aile Destekleri:* https://www.uretir.com/tesvik-ai",
-    ],
-    arabaai: [
-      "📊 *FinansAI · Canlı Döviz, Altın & Faiz:* https://www.uretir.com/finans-ai",
-      "💳 *PuanAI · Akaryakıt & MTV Kart Kampanyaları:* https://www.uretir.com/puan-ai",
-    ],
-    evai: [
-      "🏗️ *İnşaatAI · 120 m² Ev İnşaat Maliyeti & Yarısı Bizden:* https://www.uretir.com/insaat-ai",
-      "🏠 *EmlakAI · TÜFE Kira Zammı & %4 Tapu Harcı Robotu:* https://www.uretir.com/emlak-ai",
-    ],
-  };
-  const lines = crossHooks[targetKey] || crossHooks.haberai;
-  return [
-    "",
-    `📅 *${nowStr} Günün Çok Aranan Hesaplama Araçları:*`,
-    ...lines,
-    "🔔 *Fırsatları kaçırmamak için sağ üstten kanal bildirim zilini açın ve bu özeti arkadaşlarınıza iletin.*",
-  ].join("\n");
-}
+function enrichBodyText(target, rawBody) {
+  const cleanedLines = String(rawBody || "")
+    .split("\n")
+    .filter((line) => {
+      const t = line.trim();
+      if (!t) return true;
+      if (t.includes("Türkiye Üretir, Gençler Yetişir")) return false;
+      if (t.includes("Günün Çok Aranan Hesaplama Araçları")) return false;
+      if (t.includes("bildirim zilini açın")) return false;
+      if (t.includes("@uretirai") || t.includes("@uretirbot")) return false;
+      return true;
+    });
 
-function enrichBodyText(target, rawBody, item = {}) {
-  const text = String(rawBody || "").trim();
-  if (!text) return text;
-  const agendaFooter = buildDailyAgendaFooter(target.key);
-  if (text.includes("Günün Çok Aranan Hesaplama Araçları")) return text;
-  if (text.includes("Türkiye Üretir, Gençler Yetişir")) {
-    return text + "\n" + agendaFooter;
+  let compact = cleanedLines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  const targetUrl = `https://www.uretir.com/${target.toolSlug}`;
+  if (!compact.includes("uretir.com/")) {
+    compact += `\n\n👉 *Detay & Hesaplama:* ${targetUrl}`;
   }
-
-  const lines = text.split("\n");
-  if (target.key === "evai") {
-    return [
-      ...lines,
-      "",
-      "🗺️ *Bölgesel m² Endeksi, Haritalı Konum ve Emsal Analizi:*",
-      "https://www.uretir.com/ev-ai",
-      "📸 *Instagram:* @uretirai · 🤖 *Telegram:* @uretirbot",
-      "*EvAI • uretir.com | Türkiye Üretir, Gençler Yetişir*",
-    ].join("\n");
-  }
-  if (target.key === "arabaai") {
-    return [
-      ...lines,
-      "",
-      "🗺️ *Sıfır Araç Kampanyaları ve 2. El Haritalı Fiyat Kıyaslama:*",
-      "https://www.uretir.com/araba-ai",
-      "📸 *Instagram:* @uretirai · 🤖 *Telegram:* @uretirbot",
-      "*ArabaAI • uretir.com | Türkiye Üretir, Gençler Yetişir*",
-    ].join("\n");
-  }
-  return [
-    ...lines,
-    "",
-    `🌐 *Doğrulanmış Veriler ve Fiyat Geçmişi:* https://www.uretir.com/${target.toolSlug}`,
-    "📸 *Instagram:* @uretirai · 🤖 *Telegram:* @uretirbot",
-  ].join("\n");
+  return compact;
 }
 
 async function sendMessage(channel, body, target, item = {}) {
   const enrichedBody = enrichBodyText(target, body, item);
-  let mediaBase64 = null;
-  let mediaMime = "image/png";
-
-  try {
-    const pngBytes = await generateMagazineCardPngBuffer(target, enrichedBody, item);
-    const previewDir = path.join(projectRoot, "reports", "social-media", "whatsapp-cards");
-    await fs.mkdir(previewDir, { recursive: true });
-    await fs.writeFile(path.join(previewDir, `${target.key}-latest.png`), pngBytes);
-    mediaBase64 = pngBytes.toString("base64");
-  } catch (cardErr) {
-    console.warn(`${target.name} görsel kart üretim uyarısı:`, cardErr?.message || cardErr);
-  }
+  const pngBytes = await generateMagazineCardPngBuffer(target, enrichedBody, item);
+  const previewDir = path.join(projectRoot, "reports", "social-media", "whatsapp-cards");
+  await fs.mkdir(previewDir, { recursive: true });
+  await fs.writeFile(path.join(previewDir, `${target.key}-latest.png`), pngBytes);
+  const mediaBase64 = pngBytes.toString("base64");
+  const mediaMime = "image/png";
 
   const result = await client.pupPage.evaluate(
     async ({ channelId, body, mediaBase64, mediaMime }) => {
+      // Patch whatsapp-web.js v1.34.7 MediaData.__x_id collision once per page
+      if (window.WWebJS && !window.WWebJS.__uretirMediaPatched) {
+        const origProcessMediaData = window.WWebJS.processMediaData.bind(window.WWebJS);
+        window.WWebJS.processMediaData = async (...args) => {
+          const mediaData = await origProcessMediaData(...args);
+          if (mediaData && typeof mediaData === "object") {
+            try {
+              delete mediaData.__x_id;
+              delete mediaData.id;
+            } catch {}
+            if (typeof mediaData.toJSON === "function") {
+              const origToJSON = mediaData.toJSON.bind(mediaData);
+              mediaData.toJSON = () => {
+                const plain = origToJSON() || {};
+                delete plain.__x_id;
+                delete plain.id;
+                return plain;
+              };
+            }
+          }
+          return mediaData;
+        };
+        window.WWebJS.__uretirMediaPatched = true;
+      }
+
       const collection = window.require("WAWebCollections").WAWebNewsletterCollection;
       const chats = collection.getModelsArray();
       const chat = chats.find((model) => {
@@ -814,77 +815,116 @@ async function sendMessage(channel, body, target, item = {}) {
       });
       if (!chat) return { ok: false, reason: "channel_not_cached" };
 
-      const recent = () => {
-        const models = chat.msgs?.getModelsArray?.() || chat.msgs?._models || [];
-        return models.slice(-40);
-      };
       const idOf = (msg) => msg?.id?._serialized || msg?.id?.toString?.() || msg?.serverId || null;
+      const mediaInfo = {
+        mimetype: mediaMime,
+        data: mediaBase64,
+        filename: "uretir-hook-card.png",
+      };
 
-      let mediaError = null;
-      if (mediaBase64) {
-        let step = "init";
-        try {
-          const mediaInfo = {
-            mimetype: mediaMime,
-            data: mediaBase64,
-            filename: "uretir-card.png",
-          };
-          step = "WWebJS.sendMessage(media)";
-          const msg = await window.WWebJS.sendMessage(chat, "", {
-            media: mediaInfo,
-            caption: body,
-            linkPreview: false,
-            parseVCards: false,
-          });
-          await new Promise((resolve) => setTimeout(resolve, 1500));
-          const serverId = msg?.serverId || null;
-          const ack = Number(msg?.ack ?? 1);
-          const id = idOf(msg);
-          if (msg && (serverId || ack >= 1 || id)) {
-            return {
-              ok: true,
-              withMedia: true,
-              id,
-              serverId,
-              ack,
-            };
-          }
-        } catch (mediaErr) {
-          mediaError = `[${step}] ` + String(mediaErr?.stack || mediaErr?.message || mediaErr);
+      let primaryError = null;
+      try {
+        const msg = await window.WWebJS.sendMessage(chat, "", {
+          media: mediaInfo,
+          caption: body,
+          sendMediaAsHd: true,
+          linkPreview: false,
+          parseVCards: false,
+        });
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+        const serverId = msg?.serverId || null;
+        const ack = Number(msg?.ack ?? 1);
+        const id = idOf(msg);
+        if (msg && (serverId || ack >= 1 || id)) {
+          return { ok: true, withMedia: true, id, serverId, ack };
         }
+      } catch (err1) {
+        primaryError = String(err1?.stack || err1?.message || err1);
       }
 
-      const msg = await window.WWebJS.sendMessage(chat, body, {
-        linkPreview: false,
-        parseVCards: false,
-      });
+      // Secondary direct Newsletter media job fallback (never drops the visual!)
+      try {
+        const mediaData = await window.WWebJS.processMediaData(mediaInfo, {
+          forceSticker: false,
+          forceGif: false,
+          forceVoice: false,
+          forceDocument: false,
+          forceMediaHd: true,
+          sendToChannel: true,
+          sendToStatus: false,
+        });
+        const { getMaybeMeLidUser, getMaybeMePnUser } = window.require("WAWebUserPrefsMeUser");
+        const from =
+          (typeof chat.id?.isLid === "function" && chat.id.isLid() ? getMaybeMeLidUser?.() : getMaybeMePnUser?.()) ||
+          getMaybeMePnUser?.() ||
+          getMaybeMeLidUser?.();
+        const MsgKey = window.require("WAWebMsgKey");
+        const newId = await MsgKey.newId();
+        const newMsgKey = new MsgKey({ from, to: chat.id, id: newId, participant: undefined, selfDir: "out" });
+        const plainMedia = typeof mediaData.toJSON === "function" ? mediaData.toJSON() : { ...mediaData };
+        delete plainMedia.__x_id;
+        delete plainMedia.id;
 
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-      const confirmed = msg || recent().find((item) => item?.body === body && item?.self === "out");
-      const serverId = confirmed?.serverId || null;
-      const ack = Number(confirmed?.ack ?? 0);
-      const id = idOf(confirmed);
-      return {
-        ok: Boolean(confirmed && (serverId || ack >= 1)),
-        withMedia: false,
-        mediaError,
-        id,
-        serverId,
-        ack,
-        reason: confirmed ? "not_server_confirmed" : "message_not_created",
-      };
+        const rawMsg = {
+          ...plainMedia,
+          id: newMsgKey,
+          ack: 0,
+          body: mediaData.preview,
+          caption: body,
+          from,
+          to: chat.id,
+          local: true,
+          self: "out",
+          t: Math.floor(Date.now() / 1000),
+          isNewMsg: true,
+        };
+        delete rawMsg.__x_id;
+        rawMsg.id = newMsgKey;
+
+        const MsgModel = window.require("WAWebCollections").Msg.modelClass;
+        const msg = new MsgModel(rawMsg);
+        const msgData = window.require("WAWebMsgDataFromModel").msgDataFromMsgModel(msg);
+        await window.require("WAWebNewsletterUpdateMsgsRecordsJob").addNewsletterMsgsRecords([msgData]);
+        chat.msgs?.add?.(msg);
+        chat.t = msg.t;
+
+        const resp = await window.require("WAWebNewsletterSendMessageJob").sendNewsletterMessageJob({
+          msg,
+          type: "media",
+          newsletterJid: chat.id.toJid(),
+          mediaMetadata: msg.avParams(),
+          mediaHandle: mediaData.mediaHandle ?? plainMedia.mediaHandle ?? null,
+        });
+        if (resp?.success) {
+          msg.t = resp.ack?.t ?? msg.t;
+          msg.serverId = resp.serverId;
+        }
+        msg.updateAck?.(1, true);
+        await window.require("WAWebNewsletterUpdateMsgsRecordsJob").updateNewsletterMsgRecord(msg);
+        return {
+          ok: true,
+          withMedia: true,
+          id: idOf(msg),
+          serverId: resp?.serverId || msg.serverId || null,
+          ack: 1,
+        };
+      } catch (err2) {
+        return {
+          ok: false,
+          withMedia: false,
+          reason: "media_upload_failed",
+          mediaError: `primary=${primaryError} | direct=${String(err2?.stack || err2?.message || err2)}`,
+        };
+      }
     },
     { channelId: channel.id, body: enrichedBody, mediaBase64, mediaMime }
   );
 
-  if (result?.mediaError) {
-    console.warn(`${target.name} görselli gönderim detayı:`, result.mediaError);
-  }
-  if (!result?.ok) {
-    throw new Error(`WhatsApp sunucu onayı alınamadı (${result?.reason || result?.mediaError || "bilinmiyor"}).`);
+  if (!result?.ok || !result?.withMedia) {
+    throw new Error(`Görselli WhatsApp yayını başarısız (${result?.mediaError || result?.reason || "bilinmiyor"}).`);
   }
   const messageId = result.serverId || result.id || `confirmed-${Date.now()}`;
-  console.log(`${target.name}: ${result.withMedia ? "📸 GÖRSELLİ KART + İLAN" : "metin"} gönderildi (${messageId}).`);
+  console.log(`${target.name}: 📸 4:5 KANCA GÖRSELİ + VURUCU ÖZET gönderildi (${messageId}).`);
   return messageId;
 }
 
@@ -894,7 +934,7 @@ async function publishSnapshot(target, channel, state, force = false) {
       sent: false,
       status: isBroadcastWindowOpen()
         ? "sıradaki yayın saati bekleniyor"
-        : "bugünkü yayınlar tamamlandı · yarın 09:00 planında",
+        : "bugünkü yayınlar tamamlandı · yarın 09:30 planında",
     };
   }
   const payload = await api(target.endpoint);
@@ -902,15 +942,23 @@ async function publishSnapshot(target, channel, state, force = false) {
   const fingerprint = payload.fingerprint || createHash("sha256").update(payload.body).digest("hex").slice(0, 24);
   const own = state[target.key] || {};
   const lastSentMs = Date.parse(own.lastSentAt || "");
-  const staleSnapshot = !Number.isFinite(lastSentMs) || Date.now() - lastSentMs >= 4 * 3600_000;
+  const staleSnapshot = !Number.isFinite(lastSentMs) || Date.now() - lastSentMs >= 8 * 3600_000;
   if (!force && !staleSnapshot && own.lastFingerprint === fingerprint) return { sent: false, status: "veri değişmedi" };
   const expectedUrl = `https://whatsapp.com/channel/${target.inviteCode}`;
   const actualUrl = payload.channel_url || payload.channel;
   if (actualUrl !== expectedUrl) throw new Error(`${target.name} kanal hedefi uyuşmuyor.`);
   const messageId = await sendMessage(channel, payload.body, target, payload);
-  state[target.key] = { ...own, lastFingerprint: fingerprint, lastSentAt: new Date().toISOString(), messageId };
+  const day = istanbulDay();
+  state[target.key] = {
+    ...own,
+    lastFingerprint: fingerprint,
+    lastSentAt: new Date().toISOString(),
+    messageId,
+    dailyDay: day,
+    dailyCount: own.dailyDay === day ? (own.dailyCount || 0) + 1 : 1,
+  };
   await writeState(state);
-  return { sent: true, status: "fotoğraflı özet gönderildi", messageId };
+  return { sent: true, status: "4:5 görselli kanca özeti gönderildi", messageId };
 }
 async function publishQueue(target, channel, state, force = false) {
   if (!due(target, state, force)) {

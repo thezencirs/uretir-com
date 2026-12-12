@@ -52,18 +52,19 @@ export async function GET(request: NextRequest) {
     const gram = selected.find((x) => x.id === "GRAM");
     const bist = selected.find((x) => x.id === "XU100.IS");
 
+    const hookMove =
+      gram && gram.change !== null && Math.abs(gram.change) >= 0.4
+        ? `Gram Altın ${formatPrice(gram.price, gram.unit)} (${gram.change > 0 ? "+" : ""}${gram.change.toFixed(2)}%)`
+        : usd
+          ? `Dolar ${formatPrice(usd.price, usd.unit)} · Altın ${gram ? formatPrice(gram.price, gram.unit) : ""}`
+          : "Piyasalarda Günün Rakamları";
+
     const body = [
-      "📊 *FİNANSAI | CANLI PİYASA & EKONOMİ RAPORU*",
+      `📊 *PİYASA ÖZETİ: ${hookMove}*`,
       "",
-      "💱 *Anlık Döviz, Altın, Borsa ve Emtia Gösterge Tablosu:*",
       ...rows,
       "",
-      "🧠 *FinansAI Özeti:* Döviz kurları, gram altın, BIST 100 endeksi ve küresel emtia verileri resmî piyasa akışlarıyla senkronize güncellenmektedir.",
-      "",
-      "🔎 *Canlı Grafikler ve Detaylı Piyasa Ekranı:*",
-      "https://www.uretir.com/finans-ai",
-      "",
-      "*FinansAI • uretir.com | Türkiye Üretir, Gençler Yetişir*",
+      "👉 *Canlı Grafik & Hesaplama:* https://www.uretir.com/finans-ai",
     ].join("\n");
 
     const cardParams = new URLSearchParams({

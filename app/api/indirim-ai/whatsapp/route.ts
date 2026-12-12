@@ -14,22 +14,13 @@ const medals = ["🥇", "🥈", "🥉"];
 
 function row(entry: RankedPriceDeal, index: number) {
   const i = entry.item;
-  const why = entry.qualified
-    ? `${i.windowDays} günlük fiyat geçmişinde *DÖNEM DİBİ* · Zirveden *%${i.dropFromHighPct.toFixed(1)} daha ucuz*`
-    : `Takip geçmişi: ${i.coverageDays} gün (${i.observedDays} ayrı gözlem) · Zirveden *%${i.dropFromHighPct.toFixed(1)} aşağıda*`;
-  return [
-    `${medals[index]} *${index + 1}. FIRSAT · ${i.merchantName.toUpperCase()}*`,
-    `📌 *${i.productName}*`,
-    `💰 Güncel Dip Fiyat: *${tl(i.currentPrice)}* _(Zirve: ~${tl(i.windowHigh)}~)_`,
-    `📊 Analiz: ${why}`,
-    `🔗 Doğrudan Ürün: ${i.sourceUrl}`,
-  ].join("\n");
+  return `${medals[index]} *${i.productName.slice(0, 68)}*\n💰 *${tl(i.currentPrice)}* _(Zirve: ~${tl(i.windowHigh)}~ · %${i.dropFromHighPct.toFixed(0)} düşüş · ${i.merchantName})_\n🔗 ${i.sourceUrl}`;
 }
 
 export async function GET(r: NextRequest) {
   try {
     const report = await withReadRetry(() => getPriceLowReport()),
-      top = rankPriceDeals(report);
+      top = rankPriceDeals(report).slice(0, 3);
     if (!top.length)
       return NextResponse.json({
         channel_url: whatsappChannel,
@@ -40,14 +31,9 @@ export async function GET(r: NextRequest) {
 
     const lead = top[0].item;
     const body = [
-      "🏷️ *İNDİRİMAI | 30/90/360 GÜN DİP FİYAT RADARI*",
-      "Sahte indirimleri eleyen gerçek fiyat geçmişi algoritmasıyla günün en avantajlı 3 ürünü:",
+      `🔥 *SAHTE İNDİRİM DEĞİL, BELGELİ DİP FİYAT: %${lead.dropFromHighPct.toFixed(0)} Gerçek Düşüş!*`,
       ...top.map(row),
-      "",
-      "🔎 *Tüm Dip Fiyatlı Ürünleri ve Fiyat Grafiğini İncele:*",
-      "https://www.uretir.com/indirim-ai",
-      "",
-      "*İndirimAI • uretir.com | Türkiye Üretir, Gençler Yetişir*",
+      `📊 *360 Günlük Fiyat Grafiği:* https://www.uretir.com/indirim-ai`,
     ].join("\n\n");
 
     const fingerprint = createHash("sha256")

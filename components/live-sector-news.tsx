@@ -14,6 +14,20 @@ const TABS: Array<{ key: SectorPulseKey; label: string; href: string }> = [
   { key: "emlak-ai", label: "🏠 Emlak & Kira", href: "/emlak-ai" },
 ];
 
+const shelfKey = "uretir:radar:v1";
+const identity = (item: LivePulseItem) => JSON.stringify([item.sourceUrl, item.title]);
+const guide = (item: LivePulseItem) => item.id.startsWith(item.sector + "-fb-");
+
+function readShelf(): LivePulseItem[] {
+  try {
+    const values = JSON.parse(localStorage.getItem(shelfKey) || "[]");
+    return values.filter((v: LivePulseItem) =>
+      v && [v.title, v.id, v.sourceUrl, v.sourceName, v.badge, v.publishedAt].every(x => typeof x === "string")
+      && /^https?:\/\//i.test(v.sourceUrl)
+    ).slice(0, 60);
+  } catch { return []; }
+}
+
 export function LiveSectorNews({
   defaultSector = "yapay-zeka",
   showTabs = false,
@@ -34,9 +48,75 @@ export function LiveSectorNews({
   const [checkedAt, setCheckedAt] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(true);
 
+  const [preferred, setPreferred] = useState("");
+  const [saved, setSaved] = useState<LivePulseItem[]>([]);
+  const [library, setLibrary] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [fresh, setFresh] = useState<string[]>([]);
+
+  useEffect(() => {
+    function sync() { setSaved(readShelf()); }
+    const timer = window.setTimeout(() => {
+      sync();
+      if (!showTabs) return;
+      try {
+        const key = localStorage.getItem("uretir:first-sector");
+        const tab = TABS.find(t => t.key === key);
+        if (tab) {
+          setPreferred(tab.key);
+          if (tab.key !== defaultSector) {
+            setSector(tab.key);
+            setItems([]);
+            setCheckedAt("");
+          }
+        }
+      } catch { /* Preferences are optional */ }
+    }, 0);
+    window.addEventListener("storage", sync);
+    return () => { clearTimeout(timer); window.removeEventListener("storage", sync); };
+  }, [showTabs, defaultSector]);
+
+  function toggle(item: LivePulseItem) {
+    const exists = saved.some(x => identity(x) === identity(item));
+    if (!exists && saved.length >= 60) {
+      setNotice("60 kayıt sınırına ulaştın. Yeni kayıt için birini kaldır.");
+      return;
+    }
+    const next = exists ? saved.filter(x => identity(x) !== identity(item)) : [item, ...saved];
+    setSaved(next);
+    try {
+      localStorage.setItem(shelfKey, JSON.stringify(next));
+      setNotice(exists ? "Kayıt kaldırıldı." : "Bu tarayıcıya kaydedildi.");
+    } catch { setNotice("Tarayıcı depolaması kapalı. Değişiklik geçici."); }
+  }
+
+  async function share(item: LivePulseItem) {
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: item.title, url: item.sourceUrl });
+      } else {
+        await navigator.clipboard.writeText(item.title + "\n" + item.sourceUrl);
+        setNotice("Başlık ve kaynak bağlantısı kopyalandı.");
+      }
+    } catch (error) {
+      if (!(error instanceof Error && error.name === "AbortError"))
+        setNotice("Paylaşım açılamadı. Kaynağa Git bağlantısını kopyalayabilirsin.");
+    }
+  }
+
   useEffect(() => {
     let active = true;
+    const key = "uretir:seen:" + sector;
+    let previous: string[] | null = null;
+    try {
+      const ids = JSON.parse(localStorage.getItem(key) || "null");
+      if (Array.isArray(ids)) previous = ids;
+    } catch { /* Optional browser storage */ }
+    let busy = false;
     const load = async () => {
+      if (busy) return;
+      busy = true;
       setLoading(true);
       try {
         const res = await fetch(`/api/sector-pulse?sector=${encodeURIComponent(sector)}&limit=${limit}`, {
@@ -44,13 +124,23 @@ export function LiveSectorNews({
         });
         if (!res.ok) throw new Error("HTTP error");
         const data = await res.json();
-        if (active && Array.isArray(data?.items)) {
+        if (!Array.isArray(data?.items) || data.sector !== sector) throw new Error("Invalid feed");
+        if (active) {
+          setFailed(false);
+          const ids = (data.items as LivePulseItem[]).filter(i => !guide(i)).map(identity);
+          const baseline = previous;
+          setFresh(old => baseline ? ids.filter(id => old.includes(id) || !baseline.includes(id)) : []);
+          if (ids.length) {
+            previous = [...new Set([...ids, ...(previous || [])])].slice(0, 100);
+            try { localStorage.setItem(key, JSON.stringify(previous)); } catch { /* Memory only */ }
+          }
           setItems(data.items);
           setCheckedAt(data.checkedAt || new Date().toISOString());
         }
       } catch {
-        // Keep existing items if network hiccups
+        if (active) setFailed(true);
       } finally {
+        busy = false;
         if (active) setLoading(false);
       }
     };
@@ -73,7 +163,7 @@ export function LiveSectorNews({
         <div>
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-500/10 px-3.5 py-1 text-xs font-bold tracking-wider text-emerald-300 uppercase">
             <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-            Canlı Otonom Haber &amp; Duyuru Radarı
+            {library ? "Kaydettiklerim" : "Haber ve Duyuru Radarı"}
           </div>
           <h2 className="mt-2.5 text-xl md:text-2xl font-extrabold text-white flex items-center gap-2">
             <Sparkles className="h-5 w-5 text-emerald-400 shrink-0" />
@@ -83,7 +173,7 @@ export function LiveSectorNews({
         </div>
 
         <div className="flex items-center gap-3">
-          {checkedAt && (
+          {!library && checkedAt && (
             <span className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-300">
               <RefreshCw className={`h-3.5 w-3.5 text-emerald-400 ${loading ? "animate-spin" : ""}`} />
               Son kontrol:{" "}
@@ -111,9 +201,21 @@ export function LiveSectorNews({
               <button
                 key={tab.key}
                 type="button"
-                onClick={() => setSector(tab.key)}
+                aria-pressed={isSelected && !library}
+                onClick={() => {
+                  setLibrary(false);
+                  setNotice("");
+                  if (!isSelected) {
+                    setItems([]);
+                    setCheckedAt("");
+                    setFailed(false);
+                    setLoading(true);
+                    setFresh([]);
+                    setSector(tab.key);
+                  }
+                }}
                 className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
-                  isSelected
+                  isSelected && !library
                     ? "bg-emerald-400 text-slate-950 shadow-md shadow-emerald-500/20"
                     : "border border-white/10 bg-white/5 text-slate-200 hover:bg-white/10"
                 }`}
@@ -125,15 +227,36 @@ export function LiveSectorNews({
         </div>
       )}
 
+      <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-slate-300">
+        <button type="button" aria-pressed={library} onClick={() => { setLibrary(!library); setNotice(""); }}
+          className="rounded-xl bg-[#c8f560] px-4 py-2 font-bold text-slate-950 hover:bg-white">
+          {library ? "← Akışa dön" : "Kaydettiklerim · " + saved.length}
+        </button>
+        {showTabs && !library && (
+          <button type="button" aria-pressed={preferred === sector}
+            className="rounded-xl border border-white/20 px-3 py-2 text-white"
+            onClick={() => {
+              const next = preferred === sector ? "" : sector;
+              try {
+                localStorage.setItem("uretir:first-sector", next);
+                setPreferred(next);
+                setNotice(next ? "Bu bölüm bir sonraki ziyaretinde önce açılacak." : "Varsayılan sıralamaya döndün.");
+              } catch { setNotice("Tercih bu tarayıcıda saklanamadı."); }
+            }}>
+            {preferred === sector ? "★ Önceliği kaldır" : "☆ Önce bu konuyu göster"}
+          </button>
+        )}
+        <span role="status">{notice || (library ? "Bu tarayıcıdaki kayıtların" : failed ? "Akış yenilenemedi. Sonraki kontrolde tekrar denenecek." : fresh.length ? fresh.length + " yeni başlık" : "Daha sonra okumak için kaydet.")}</span>
+      </div>
       <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {items.map((item) => (
+        {(library ? saved : items).map((item) => (
           <article
-            key={item.id}
+            key={identity(item)}
             className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-4 hover:border-emerald-400/40 hover:bg-white/[0.07] transition"
           >
             <div>
               <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-emerald-300">
-                <span className="rounded-md bg-emerald-500/15 px-2 py-0.5">{item.badge}</span>
+                <span className="rounded-md bg-emerald-500/15 px-2 py-0.5">{guide(item) ? "Kaynak rehberi" : (!library && fresh.includes(identity(item)) ? "Yeni · " : "") + item.badge}</span>
                 <span className="text-slate-400 truncate max-w-[150px]">{item.sourceName}</span>
               </div>
               <h3 className="mt-2.5 text-sm font-bold text-white leading-snug line-clamp-3">
@@ -143,7 +266,7 @@ export function LiveSectorNews({
 
             <div className="mt-4 flex items-center justify-between gap-2 border-t border-white/10 pt-3 text-xs">
               <span className="text-slate-400">
-                {new Date(item.publishedAt).toLocaleDateString("tr-TR", {
+                {guide(item) ? "Kaynak bağlantısı" : new Date(item.publishedAt).toLocaleDateString("tr-TR", {
                   day: "numeric",
                   month: "short",
                   hour: "2-digit",
@@ -160,12 +283,19 @@ export function LiveSectorNews({
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </div>
+            <div className="mt-3 flex gap-4 text-xs font-bold text-emerald-200">
+              <button type="button" className="py-2" onClick={() => toggle(item)}
+                aria-pressed={saved.some(x => identity(x) === identity(item))}>
+                {saved.some(x => identity(x) === identity(item)) ? "✓ Kaydı kaldır" : "＋ Kaydet"}
+              </button>
+              <button type="button" className="py-2" onClick={() => share(item)}>Paylaş ↗</button>
+            </div>
           </article>
         ))}
 
-        {!items.length && (
+        {!(library ? saved : items).length && (
           <div className="col-span-full rounded-2xl border border-white/10 bg-white/5 p-5 text-center text-sm text-slate-300">
-            Canlı yapay zeka ve sektör gelişmeleri yükleniyor...
+            {library ? "Henüz kaydın yok. Akışta Kaydet’e dokun." : loading ? "Gelişmeler yükleniyor…" : failed ? "Kaynağa ulaşılamadı." : "Bu konuda henüz içerik yok."}
           </div>
         )}
       </div>

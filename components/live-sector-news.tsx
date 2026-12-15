@@ -48,6 +48,7 @@ export function LiveSectorNews({
   const [checkedAt, setCheckedAt] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(true);
 
+  const [ready, setReady] = useState(!showTabs);
   const [preferred, setPreferred] = useState("");
   const [saved, setSaved] = useState<LivePulseItem[]>([]);
   const [library, setLibrary] = useState(false);
@@ -59,6 +60,7 @@ export function LiveSectorNews({
     function sync() { setSaved(readShelf()); }
     const timer = window.setTimeout(() => {
       sync();
+      setReady(true);
       if (!showTabs) return;
       try {
         const key = localStorage.getItem("uretir:first-sector");
@@ -106,6 +108,7 @@ export function LiveSectorNews({
   }
 
   useEffect(() => {
+    if (!ready) return;
     let active = true;
     const key = "uretir:seen:" + sector;
     let previous: string[] | null = null;
@@ -150,7 +153,7 @@ export function LiveSectorNews({
       active = false;
       clearInterval(timer);
     };
-  }, [sector, limit]);
+  }, [sector, limit, ready]);
 
   const activeTab = TABS.find((t) => t.key === sector) || TABS[0];
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { matchNews, normalizeTitle } from "@/lib/radar-match";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, RefreshCw, Sparkles } from "lucide-react";
@@ -32,7 +33,7 @@ export function LiveSectorNews({
   defaultSector = "yapay-zeka",
   showTabs = false,
   title = "Canlı Yapay Zeka & Sektör Gelişmeleri",
-  subtitle = "Resmî ajanslar ve teknoloji kaynaklarından saatlik güncellenen doğrulanmış haber akışı.",
+  subtitle = "Yayıncı başlıkları ve kaynak bağlantıları.",
   limit = 6,
   sectionId = "canli-yapay-zeka-akisi",
 }: {
@@ -48,6 +49,16 @@ export function LiveSectorNews({
   const [checkedAt, setCheckedAt] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(true);
 
+  const [references,setReferences]=useState<Array<{sourceUrl:string;sourceName:string}>>([]);
+  const [topics, setTopics] = useState<string[]>([]);
+  const [personal, setPersonal] = useState(false);
+  const topicKey="uretir:topics:v1";
+  function updateTopics(next:string[]){
+    setTopics(next);
+    setNotice("");
+    try{localStorage.setItem(topicKey,JSON.stringify(next))}
+    catch{setNotice("Konu tercihi yalnız bu oturumda geçerli.")}
+  }
   const [ready, setReady] = useState(!showTabs);
   const [preferred, setPreferred] = useState("");
   const [saved, setSaved] = useState<LivePulseItem[]>([]);
@@ -60,6 +71,10 @@ export function LiveSectorNews({
     function sync() { setSaved(readShelf()); }
     const timer = window.setTimeout(() => {
       sync();
+      try{
+        const raw=JSON.parse(localStorage.getItem(topicKey)||"[]");
+        if(Array.isArray(raw))setTopics(raw.filter(t=>typeof t==="string"&&t.length<=48).slice(0,10));
+      }catch{ /* optional */ }
       setReady(true);
       if (!showTabs) return;
       try {
@@ -70,6 +85,7 @@ export function LiveSectorNews({
           if (tab.key !== defaultSector) {
             setSector(tab.key);
             setItems([]);
+            setReferences([]);
             setCheckedAt("");
           }
         }
@@ -94,6 +110,7 @@ export function LiveSectorNews({
   }
 
   async function share(item: LivePulseItem) {
+    if(guide(item)) item={...item,title:item.sourceName+" yayınlarını incele"};
     try {
       if (navigator.share) {
         await navigator.share({ title: item.title, url: item.sourceUrl });
@@ -108,7 +125,7 @@ export function LiveSectorNews({
   }
 
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || library) return;
     let active = true;
     const key = "uretir:seen:" + sector;
     let previous: string[] | null = null;
@@ -138,6 +155,7 @@ export function LiveSectorNews({
             try { localStorage.setItem(key, JSON.stringify(previous)); } catch { /* Memory only */ }
           }
           setItems(data.items);
+          setReferences(data.references || []);
           setCheckedAt(data.checkedAt || new Date().toISOString());
         }
       } catch {
@@ -153,8 +171,10 @@ export function LiveSectorNews({
       active = false;
       clearInterval(timer);
     };
-  }, [sector, limit, ready]);
+  }, [sector, limit, ready, library]);
 
+  const matches=matchNews(items,saved,topics);
+  const visible=library?saved:personal?items.filter(x=>matches.has(x.id)):items;
   const activeTab = TABS.find((t) => t.key === sector) || TABS[0];
 
   return (
@@ -179,8 +199,8 @@ export function LiveSectorNews({
           {!library && checkedAt && (
             <span className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-300">
               <RefreshCw className={`h-3.5 w-3.5 text-emerald-400 ${loading ? "animate-spin" : ""}`} />
-              Son kontrol:{" "}
-              {new Date(checkedAt).toLocaleTimeString("tr-TR", {
+              Akış kontrolü · 
+              {new Date(checkedAt).toLocaleString("tr-TR", { day:"numeric", month:"short", timeZone:"Europe/Istanbul",
                 hour: "2-digit",
                 minute: "2-digit",
               })}
@@ -190,7 +210,7 @@ export function LiveSectorNews({
             href={activeTab.href}
             className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 px-3.5 py-1.5 text-xs font-bold text-emerald-200 hover:bg-emerald-500/30 transition"
           >
-            Tüm Akış
+            İlgili aracı aç
             <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -207,9 +227,11 @@ export function LiveSectorNews({
                 aria-pressed={isSelected && !library}
                 onClick={() => {
                   setLibrary(false);
+                  setPersonal(false);
                   setNotice("");
                   if (!isSelected) {
                     setItems([]);
+                    setReferences([]);
                     setCheckedAt("");
                     setFailed(false);
                     setLoading(true);
@@ -251,8 +273,45 @@ export function LiveSectorNews({
         )}
         <span role="status">{notice || (library ? "Bu tarayıcıdaki kayıtların" : failed ? "Akış yenilenemedi. Sonraki kontrolde tekrar denenecek." : fresh.length ? fresh.length + " yeni başlık" : "Daha sonra okumak için kaydet.")}</span>
       </div>
+      {!library && <div className="mt-5 rounded-2xl border border-white/15 bg-black/15 p-4 text-sm text-white">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <strong>Konularım</strong>
+          <button type="button" aria-pressed={personal} className="rounded-xl bg-emerald-200 px-4 py-2 font-bold text-black" onClick={()=>setPersonal(!personal)}>
+            {personal?"Tüm başlıkları göster":"Bana özel · "+matches.size}
+          </button>
+        </div>
+        <p className="my-2 text-xs leading-5 text-slate-300">Bu sekmedeki başlıklar, takip ettiğin ifadeler ve kaydettiğin haberlerle ortak kelimelerine göre bu tarayıcıda eşleştirilir. En fazla 10 konu ekleyebilirsin.</p>
+        <form className="flex flex-wrap gap-2" onSubmit={e=>{
+          e.preventDefault();
+          const input=String(new FormData(e.currentTarget).get("keyword")||"").trim();
+          const key=normalizeTitle(input);
+          if(!key || input.length>48){setNotice("Bir konu yaz.");return}
+          if(topics.some(t=>normalizeTitle(t)===key)){setNotice("Bu konuyu zaten takip ediyorsun.");return}
+          if(topics.length>=10){setNotice("Önce bir konu kaldır.");return}
+          updateTopics([...topics,input]);
+          e.currentTarget.reset();
+        }}>
+          <input className="min-w-0 flex-1 rounded-xl border border-white/20 bg-black/25 px-3 py-2" aria-label="Takip edilecek ifade" placeholder="Örn. KPSS, TOKİ veya kira" name="keyword" maxLength={48} required/>
+          <button className="rounded-xl border border-white/30 px-3 py-2">＋ Takip et</button>
+        </form>
+        {topics.map(t=><button type="button" key={t} className="mr-2 mt-2 max-w-full break-words rounded-xl bg-white/10 px-3 py-2" aria-label={t+" takibini bırak"} onClick={()=>updateTopics(topics.filter(x=>x!==t))}>{t} ×</button>)}
+        <p className="mt-3 text-xs text-slate-300">{items.some(guide)&&!personal?"Güncel haber alınamadı. Kaynak rehberi gösteriliyor.":"Google Haberler RSS üzerinden yayıncı başlıkları. İddialar ayrıca doğrulanmadı."}</p>
+        {references.length>0&&<div className="mt-2 flex flex-wrap gap-3 text-xs">Kaynağından kontrol et
+          {references.map(ref=><a className="text-emerald-200 underline" key={ref.sourceUrl} href={ref.sourceUrl} target="_blank" rel="noreferrer">{ref.sourceName} ↗</a>)}
+        </div>}
+        {topics.length>0&&<details className="mt-4">
+          <summary className="cursor-pointer">Toplulukta ve sosyal ağlarda ara</summary>
+          <p className="my-2 text-xs">Dış bağlantılar seçtiğin ifadeyi Google’da ilgili siteyle sınırlandırarak arar. Sonuçlar kişisel görüş içerebilir.</p>
+          {topics.map(t=><div key={t} className="mt-3 flex flex-wrap gap-3 text-xs">
+            <b>{t}</b>
+            <Link className="underline" href={"/kaynaklar/topluluk?q="+encodeURIComponent(t)}>Üretir</Link>
+            {[["X","x.com"],["Threads","threads.com"],["Ekşi Sözlük","eksisozluk.com"]].map(([name,domain])=>
+              <a key={name} className="underline" target="_blank" rel="noreferrer" href={"https://www.google.com/search?q="+encodeURIComponent("site:"+domain+" "+t)}>{name} ↗</a>)}
+          </div>)}
+        </details>}
+      </div>}
       <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {(library ? saved : items).map((item) => (
+        {visible.map((item) => (
           <article
             key={identity(item)}
             className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-4 hover:border-emerald-400/40 hover:bg-white/[0.07] transition"
@@ -260,17 +319,18 @@ export function LiveSectorNews({
             <div>
               <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-emerald-300">
                 <span className="rounded-md bg-emerald-500/15 px-2 py-0.5">{guide(item) ? "Kaynak rehberi" : (!library && fresh.includes(identity(item)) ? "Yeni · " : "") + item.badge}</span>
-                <span className="text-slate-400 truncate max-w-[150px]">{item.sourceName}</span>
+                <span className="text-slate-300 break-words max-w-[50%]">{item.sourceName}</span>
               </div>
               <h3 className="mt-2.5 text-sm font-bold text-white leading-snug line-clamp-3">
-                {item.title}
+                {guide(item) ? item.sourceName+" yayınlarını incele" : item.title}
               </h3>
+              {!library&&matches.has(item.id)&&<p className="mt-2 text-xs text-[#c8f560]">{matches.get(item.id)}</p>}
             </div>
 
             <div className="mt-4 flex items-center justify-between gap-2 border-t border-white/10 pt-3 text-xs">
               <span className="text-slate-400">
                 {guide(item) ? "Kaynak bağlantısı" : new Date(item.publishedAt).toLocaleDateString("tr-TR", {
-                  day: "numeric",
+                  timeZone:"Europe/Istanbul", year:"numeric", day: "numeric",
                   month: "short",
                   hour: "2-digit",
                   minute: "2-digit",
@@ -296,9 +356,9 @@ export function LiveSectorNews({
           </article>
         ))}
 
-        {!(library ? saved : items).length && (
+        {!visible.length && (
           <div className="col-span-full rounded-2xl border border-white/10 bg-white/5 p-5 text-center text-sm text-slate-300">
-            {library ? "Henüz kaydın yok. Akışta Kaydet’e dokun." : loading ? "Gelişmeler yükleniyor…" : failed ? "Kaynağa ulaşılamadı." : "Bu konuda henüz içerik yok."}
+            {library ? "Henüz kaydın yok. Akışta Kaydet’e dokun." : loading ? "Gelişmeler yükleniyor…" : failed ? "Kaynağa ulaşılamadı." : personal ? "Bu sekmede eşleşme yok. Başka bir konu seç veya tüm başlıkları göster." : "Bu konuda henüz içerik yok."}
           </div>
         )}
       </div>

@@ -488,7 +488,7 @@ export function HomeCommandHub({
           defaultSector="yapay-zeka"
           showTabs={true}
           title="Yapay Zeka Gelişmeleri & Canlı Sektör Gündemi"
-          subtitle="Yapay zeka modelleri, yerli teknoloji, devlet teşvikleri, KPSS/memur alımı, TOKİ/inşaat ve emlak piyasasından saatlik canlı haber akışı."
+          subtitle="Altı konuda yayıncı başlıklarını incele, ilgini çekenleri kaydet ve benzerlerini bul."
           limit={6}
           sectionId="home-live-ai-news"
         />

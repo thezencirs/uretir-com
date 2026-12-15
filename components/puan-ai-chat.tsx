@@ -202,7 +202,7 @@ export function PuanAIChat() {
       <section className="pa-chat-main" aria-label="PuanAI sohbeti">
         <header className="pa-chat-topbar">
           <button type="button" className="pa-history-toggle" onClick={() => setHistoryOpen(true)} aria-label="Sohbet geçmişini aç"><Menu size={19} /></button>
-          <div><span className="pa-live-dot" /> FreeClaude + Canlı Kural Motoru</div>
+          <div><span className="pa-live-dot" /> Kampanya karşılaştırma · Kural motoru</div>
           <p><Check size={13} /> Kaynak zorunlu</p>
         </header>
 

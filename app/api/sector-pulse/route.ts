@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { fetchAllSectorsPulse, fetchSectorPulse, type SectorPulseKey } from "@/lib/live-ai-pulse";
+import { FALLBACK_ITEMS, fetchAllSectorsPulse, fetchSectorPulse, type SectorPulseKey } from "@/lib/live-ai-pulse";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -15,7 +15,8 @@ const VALID_SECTORS = new Set<SectorPulseKey>([
 
 export async function GET(request: NextRequest) {
   const rawSector = request.nextUrl.searchParams.get("sector") || "all";
-  const limit = Math.min(20, Math.max(2, Number(request.nextUrl.searchParams.get("limit") || 6)));
+  const requested = Number(request.nextUrl.searchParams.get("limit") || 6);
+  const limit = Number.isInteger(requested) ? Math.min(20, Math.max(2, requested)) : 6;
 
   try {
     if (rawSector !== "all" && VALID_SECTORS.has(rawSector as SectorPulseKey)) {
@@ -25,7 +26,8 @@ export async function GET(request: NextRequest) {
         {
           ok: true,
           sector,
-          checkedAt: new Date().toISOString(),
+          references: FALLBACK_ITEMS[sector],
+          checkedAt: items[0]?.checkedAt ?? null,
           count: items.length,
           items,
         },

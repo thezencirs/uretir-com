@@ -17,6 +17,8 @@ export default function Page(){
     <div className="section-wrap space-y-4">
       <h2 className="font-display text-2xl">Sonucu nasıl okumalıyım?</h2>
       <p className="max-w-3xl leading-7">Saat 09.00’da varmak için yol 40 dakika, park 15 dakika sürüyorsa 08.05’te çıkman gerekir. Yoğunluk değişebilir. Bu sayfa canlı trafik verisi çekmez. Yola çıkmadan önce haritayı ve KGM yol durumu bültenini kontrol et.</p>
+      <h2 className="font-display text-2xl">Gece yarısından sonra varacaksam hangi gün çıkmalıyım?</h2>
+      <p className="max-w-3xl leading-7">Salı 00.10’da varman gerekiyorsa 30 dakika yol ve 15 dakika ek süre için pazartesi 23.25’te çık. Planlayıcı bu durumda “önceki gün” uyarısı gösterir.</p>
       <a className="inline-block underline" href="https://yol.kgm.gov.tr/" target="_blank" rel="noreferrer">KGM kapalı yollar ve yol durumu bülteni ↗</a>
       <div className="flex flex-wrap gap-6 font-bold"><Link href="/#benim-uretir">Araçlarımı düzenle</Link><Link href="/haber-ai">Şehir gündemi →</Link></div>
     </div>

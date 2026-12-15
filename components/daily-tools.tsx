@@ -12,6 +12,7 @@ export function Raise({pension=false}:{pension?:boolean}){
   const [base,b]=useState(pension?"":"28075.50");
   const [rate,r]=useState("");
   const [other,o]=useState("");
+  const [target,setTarget]=useState("");
   const ok=valid(base)&&+base>0;
   return <div className={box}>
     <div className="grid gap-4 md:grid-cols-3">
@@ -23,6 +24,16 @@ export function Raise({pension=false}:{pension?:boolean}){
       {ok&&valid(v,1000)?<><p>{i+1}. senaryo · %{v} artış</p><strong className="text-2xl text-[#c8f560]">{cash(+base*(1 + +v/100))}</strong><p>Aylık fark {cash(+base * +v/100)} · Aynı tutar 12 ay sürerse {cash(12 * +base * +v/100)} ek gelir</p></>:"Pozitif tutar ve 0–1000 arasında artış oranı gir."}
     </div>)}
     {ok&&valid(rate,1000)&&valid(other,1000)&&<p className="mt-4">İki senaryo arasındaki aylık fark {cash(+base*Math.abs(+rate - +other)/100)}</p>}</div>
+    <section className="mt-6 border-t border-white/20 pt-5">
+      <h2 className="text-lg font-bold">{pension?"Kök aylığım yüzde kaç değişti?":"Maaşıma yüzde kaç zam geldi?"}</h2>
+      <p className="my-3 text-sm">Yukarıdaki mevcut tutarı eski değer olarak kullan. Yüzde değişim, yeni ve eski tutarın farkının eski tutara bölünüp 100 ile çarpılmasıyla bulunur.</p>
+      <Amount title={pension?"Yeni kök aylık (TL)":"Yeni net ücret (TL)"} v={target} set={setTarget}/>
+      <p role="status" className="mt-3 text-lg text-[#c8f560]">
+        {target && (ok && valid(target) ? (
+          <>{+target > +base ? "Artış" : +target < +base ? "Azalış" : "Değişim"} %{(Math.abs(+target - +base) / +base * 100).toLocaleString("tr-TR",{maximumFractionDigits:2})} · Aylık fark {cash(+target - +base)}</>
+        ) : "Mevcut tutar sıfırdan büyük, yeni tutar sıfır veya üzeri olmalı.")}
+      </p>
+    </section>
   </div>
 }
 export function Trip(){

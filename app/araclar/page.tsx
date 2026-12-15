@@ -3,22 +3,25 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ToolShortcuts } from "@/components/tool-shortcuts";
-import { channelTools } from "@/lib/channel-tools";
+import { categoryHubTools } from "@/lib/channel-tools";
 
 export const metadata: Metadata = {
-  title: "Araçlar",
-  description: "Haber, finans, kart kampanyaları, fiyat geçmişi, otomobil ve konut araştırması: Üretir araçları ve WhatsApp kanalları.",
+  title: "Hesaplama ve karşılaştırma araçları",
+  description: "Emekli ve asgari ücret zammını hesapla, KPSS başvurularını planla, yol süreni belirle ve alışveriş fiyatlarını karşılaştır.",
   alternates: { canonical: "/araclar" },
-  openGraph: { title: "Araçlar — Üretir", description: "Haber, finans, kart kampanyaları, fiyat geçmişi, otomobil ve konut araştırması: Üretir araçları ve WhatsApp kanalları.", url: "/araclar", type: "website" },
+  openGraph: { title: "Araçlar — Üretir", description: "Emekli ve asgari ücret zammını hesapla, KPSS başvurularını planla, yol süreni belirle ve alışveriş fiyatlarını karşılaştır.", url: "/araclar", type: "website" },
 };
 
 const tools = [
+  { name: "EmekliAI", description: "Kök aylık üzerinden iki emekli zammı senaryosunu karşılaştır.", href: "/emekli-ai", color: "#789e32", status: "Hesaplama" },
+  { name: "ZamAI", description: "Asgari ücret zammını veya iki maaş arasındaki yüzde farkı hesapla.", href: "/zam-ai", color: "#40958e", status: "Hesaplama" },
+  { name: "MemurAI", description: "Memur alımı ve KPSS başvuru kanallarını incele, başvuru günlerini kaydet.", href: "/memur-ai", color: "#8b80c2", status: "Takvim" },
+  { name: "TrafikAI", description: "Haritadaki yol süresine göre kaçta çıkman gerektiğini bul.", href: "/trafik-ai", color: "#d97835", status: "Planlama" },
+  { name: "İnşaatAI", description: "Yapı tipine ve alana göre yaklaşık inşaat maliyetini hesapla.", href: "/insaat-ai", color: "#40958e", status: "Hesaplama" },
+  { name: "EmlakAI", description: "Kira artışını ve tapu giderini hesapla.", href: "/emlak-ai", color: "#789e32", status: "Hesaplama" },
   { name: "UretirAI", description: "Üretim sorularını kaynaklar ve bağlantılı varlıklarla araştırın.", href: "/uretir-ai", color: "#78a5b6", status: "Bilgi temeli" },
-  { name: "OyunAI", description: "İngilizce kelimeleri görselleriyle eşleştiren Memo hafıza oyununu oynayın.", href: "/oyun-ai", color: "#4f46e5", status: "Kullanıma açık" },
   { name: "TesvikAI", description: "Teşvik hazırlığını resmî kaynaklar ve kontrol listeleriyle yönetin.", href: "/tesvik-ai", color: "#8b80c2", status: "Editoryal temel" },
-  { name: "HibeAI", description: "Hibe programlarını takip edin.", href: "/yakinda", color: "#8b80c2", status: "Yakında" },
   { name: "FiyatAI", description: "Hammadde tekliflerini ve fiyat serilerini doğru karşılaştırmayı öğrenin.", href: "/fiyat-ai", color: "#d97835", status: "Entegrasyon gelecek" },
-  { name: "EnerjiAI", description: "Enerji maliyetlerinizi optimize edin.", href: "/yakinda", color: "#769d32", status: "Yakında" },
   { name: "IhracatAI", description: "İhracat hazırlığını ve resmî destek kaynaklarını tek rotada inceleyin.", href: "/ihracat-ai", color: "#b26959", status: "Bilgi temeli" },
   { name: "InsanAI", description: "Üreten insanların katkılarını güvenilir kaynaklar ve ilişkilerle araştırın.", href: "/insan-ai", color: "#78a5b6", status: "Mimari hazır" },
   { name: "Trend Merkezi", description: "Doğrulanmış arama ve sektör sinyallerinden içerik fırsatları üretin.", href: "/trendler", color: "#d97835", status: "Kaynak bekliyor" },
@@ -36,12 +39,12 @@ export default function AraclarPage() {
         </div>
         <div className="grid max-w-sm grid-cols-2 border-t hairline pt-5 text-sm">
           <div>
-            <p className="font-display text-4xl">{String(tools.length + channelTools.length).padStart(2, "0")}</p>
-            <p className="mt-2 text-xs text-muted">Toplam araç</p>
+            <p className="font-display text-4xl">{String(tools.length + categoryHubTools.length).padStart(2, "0")}</p>
+            <p className="mt-2 text-xs text-muted">Araç ve rehber</p>
           </div>
           <div>
-            <p className="font-display text-4xl">07</p>
-            <p className="mt-2 text-xs text-muted">Bilgi merkezi</p>
+            <p className="font-display text-4xl">{categoryHubTools.length}</p>
+            <p className="mt-2 text-xs text-muted">Gündem kategorisi</p>
           </div>
         </div>
       </div>

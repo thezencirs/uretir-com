@@ -1,3 +1,4 @@
+import { CompareCost } from "@/components/daily-tools";
 import type { Metadata } from "next";
 import { ChannelToolNavigation } from "@/components/channel-tool-navigation";
 import { OyunAIHub } from "@/components/oyun-ai-hub";
@@ -55,6 +56,7 @@ export default function OyunAIPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <ChannelToolNavigation active="oyun-ai" />
+      <CompareCost game />
       <OyunAIHub />
       <SeoExplainer slug="oyun-ai" />
     </>

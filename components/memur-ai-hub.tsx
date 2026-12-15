@@ -1,4 +1,5 @@
 "use client";
+import { JobList } from "@/components/daily-tools";
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -118,14 +119,10 @@ export function MemurAIHub() {
           </div>
 
           <h1 id="memur-hero-heading" className="mt-4 font-display text-3xl font-bold tracking-tight md:text-5xl">
-            Memur Alımı İlanları, KPSS Puan Robotu ve Kamu Maaş / Promosyon Hesaplama
+            Memur alımı ve KPSS alımları
           </h1>
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-300 md:text-base">
-            Eğitim düzeyinizi ve KPSS puanınızı seçin; <strong>KPSS Şartsız Kamu İşçisi Kura İlanlarını</strong>,{" "}
-            <strong>50–60 KPSS İle Sözleşmeli Memur Alan Bakanlıkları</strong>,{" "}
-            <strong>Belediye Zabıta/İtfaiye Alımlarını</strong>, <strong>Memur/Emekli Maaş Zammını</strong> ve{" "}
-            <strong>En Yüksek Banka Promosyonlarını</strong> tek ekranda karşılaştırın.
-          </p>
+          <JobList />
+          <Link href="/emekli-ai" className="underline">Emekli zammı senaryoları →</Link>
 
           {/* KPSS & Eğitim Filtreleme Robotu */}
           <div className="mt-7 grid gap-6 rounded-2xl border border-white/15 bg-white/[0.04] p-5 md:grid-cols-12 md:p-6">

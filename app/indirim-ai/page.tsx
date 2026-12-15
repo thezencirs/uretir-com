@@ -1,3 +1,4 @@
+import { CompareCost } from "@/components/daily-tools";
 import type { Metadata } from "next";
 import { ChannelToolNavigation } from "@/components/channel-tool-navigation";
 import { ToolExplorer } from "@/components/tool-explorer";
@@ -51,6 +52,7 @@ export default async function Page() {
   return (
     <>
       <ChannelToolNavigation active="indirim-ai" />
+      <CompareCost />
       <IndirimDealCalculator />
       <ToolExplorer slug="indirim-ai" data={data} />
       <SeoExplainer slug="indirim-ai" />

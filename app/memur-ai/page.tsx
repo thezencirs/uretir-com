@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import { MemurAIHub } from "@/components/memur-ai-hub";
 
 export const metadata: Metadata = {
-  title: "MemurAI — Memur Alımı İlanları, KPSS Puan Robotu ve Maaş / Promosyon Hesaplama",
+  title: "Memur alımı ve KPSS alımları | MemurAI",
   description:
-    "KPSS şartsız kamu işçisi alımı, 50-60 KPSS puanıyla memur alan kurumlar, belediye zabıta/itfaiye ilanları, memur maaş zammı ve emekli banka promosyonu karşılaştırma.",
+    "Memur alımı ve KPSS başvuru kanallarını puanına göre incele. Resmî ilanlara ulaş, son başvuru tarihlerini kişisel takvimine ekle.",
   alternates: { canonical: "/memur-ai" },
   openGraph: {
     title: "MemurAI — Kamu Personeli Alımı, KPSS Robotu ve Maaş / Promosyon Merkezi",
     description:
-      "Eğitim ve KPSS puanınıza göre güncel bakanlık, belediye ve İŞKUR kamu ilanlarını filtreleyin; memur maaş zammını ve emekli banka promosyonlarını karşılaştırın.",
+      "Kamu alım kanallarını incele, başvuru tarihlerini kaydet.",
     url: "/memur-ai",
     type: "website",
   },

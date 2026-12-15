@@ -1,5 +1,7 @@
 "use client";
 
+import { MyUretir } from "@/components/my-uretir";
+import { matchTool } from "@/lib/intent-tools";
 import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -68,6 +70,8 @@ export function HomeCommandHub({
     e.preventDefault();
     const q = query.trim().toLocaleLowerCase("tr-TR");
     if (!q) return;
+    const matched=matchTool(q);
+    if (matched) { router.push("/"+matched[0]+"-ai"); return; }
     if (
       q.includes("inşaat") ||
       q.includes("insaat") ||
@@ -168,6 +172,7 @@ export function HomeCommandHub({
 
   return (
     <div id="canli-merkez" className="relative z-10 border-t border-white/10 bg-[var(--background)] pb-16 pt-12">
+      <MyUretir />
       <JsonLd data={homeFaqSchema} />
 
       {/* 1. Birleşik Komut & Trend Arama Merkezi */}

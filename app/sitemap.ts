@@ -21,6 +21,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: absoluteUrl("/"), lastModified: now, changeFrequency: "hourly", priority: 1.0 },
     { url: absoluteUrl("/tesvik-ai"), lastModified: now, changeFrequency: "daily", priority: 0.99 },
+    { url: absoluteUrl("/emekli-ai"), priority: 0.9 },
+    { url: absoluteUrl("/zam-ai"), priority: 0.9 },
+    { url: absoluteUrl("/trafik-ai"), priority: 0.9 },
     { url: absoluteUrl("/memur-ai"), lastModified: now, changeFrequency: "daily", priority: 0.98 },
     { url: absoluteUrl("/insaat-ai"), lastModified: now, changeFrequency: "daily", priority: 0.98 },
     { url: absoluteUrl("/emlak-ai"), lastModified: now, changeFrequency: "daily", priority: 0.98 },

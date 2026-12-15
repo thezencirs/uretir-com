@@ -241,7 +241,7 @@ export function GalaxyIntro() {
     <div className="galaxy-intro__vignette" aria-hidden="true" />
 
     <div className="galaxy-copy galaxy-copy--orbit">
-      <p className="galaxy-eyebrow">ÜRETİR EVRENİ · 8 YAPAY ZEKÂ ARACI</p>
+      <p className="galaxy-eyebrow">ÜRETİR EVRENİ · GÜNLÜK ARAÇLAR</p>
       <p className="galaxy-title">İşimiz dünyayı döndürmek.</p>
       <p className="galaxy-sub">Gezegenlere tıkla veya aşağı kaydırarak canlı hesaplama merkezini kullan.</p>
     </div>

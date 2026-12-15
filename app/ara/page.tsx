@@ -1,3 +1,4 @@
+import { matchTool } from "@/lib/intent-tools";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Search } from "lucide-react";
@@ -29,6 +30,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
   const params = await searchParams;
   const query = params.q?.trim().slice(0, 120) ?? "";
   const selectedKind = kinds.includes(params.type as SearchRecordKind) ? (params.type as SearchRecordKind) : undefined;
+  const matched = !selectedKind || selectedKind==="ai_product" ? matchTool(query) : undefined;
   const results = query ? searchPublicKnowledge(query, { kind: selectedKind }) : [];
 
   return <div className="page-reveal"><div className="section-wrap py-10 md:py-16">
@@ -43,6 +45,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
           {selectedKind && <input type="hidden" name="type" value={selectedKind} />}
           <button className="rounded-full bg-[color:var(--foreground)] px-5 py-2.5 text-[10px] font-bold uppercase tracking-[.12em] text-[color:var(--background)]">Ara</button>
         </form>
+        {matched && <Link className="mt-5 block rounded-xl bg-[#c8f560] p-4 font-bold text-black" href={"/"+matched[0]+"-ai"}>{matched[1]} · {matched[2]} →</Link>}
       </div>
     </div>
     <div className="flex flex-wrap gap-2 border-b hairline py-5" aria-label="Sonuç türü">
@@ -58,6 +61,6 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
         <ArrowUpRight size={17} className="text-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[color:var(--foreground)]" aria-hidden="true" />
       </Link>)}</div>
     </section>
-    : <div className="grid gap-8 py-14 md:grid-cols-[.65fr_1.35fr]"><p className="eyebrow">Sonuç bulunamadı</p><div><h2 className="font-display text-4xl md:text-5xl">Henüz doğrulanmış bir eşleşme yok.</h2><p className="mt-5 max-w-xl text-sm leading-7 text-muted">Daha genel bir ifade deneyin veya tür filtresini kaldırın. Arama, yayınlanmamış bir kaydı sonuç sayısını artırmak için göstermez.</p><Link href="/ekosistem" className="link-arrow mt-7 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.14em]">Ekosistemi keşfet <ArrowUpRight size={14} /></Link></div></div>}
+    : matched ? null : <div className="grid gap-8 py-14 md:grid-cols-[.65fr_1.35fr]"><p className="eyebrow">Sonuç bulunamadı</p><div><h2 className="font-display text-4xl md:text-5xl">Henüz doğrulanmış bir eşleşme yok.</h2><p className="mt-5 max-w-xl text-sm leading-7 text-muted">Daha genel bir ifade deneyin veya tür filtresini kaldırın. Arama, yayınlanmamış bir kaydı sonuç sayısını artırmak için göstermez.</p><Link href="/ekosistem" className="link-arrow mt-7 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.14em]">Ekosistemi keşfet <ArrowUpRight size={14} /></Link></div></div>}
   </div></div>;
 }

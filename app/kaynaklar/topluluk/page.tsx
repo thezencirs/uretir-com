@@ -4,7 +4,28 @@ import Link from "next/link";
 import {publicContent} from "@/lib/members/store";
 export const dynamic="force-dynamic";
 export const metadata:Metadata={title:"Topluluk · Fikirden ürüne",description:"Girişim fikirleri, geliştirme günlükleri ve topluluk geri bildirimleri.",alternates:{canonical:"/kaynaklar/topluluk"}};
-export default async function Page({searchParams}:{searchParams:Promise<{q?:string;topic?:string;view?:string}>}){const query=await searchParams;const rows=await publicContent("post").catch(()=>null);
+const transientCodes = new Set(["ECONNRESET","ETIMEDOUT","ECONNREFUSED","EAI_AGAIN","08001","08006","57P03","CONNECTION_TIMEOUT"]);
+
+async function loadDiscussions() {
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      return await publicContent("post");
+    } catch (error) {
+      const raw = error instanceof Error && "code" in error ? error.code : undefined;
+      const code = typeof raw === "string" && /^[A-Z0-9_]{3,24}$/.test(raw)
+        ? raw
+        : error instanceof Error && /timeout exceeded when trying to connect|connection terminated due to connection timeout/i.test(error.message)
+          ? "CONNECTION_TIMEOUT" : "UNKNOWN";
+      const retry = attempt === 1 && transientCodes.has(code);
+      console.warn("community.read", { code, attempt, retry });
+      if (!retry) return null;
+      await new Promise(resolve => setTimeout(resolve, 300));
+    }
+  }
+  return null;
+}
+
+export default async function Page({searchParams}:{searchParams:Promise<{q?:string;topic?:string;view?:string}>}){const query=await searchParams;const rows=await loadDiscussions();
 const q=typeof query.q==="string"?query.q.trim().slice(0,100):"";
 const topic=typeof query.topic==="string"?query.topic:"";
 const view=query.view==="open"||query.view==="saved"?query.view:"all";

@@ -38,5 +38,10 @@ export function MyUretir(){
       })}
     </div>
     {!edit && pins.length<tools.length && <button type="button" className="mt-3 py-2 text-sm underline" aria-expanded={expand} onClick={()=>show(!expand)}>{expand?"Daha az göster":"Tüm araçları göster ("+tools.length+")"}</button>}
+    <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-current/20 pt-5 text-sm">
+      <Link className="font-bold underline" href="/kaynaklar/topluluk">Üretir Topluluğu →</Link>
+      <Link href="/kaynaklar/topluluk?view=open">Yanıt bekleyenler</Link>
+      <Link href="/kaynaklar/topluluk?view=saved">Takip ettiğim tartışmalar</Link>
+    </div>
   </section>
 }

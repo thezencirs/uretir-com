@@ -1,0 +1,286 @@
+{
+  "moves": [
+    {
+      "id": "sand",
+      "title": "Sandalyeye otur-kalk",
+      "group": "lower",
+      "place": "home",
+      "gear": "chair",
+      "floor": false,
+      "tip": "Sabit bir sandalyeye doğru kontrollü in ve ayak tabanından destek alarak kalk."
+    },
+    {
+      "id": "wall",
+      "title": "Duvarda şınav",
+      "group": "upper",
+      "place": "home",
+      "gear": "wall",
+      "floor": false,
+      "tip": "Ellerini omuz hizasında duvara koy, gövdeni düz tutarak yaklaş ve it."
+    },
+    {
+      "id": "bridge",
+      "title": "Kalça köprüsü",
+      "group": "lower",
+      "place": "home",
+      "gear": "mat",
+      "floor": true,
+      "tip": "Dizlerin bükülü, ayakların yerde olsun; beli zorlamadan kalçanı kontrollü kaldır."
+    },
+    {
+      "id": "core",
+      "title": "Dead bug",
+      "group": "core",
+      "place": "both",
+      "gear": "mat",
+      "floor": true,
+      "tip": "Sırtüstü yat; bel pozisyonunu koruyarak karşı kol ve bacağı yavaşça uzat."
+    },
+    {
+      "id": "heel",
+      "title": "Topuk kaldırma",
+      "group": "lower",
+      "place": "home",
+      "gear": "chair",
+      "floor": false,
+      "tip": "Sabit destek al, topuklarını yavaşça kaldırıp indir."
+    },
+    {
+      "id": "scap",
+      "title": "Ayakta kürek sıkıştırma",
+      "group": "upper",
+      "place": "home",
+      "gear": "none",
+      "floor": false,
+      "tip": "Omuzlarını yukarı kaldırmadan kürek kemiklerini hafifçe birbirine yaklaştır."
+    },
+    {
+      "id": "leg",
+      "title": "Leg press",
+      "group": "lower",
+      "place": "gym",
+      "gear": "machine",
+      "floor": false,
+      "tip": "Ayaklarını platforma yerleştir; yavaş hareket et ve dizlerini kilitleme."
+    },
+    {
+      "id": "press",
+      "title": "Chest press",
+      "group": "upper",
+      "place": "gym",
+      "gear": "machine",
+      "floor": false,
+      "tip": "Koltuk yüksekliğini, tutacaklar göğüs hizasında kalacak şekilde ayarla."
+    },
+    {
+      "id": "row",
+      "title": "Seated row",
+      "group": "upper",
+      "place": "gym",
+      "gear": "machine",
+      "floor": false,
+      "tip": "Kablo tutacağını kendine çekerken gövdeni geriye savurma."
+    },
+    {
+      "id": "curl",
+      "title": "Leg curl",
+      "group": "lower",
+      "place": "gym",
+      "gear": "machine",
+      "floor": false,
+      "tip": "Makine minderini eğitmeninle ayarla ve dizlerini kontrollü bük."
+    },
+    {
+      "id": "lat",
+      "title": "Lat pulldown",
+      "group": "upper",
+      "place": "gym",
+      "gear": "machine",
+      "floor": false,
+      "tip": "Barı başının arkasına değil önüne doğru kontrollü çek."
+    }
+  ],
+  "meals": [
+    {
+      "id": "nohut",
+      "title": "Nohutlu salata",
+      "meal": "main",
+      "diet": "plant",
+      "minutes": 10,
+      "ingredientsToExclude": [],
+      "ingredients": [
+        "Haşlanmış nohut",
+        "Domates",
+        "Salatalık",
+        "Limon",
+        "Zeytinyağı"
+      ],
+      "steps": [
+        "Nohudu süz ve sudan geçir.",
+        "Domates ve salatalığı doğra. Nohutla karıştırıp limon ve zeytinyağı ekle."
+      ]
+    },
+    {
+      "id": "yog",
+      "title": "Yoğurtlu nohut kasesi",
+      "meal": "main",
+      "diet": "plant",
+      "minutes": 10,
+      "ingredientsToExclude": [
+        "dairy"
+      ],
+      "ingredients": [
+        "Haşlanmış nohut",
+        "Sade yoğurt",
+        "Salatalık",
+        "Nane"
+      ],
+      "steps": [
+        "Salatalığı küçük doğra ve yoğurtla karıştır.",
+        "Üzerine süzülmüş nohudu ve naneyi ekle."
+      ]
+    },
+    {
+      "id": "dur",
+      "title": "Peynirli sebze dürüm",
+      "meal": "main",
+      "diet": "plant",
+      "minutes": 10,
+      "ingredientsToExclude": [
+        "dairy",
+        "wheat"
+      ],
+      "ingredients": [
+        "Tam buğday lavaş",
+        "Peynir",
+        "Marul",
+        "Domates"
+      ],
+      "steps": [
+        "Marulu ve domatesi yıka, doğra.",
+        "Sebzeleri ve peyniri lavaşa yerleştir, sıkıca sar."
+      ]
+    },
+    {
+      "id": "ch",
+      "title": "Tavuklu bulgur tabağı",
+      "meal": "main",
+      "diet": "meat",
+      "minutes": 30,
+      "ingredientsToExclude": [
+        "wheat"
+      ],
+      "ingredients": [
+        "Tavuk göğsü",
+        "Bulgur",
+        "Mevsim yeşilliği",
+        "Domates",
+        "Limon"
+      ],
+      "steps": [
+        "Bulguru paket tarifine göre pişir; bu sırada salatayı hazırla.",
+        "Tavuğu iç sıcaklığı 74 °C’ye ulaşana kadar pişir, bulgur ve salatayla servis et."
+      ]
+    },
+    {
+      "id": "fish",
+      "title": "Fırında balık tabağı",
+      "meal": "main",
+      "diet": "fish",
+      "minutes": 30,
+      "ingredientsToExclude": [],
+      "ingredients": [
+        "Balık fileto",
+        "Brokoli",
+        "Havuç",
+        "Biber",
+        "Limon"
+      ],
+      "steps": [
+        "Sebzeleri küçük doğra, fırına ver.",
+        "Balığı ilave et ve iç sıcaklığı 63 °C’ye ulaşana kadar pişir; limonla servis et."
+      ]
+    },
+    {
+      "id": "lent",
+      "title": "Mercimekli bulgur kasesi",
+      "meal": "main",
+      "diet": "plant",
+      "minutes": 20,
+      "ingredientsToExclude": [
+        "wheat"
+      ],
+      "ingredients": [
+        "Haşlanmış yeşil mercimek",
+        "Bulgur",
+        "Roka veya mevsim yeşilliği",
+        "Limon"
+      ],
+      "steps": [
+        "Bulguru paket tarifine göre pişir.",
+        "Süzülmüş mercimek ve yıkanmış yeşilliklerle karıştır, limon ekle."
+      ]
+    },
+    {
+      "id": "oat",
+      "title": "Yoğurtlu yulaf kasesi",
+      "meal": "morning",
+      "diet": "plant",
+      "minutes": 10,
+      "ingredientsToExclude": [
+        "dairy"
+      ],
+      "ingredients": [
+        "Sade yoğurt",
+        "Yulaf",
+        "Elma",
+        "Tarçın"
+      ],
+      "steps": [
+        "Yoğurdu ve yulafı kasede karıştır.",
+        "Üzerine dilimlenmiş elma ve tarçın ekle."
+      ]
+    },
+    {
+      "id": "egg",
+      "title": "Yumurtalı tam tahıllı tost",
+      "meal": "morning",
+      "diet": "plant",
+      "minutes": 10,
+      "ingredientsToExclude": [
+        "egg",
+        "wheat"
+      ],
+      "ingredients": [
+        "Yumurta",
+        "Tam tahıllı ekmek",
+        "Domates"
+      ],
+      "steps": [
+        "Yumurtayı beyazı ve sarısı katılaşana kadar pişir.",
+        "Kızarmış ekmeğin arasına yumurtayı koy, domatesle servis et."
+      ]
+    },
+    {
+      "id": "peynir",
+      "title": "Peynirli kahvaltı tabağı",
+      "meal": "morning",
+      "diet": "plant",
+      "minutes": 10,
+      "ingredientsToExclude": [
+        "dairy",
+        "wheat"
+      ],
+      "ingredients": [
+        "Beyaz peynir",
+        "Salatalık",
+        "Domates",
+        "Tam tahıllı ekmek"
+      ],
+      "steps": [
+        "Sebzeleri yıka ve dilimle.",
+        "Peynir ve ekmekle aynı tabakta servis et."
+      ]
+    }
+  ]
+}

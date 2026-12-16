@@ -8,6 +8,36 @@ export type PriceLowItem={
 };
 export type PriceLowReport={checkedAt:string;lows:Record<string,PriceLowItem[]>;provisional:Array<PriceLowItem&{eligibleWindowDays:number}>;observationCount:number;productCount:number};
 export type RankedPriceDeal={rank:1|2|3;item:PriceLowItem;label:string;qualified:boolean};
+export type CatalogPriceDeal={rank:number;item:PriceLowItem;label:string;qualified:boolean};
+
+export function inferProductCategory(productName:string,merchantName=""):string{
+  const s=`${productName} ${merchantName}`.toLocaleLowerCase("tr-TR");
+  if(/playstation|ps5|xbox|nintendo|konsol|gaming|rtx|ekran kart/.test(s))return "Oyun & Teknoloji";
+  if(/macbook|laptop|notebook|telefon|galaxy|iphone|ipad|tablet|kulaklık|airpods|oled|tv|monitör/.test(s))return "Elektronik";
+  if(/airfryer|fritöz|espresso|kahve|süpürge|robot|filtre|blender|tost|çaycı|ütü/.test(s))return "Küçük Ev Aletleri";
+  if(/çamaşır|bulaşık|buzdolabı|kurutma|fırın|klima/.test(s))return "Beyaz Eşya";
+  if(/sandalye|koltuk|masa|pike|nevresim|yorgan|havlu|ev|ofis|termos|ikea|madame|english home|vivense/.test(s))return "Ev, Ofis, Yaşam";
+  if(/çadır|kamp|koşu|bisiklet|decathlon|spor/.test(s))return "Spor & Outdoor";
+  if(/matkap|vidalama|lastik|oto|koçtaş|bosch/.test(s))return "Yapı Market & Oto";
+  if(/şampuan|parfüm|bakım|kozmetik|gratis|watsons|elbise|tişört|ayakkabı|mavi|koton|lcw|flo/.test(s))return "Moda & Kişisel Bakım";
+  return "Fırsat & Alışveriş";
+}
+
+export function splitDealTitleAndNote(item:PriceLowItem,label:string):{cleanTitle:string;couponNote:string}{
+  const raw=item.productName.trim();
+  const parenMatch=raw.match(/^(.*?)\s*\(([^()]{8,110})\)\s*$/);
+  if(parenMatch && /kupon|indirim|hediye|al\s*\d|öde|sepet|garanti|üretim|kampanya/i.test(parenMatch[2])){
+    return {
+      cleanTitle:parenMatch[1].trim(),
+      couponNote:parenMatch[2].trim(),
+    };
+  }
+  const pct=Math.round(item.dropFromHighPct);
+  const couponNote=pct>=5
+    ? `${label.charAt(0).toLocaleUpperCase("tr-TR")}${label.slice(1)} · %${pct} gerçek fiyat düşüşü`
+    : `${label.charAt(0).toLocaleUpperCase("tr-TR")}${label.slice(1)} · Doğrulanmış güncel fiyat`;
+  return {cleanTitle:raw,couponNote};
+}
 
 export function buildIndirimVisualUrl(item:{productName:string;merchantName:string;currentPrice:number;currency?:string;dropFromHighPct?:number;windowDays?:number}){
   const priceText=new Intl.NumberFormat("tr-TR",{maximumFractionDigits:0}).format(item.currentPrice)+" "+(item.currency||"TL");
@@ -28,7 +58,7 @@ export function buildIndirimVisualUrl(item:{productName:string;merchantName:stri
 }
 
 const CURATED_INDIRIM_SEEDS:Array<{
-  productKey:string;productName:string;merchantName:string;sourceUrl:string;
+  productKey:string;productName:string;merchantName:string;sourceUrl:string;imageUrl?:string;
   currentPrice:number;windowDays:30|90|360;windowLow:number;windowHigh:number;median:number;
   observedDays:number;coverageDays:number;provisional?:boolean;
 }>=[
@@ -281,7 +311,7 @@ function buildFallbackReport(now=new Date()):PriceLowReport{
       productName:seed.productName,
       merchantName:seed.merchantName,
       sourceUrl:seed.sourceUrl,
-      imageUrl:buildIndirimVisualUrl({productName:seed.productName,merchantName:seed.merchantName,currentPrice:seed.currentPrice,currency:"TRY",dropFromHighPct,windowDays:seed.windowDays}),
+      imageUrl:seed.imageUrl||buildIndirimVisualUrl({productName:seed.productName,merchantName:seed.merchantName,currentPrice:seed.currentPrice,currency:"TRY",dropFromHighPct,windowDays:seed.windowDays}),
       currentPrice:seed.currentPrice,
       currency:"TRY",
       windowDays:seed.windowDays,
@@ -316,8 +346,8 @@ function buildFallbackReport(now=new Date()):PriceLowReport{
   };
 }
 
-export function rankPriceDeals(report:PriceLowReport):RankedPriceDeal[]{
-  const picked=new Map<string,Omit<RankedPriceDeal,"rank">>();
+export function rankAllPriceDeals(report:PriceLowReport,limit=12):CatalogPriceDeal[]{
+  const picked=new Map<string,Omit<CatalogPriceDeal,"rank">>();
   for(const window of [360,90,30] as const){
     for(const item of report.lows[String(window)]??[]){
       if(!picked.has(item.productKey))picked.set(item.productKey,{item,label:window+" gün dibi",qualified:true});
@@ -331,7 +361,11 @@ export function rankPriceDeals(report:PriceLowReport):RankedPriceDeal[]{
     || (b.qualified?b.item.windowDays-a.item.windowDays:b.item.coverageDays-a.item.coverageDays)
     || b.item.dropFromHighPct-a.item.dropFromHighPct
     || a.item.currentPrice-b.item.currentPrice
-  ).slice(0,3).map((entry,index)=>({...entry,rank:(index+1) as 1|2|3}));
+  ).slice(0,limit).map((entry,index)=>({...entry,rank:index+1}));
+}
+
+export function rankPriceDeals(report:PriceLowReport):RankedPriceDeal[]{
+  return rankAllPriceDeals(report,3).map((entry)=>({...entry,rank:entry.rank as 1|2|3}));
 }
 
 function median(values:number[]){const v=[...values].sort((a,b)=>a-b);if(!v.length)return 0;const m=Math.floor(v.length/2);return v.length%2?v[m]:(v[m-1]+v[m])/2;}

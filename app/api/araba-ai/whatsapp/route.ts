@@ -1,8 +1,9 @@
 import { createHash } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { getAutomotiveSnapshot } from "@/lib/araba-ai/analysis";
+import { getAutomotiveSnapshot, type VehiclePriceItem } from "@/lib/araba-ai/analysis";
 import { getChannelTool } from "@/lib/channel-tools";
 import { withReadRetry } from "@/lib/read-retry";
+import { buildShortDealUrl } from "@/lib/short-link";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -17,98 +18,137 @@ function auth(r: NextRequest) {
   );
 }
 
+function inferVehicleSpecs(v: VehiclePriceItem) {
+  const s = `${v.brand} ${v.model}`.toLocaleLowerCase("tr-TR");
+  const bodyType =
+    /t10x|atto|tang|2008|3008|5008|suv|hr-v|c-hr|bayon|tucson|kona|qashqai|duster|tiguan|t-roc|taigo|kamiq|karoq|kodiaq|cross|sportage|niro|xc40|xc60|model y|austral|captur|arkana|mokka|grandland|avenger|renegade|compass/.test(s)
+      ? "SUV"
+      : /sedan|corolla(?!.*cross)|megane|egea(?!.*cross)|seal|civic|passat|superb|octavia|elantra|focus sedan/.test(s)
+        ? "Sedan"
+        : "Hatchback";
+
+  const fuel =
+    /elektrik|ev\b|e-208|e-2008|t10x|atto|tang|seal\s*390|kw\b|menzil|dolphin|id\.\d|ioniq|bz4x/.test(s)
+      ? "Elektrikli"
+      : /hybrid|hibrit|e:hev|e-hev|phev|plug-in/.test(s)
+        ? "Hibrit"
+        : /dizel|tdi|bluehdi|dci|crdi|multijet/.test(s)
+          ? "Dizel"
+          : "Benzin";
+
+  const transmission =
+    /manuel|mt\b|5 ileri|6 ileri|1\.4 fire/.test(s)
+      ? "Manuel"
+      : "Otomatik";
+
+  return { bodyType, fuel, transmission };
+}
+
+function formatIstanbulDate(iso: string) {
+  try {
+    return new Date(iso).toLocaleDateString("tr-TR", {
+      timeZone: "Europe/Istanbul",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+  } catch {
+    return new Date().toLocaleDateString("tr-TR", {
+      timeZone: "Europe/Istanbul",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+  }
+}
+
 export async function GET(r: NextRequest) {
   if (!auth(r)) return NextResponse.json({ error: "Yetkisiz erişim." }, { status: 401 });
   try {
     const data = await withReadRetry(() => getAutomotiveSnapshot());
-    const brands = [
-      ...new Set([...data.prices.map((p) => p.brand), ...data.campaigns.map((c) => c.brand)]),
-    ];
-    const items = brands
-      .map((brand) => {
-        const prices = data.prices.filter((p) => p.brand === brand).slice(0, 6);
-        const campaigns = data.campaigns.filter((c) => c.brand === brand && c.validUntil).slice(0, 3);
-        if (!prices.length && !campaigns.length) return null;
+    const campaignByBrand = new Map<string, string>();
+    for (const c of data.campaigns) {
+      if (!campaignByBrand.has(c.brand)) {
+        campaignByBrand.set(c.brand, c.title);
+      }
+    }
 
-        const lead = prices[0];
-        const leadUsedEst = lead ? Math.round(lead.effectivePrice * 0.88) : null;
-        const lines = [
-          `🚗 *ARABAAI | ${brand.toLocaleUpperCase("tr-TR")} SIFIR & 2. EL FİYAT RADARI*`,
-          "",
-          `📌 *Öne Çıkan Model:* ${lead ? `${brand} ${lead.model}` : `${brand} Türkiye Güncel Liste`}`,
-        ];
+    // Prioritize discounted / campaign models first, then rotate cleanly across brands
+    const sorted = [...data.prices].sort((a, b) => {
+      const aDisc = a.campaignPrice && a.campaignPrice < a.listPrice ? 1 : 0;
+      const bDisc = b.campaignPrice && b.campaignPrice < b.listPrice ? 1 : 0;
+      return bDisc - aDisc || (a.changePct ?? 0) - (b.changePct ?? 0) || a.effectivePrice - b.effectivePrice;
+    });
 
-        if (prices.length) {
-          lines.push("", "💰 *Resmî Sıfır Liste & Kampanya Fiyatları:*");
-          for (const p of prices) {
-            const diff =
-              p.changePct === null
-                ? ""
-                : ` _(${p.changePct > 0 ? "+" : ""}${p.changePct.toFixed(1)}%)_`;
-            const campBadge =
-              p.campaignPrice && p.campaignPrice < p.listPrice
-                ? ` · 🏷️ Liste: ~${tl(p.listPrice)}~`
-                : "";
-            lines.push(`• *${p.model}:* *${tl(p.effectivePrice)}*${campBadge}${diff}`);
-          }
-        }
+    const items = sorted.slice(0, 24).map((vehicle) => {
+      const fullTitle = `${vehicle.brand} ${vehicle.model}`.trim();
+      const specs = inferVehicleSpecs(vehicle);
+      const hasCampaignDrop =
+        vehicle.campaignPrice !== null && vehicle.campaignPrice < vehicle.listPrice;
+      const priceLine = hasCampaignDrop
+        ? `🏷️ ~${tl(vehicle.listPrice)}~ *${tl(vehicle.effectivePrice)}*`
+        : `🏷️ *${tl(vehicle.effectivePrice)}*`;
+      const usedAvg = Math.round(vehicle.effectivePrice * 0.88 / 1000) * 1000;
+      const shortKey = `auto:${vehicle.brand}|${vehicle.model}`;
+      const shortUrl = buildShortDealUrl(shortKey);
+      const brandCampaign = campaignByBrand.get(vehicle.brand);
+      const dateStr = formatIstanbulDate(vehicle.fetchedAt || data.checkedAt);
 
-        if (lead && leadUsedEst) {
-          lines.push(
-            "",
-            `📊 *ArabaAI 2. El Piyasa Referansı:*`,
-            `• Sıfır Liste: *${tl(lead.effectivePrice)}* · Tahmini 2. El Emsal: *~${tl(leadUsedEst)}*`
-          );
-        }
+      const lines = [
+        `*${fullTitle}*`,
+        "",
+        priceLine,
+        `✨ 2026 Model - 0 km`,
+        `🚗 ${specs.bodyType}`,
+        `⛽ ${specs.fuel}`,
+        `⚙️ ${specs.transmission}`,
+        `📍 Yetkili Satıcı / Türkiye Resmî Liste`,
+        `📅 ${dateStr}`,
+        "",
+        ...(brandCampaign ? [`🎯 ${brandCampaign}`] : []),
+        `🔄 2. El Fiyat Ort.: *~${tl(usedAvg)}*`,
+        `🔗 ${shortUrl}`,
+        "",
+        `📝 Fiyat bilgisi resmî marka listesinden alınmıştır. Araç durumu, donanım, kampanya ve stok durumuna göre değişebilir.`,
+      ];
 
-        if (campaigns.length) {
-          lines.push("", "🎯 *Resmî Finansman & Kampanya Koşulları:*");
-          for (const c of campaigns) {
-            lines.push(
-              `• *${c.title}* (Son gün: ${new Date(c.validUntil!).toLocaleDateString("tr-TR", {
-                timeZone: "Europe/Istanbul",
-              })})\n  🔗 ${c.sourceUrl}`
-            );
-          }
-        } else if (lead?.sourceUrl) {
-          lines.push("", "🔗 *Resmî Marka Fiyat Listesi:*", lead.sourceUrl);
-        }
+      const body = lines.join("\n");
+      const fingerprint = createHash("sha256")
+        .update(JSON.stringify([shortKey, Math.round(vehicle.effectivePrice), "single-car-v3"]))
+        .digest("hex")
+        .slice(0, 24);
 
-        lines.push(
-          "",
-          "🗺️ *Haritalı 2. El İlanları ve Tüm Sıfır Araç Fiyatlarını Kıyasla:*",
-          "https://www.uretir.com/araba-ai",
-          "",
-          "*ArabaAI • uretir.com | Türkiye Üretir, Gençler Yetişir*"
-        );
+      const cardParams = new URLSearchParams({
+        tool: "araba-ai",
+        format: "png",
+        title: fullTitle.slice(0, 80),
+        subtitle: `${specs.bodyType} · ${specs.fuel} · ${specs.transmission}`,
+        price: tl(vehicle.effectivePrice),
+        badge: `ARABAAI · ${vehicle.brand.toUpperCase()} 0 KM`,
+        s1l: "2. El Ort.",
+        s1v: tl(usedAvg),
+        s2l: "Model",
+        s2v: "2026 · 0 km",
+      });
 
-        const body = lines.join("\n");
-        const fingerprint = createHash("sha256").update(body + ":v2").digest("hex").slice(0, 24);
-        const cardParams = new URLSearchParams({
-          tool: "araba-ai",
-          format: "png",
-          title: lead ? `${brand} ${lead.model}` : `${brand} Türkiye Kampanya Listesi`,
-          subtitle: `${brand} Resmî Sıfır Liste & 2. El Piyasa Karşılaştırması`,
-          price: lead ? tl(lead.effectivePrice) : "Kampanyalı Liste",
-          badge: `ARABAAI · ${brand.toUpperCase()} FİYAT RADARI`,
-          s1l: "Model Sayısı",
-          s1v: `${prices.length} Güncel Donanım`,
-          s2l: "2. El Emsal Ort.",
-          s2v: leadUsedEst ? tl(leadUsedEst) : "Resmî Kaynak",
-        });
+      return {
+        fingerprint,
+        brand: vehicle.brand,
+        title: fullTitle,
+        category: specs.bodyType.toLowerCase(),
+        source_url: vehicle.sourceUrl,
+        short_url: shortUrl,
+        media_style: "product-studio" as const,
+        image_url: `https://www.uretir.com/api/visual-card?${cardParams.toString()}`,
+        body,
+      };
+    });
 
-        return {
-          fingerprint,
-          brand,
-          category: "automotive",
-          source_url: lead?.sourceUrl || campaigns[0]?.sourceUrl || "https://www.uretir.com/araba-ai",
-          image_url: `https://www.uretir.com/api/visual-card?${cardParams.toString()}`,
-          body,
-        };
-      })
-      .filter(Boolean);
-
-    return NextResponse.json({ channel_url: whatsappChannel, items, checkedAt: data.checkedAt });
+    return NextResponse.json({
+      channel_url: whatsappChannel,
+      items,
+      checkedAt: data.checkedAt,
+    });
   } catch {
     return NextResponse.json({ error: "ArabaAI kanal içeriği hazırlanamadı." }, { status: 503 });
   }

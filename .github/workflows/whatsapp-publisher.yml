@@ -2,8 +2,9 @@ name: WhatsApp six-channel publisher
 
 on:
   schedule:
-    # Günde sadece 2 seçkin görselli yayın: Sabah 09:30 TSİ (06:30 UTC) ve Akşam 19:30 TSİ (16:30 UTC)
-    - cron: "30 6,16 * * *"
+    # Gün içi 7 kontrol penceresi (09:15–21:15 TSİ): GitHub cron gecikse bile yayın penceresi kaçmaz,
+    # kanal başına günlük limit ve aralık kurallarını bot kendi içinde uygular.
+    - cron: "15 6,8,10,12,14,16,18 * * *"
   workflow_dispatch:
     inputs:
       force_publish:
@@ -14,11 +15,6 @@ on:
         description: "Eski bozuk IndexedDB oturum anahtarlarını sıfırla ve temiz QR üret"
         required: false
         default: "0"
-  push:
-    paths:
-      - ".github/workflows/whatsapp-publisher.yml"
-      - "whatsapp-bot/src/**"
-      - "whatsapp-bot/package.json"
 
 permissions:
   contents: write
@@ -29,7 +25,6 @@ concurrency:
 
 jobs:
   publish:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -82,7 +77,7 @@ jobs:
         working-directory: whatsapp-bot
         env:
           RUN_ONCE: "1"
-          FORCE_PUBLISH: ${{ (github.event_name == 'workflow_dispatch' || github.event_name == 'push') && '1' || '0' }}
+          FORCE_PUBLISH: ${{ github.event_name == 'workflow_dispatch' && inputs.force_publish == '1' && '1' || '0' }}
           BOT_DATA_DIR: "./data"
           SITE_URL: "https://www.uretir.com"
           POLL_MINUTES: "10"
@@ -102,27 +97,38 @@ jobs:
           path: |
             reports/social-media/whatsapp-qr.png
             reports/social-media/whatsapp-cards/*.png
+            reports/social-media/whatsapp-cards/*.jpg
           if-no-files-found: ignore
           retention-days: 3
 
       - name: Encrypt updated session and delivery state
+        id: encrypt-state
         if: always()
         shell: bash
         run: |
           set -euo pipefail
           test -n "$WA_STATE_KEY"
           if [ -d whatsapp-bot/data ]; then
-            find whatsapp-bot/data -type d \( -name Cache -o -name "Code Cache" -o -name GPUCache \) -prune -exec rm -rf {} + 2>/dev/null || true
+            find whatsapp-bot/data -type d \( \
+              -name Cache -o -name "Code Cache" -o -name GPUCache \
+              -o -name DawnCache -o -name GrShaderCache -o -name ShaderCache \
+              -o -name GraphiteDawnCache -o -name CacheStorage -o -name BrowserMetrics \
+              -o -name Crashpad -o -name "Safe Browsing" -o -name optimization_guide_model_store \
+            \) -prune -exec rm -rf {} + 2>/dev/null || true
             find whatsapp-bot/data \( -name "Singleton*" -o -name "lockfile" -o -name "*.lock" \) -exec rm -rf {} + 2>/dev/null || true
             tar -czf /tmp/whatsapp-state.tar.gz -C whatsapp-bot data
             openssl enc -aes-256-cbc -salt -pbkdf2 \
               -in /tmp/whatsapp-state.tar.gz \
               -out whatsapp-bot/.autonomous-state.enc \
               -pass env:WA_STATE_KEY
+            if [ -s whatsapp-bot/.autonomous-state.enc ]; then
+              ls -lh whatsapp-bot/.autonomous-state.enc
+              echo "state_ready=1" >> "$GITHUB_OUTPUT"
+            fi
           fi
 
       - name: Save encrypted WhatsApp session cache
-        if: always() && hashFiles('whatsapp-bot/.autonomous-state.enc') != ''
+        if: always() && steps.encrypt-state.outputs.state_ready == '1'
         uses: actions/cache/save@v4
         with:
           path: whatsapp-bot/.autonomous-state.enc

@@ -139,9 +139,13 @@ const TOOL_THEMES = {
     bgStart: "#26170c",
     bgEnd: "#110a04",
     photos: [
-      "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=900&q=82",
-      "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=82",
-      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=82",
+      "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1080&q=86",
+      "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1080&q=86",
+      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1080&q=86",
+      "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=1080&q=86",
+      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1080&q=86",
+      "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1080&q=86",
+      "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=1080&q=86",
     ],
   },
   "araba-ai": {
@@ -176,12 +180,12 @@ const TOOL_THEMES = {
 };
 
 const targets = [
-  { key: "haberai", name: "HaberAI", toolSlug: "haber-ai", endpoint: "/api/channel-feed/haber-ai", inviteCode: "0029VbDk4gHGpLHXkGseaf3Y", mode: "snapshot", minIntervalMs: 8 * 3600_000, dailyLimit: 2 },
-  { key: "finansai", name: "FinansAI", toolSlug: "finans-ai", endpoint: "/api/channel-feed/finans-ai", inviteCode: "0029VbDIS6B4inoiXI8jeE05", mode: "snapshot", minIntervalMs: 8 * 3600_000, dailyLimit: 2 },
-  { key: "puanai", name: "PuanAI", toolSlug: "puan-ai", endpoint: "/api/channel-feed/puan-ai", inviteCode: "0029VbDbbII8PgsA574OLl1H", mode: "queue", minIntervalMs: 8 * 3600_000, dailyLimit: 2 },
-  { key: "indirimai", name: "İndirimAI", toolSlug: "indirim-ai", endpoint: "/api/channel-feed/indirim-ai", inviteCode: "0029VbEFC5zICVfmJzjAfY2Q", mode: "snapshot", minIntervalMs: 8 * 3600_000, dailyLimit: 2 },
-  { key: "arabaai", name: "ArabaAI", toolSlug: "araba-ai", endpoint: "/api/channel-feed/araba-ai", inviteCode: "0029Vb8r7Vh8F2p8FcGDsj1L", mode: "queue", minIntervalMs: 8 * 3600_000, dailyLimit: 2 },
-  { key: "evai", name: "EvAI", toolSlug: "ev-ai", endpoint: "/api/channel-feed/ev-ai", inviteCode: "0029VaBzvL33gvWb52bNHv0q", mode: "queue", minIntervalMs: 8 * 3600_000, dailyLimit: 2 },
+  { key: "haberai", name: "HaberAI", toolSlug: "haber-ai", endpoint: "/api/channel-feed/haber-ai", inviteCode: "0029VbDk4gHGpLHXkGseaf3Y", mode: "snapshot", minIntervalMs: 6 * 3600_000, dailyLimit: 2 },
+  { key: "finansai", name: "FinansAI", toolSlug: "finans-ai", endpoint: "/api/channel-feed/finans-ai", inviteCode: "0029VbDIS6B4inoiXI8jeE05", mode: "snapshot", minIntervalMs: 6 * 3600_000, dailyLimit: 2 },
+  { key: "puanai", name: "PuanAI", toolSlug: "puan-ai", endpoint: "/api/channel-feed/puan-ai", inviteCode: "0029VbDbbII8PgsA574OLl1H", mode: "queue", minIntervalMs: 6 * 3600_000, dailyLimit: 2 },
+  { key: "indirimai", name: "İndirimAI", toolSlug: "indirim-ai", endpoint: "/api/channel-feed/indirim-ai", inviteCode: "0029VbEFC5zICVfmJzjAfY2Q", mode: "queue", minIntervalMs: 2 * 3600_000, dailyLimit: 6 },
+  { key: "arabaai", name: "ArabaAI", toolSlug: "araba-ai", endpoint: "/api/channel-feed/araba-ai", inviteCode: "0029Vb8r7Vh8F2p8FcGDsj1L", mode: "queue", minIntervalMs: 3 * 3600_000, dailyLimit: 4 },
+  { key: "evai", name: "EvAI", toolSlug: "ev-ai", endpoint: "/api/channel-feed/ev-ai", inviteCode: "0029VaBzvL33gvWb52bNHv0q", mode: "queue", minIntervalMs: 6 * 3600_000, dailyLimit: 2 },
 ];
 
 let ready = false;
@@ -233,6 +237,11 @@ if (!runOnce)
       return;
     }
     if (req.url?.startsWith("/trigger") && req.method === "POST") {
+      if (panelToken && !panelAuthorized(req)) {
+        res.writeHead(403, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ ok: false, error: "unauthorized" }));
+        return;
+      }
       res.writeHead(200, { "Content-Type": "application/json" });
       res.end(JSON.stringify({ ok: true, scheduled: true, ready }));
       setTimeout(() => {
@@ -535,6 +544,15 @@ function selectCategoryPhoto(toolSlug, text) {
     if (lower.includes("byd") || lower.includes("seal") || lower.includes("elektrik") || lower.includes("togg")) return theme.photos[0];
     if (lower.includes("suv") || lower.includes("qashqai") || lower.includes("duster") || lower.includes("tiguan") || lower.includes("rifter")) return theme.photos[1];
   }
+  if (toolSlug === "indirim-ai") {
+    if (lower.includes("kahve") || lower.includes("espresso") || lower.includes("fritöz") || lower.includes("airfryer")) return theme.photos[3];
+    if (lower.includes("sandalye") || lower.includes("pike") || lower.includes("ev") || lower.includes("ofis") || lower.includes("termos")) return theme.photos[4];
+    if (lower.includes("süpürge") || lower.includes("çamaşır") || lower.includes("filtre")) return theme.photos[5];
+    if (lower.includes("playstation") || lower.includes("ps5") || lower.includes("gaming")) return theme.photos[6];
+    if (lower.includes("telefon") || lower.includes("galaxy") || lower.includes("iphone")) return theme.photos[1];
+    if (lower.includes("kulaklık") || lower.includes("airpods")) return theme.photos[2];
+    if (lower.includes("macbook") || lower.includes("laptop") || lower.includes("notebook")) return theme.photos[0];
+  }
   const hash = createHash("sha256").update(`${toolSlug}:${text}`).digest()[0];
   return theme.photos[hash % theme.photos.length];
 }
@@ -771,14 +789,112 @@ function enrichBodyText(target, rawBody) {
   return compact;
 }
 
+async function fetchRawImageBuffer(photoUrl) {
+  try {
+    const res = await fetch(photoUrl, {
+      signal: AbortSignal.timeout(10_000),
+      headers: {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/125.0.0.0 Safari/537.36",
+        Accept: "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+      },
+    });
+    if (!res.ok) return null;
+    const buf = Buffer.from(await res.arrayBuffer());
+    return buf.length > 1024 ? buf : null;
+  } catch {
+    return null;
+  }
+}
+
+async function generateProductStudioImageBuffer(target, body, item = {}) {
+  const title = item.title || "";
+  let rawBuffer = null;
+
+  const directUrl =
+    (item.real_image_url && !item.real_image_url.includes("/api/visual-card") ? item.real_image_url : null) ||
+    (item.image_url && !item.image_url.includes("/api/visual-card") ? item.image_url : null);
+
+  if (!rawBuffer && directUrl) {
+    rawBuffer = await fetchRawImageBuffer(directUrl);
+  }
+  if (!rawBuffer && item.source_url) {
+    const ogUrl = await extractOgImageFromSourceUrl(item.source_url);
+    if (ogUrl) rawBuffer = await fetchRawImageBuffer(ogUrl);
+  }
+  if (!rawBuffer) {
+    const catUrl = selectCategoryPhoto(target.toolSlug, `${title} ${body}`);
+    rawBuffer = await fetchRawImageBuffer(catUrl);
+  }
+  if (!rawBuffer) {
+    return generateMagazineCardPngBuffer(target, body, item);
+  }
+
+  try {
+    const meta = await sharp(rawBuffer).metadata();
+    // Sample 1x1 corners via small 8x8 resize to detect whether photo has a light studio background
+    const sample = await sharp(rawBuffer)
+      .flatten({ background: { r: 255, g: 255, b: 255 } })
+      .resize(8, 8, { fit: "fill" })
+      .raw()
+      .toBuffer();
+    const cornerIndices = [0, 7, 56, 63];
+    let brightCorners = 0;
+    for (const idx of cornerIndices) {
+      const r = sample[idx * 3] ?? 0;
+      const g = sample[idx * 3 + 1] ?? 0;
+      const b = sample[idx * 3 + 2] ?? 0;
+      if ((r + g + b) / 3 >= 225) brightCorners++;
+    }
+    const isStudioWhite = Boolean(meta.hasAlpha) || brightCorners >= 3;
+
+    if (isStudioWhite) {
+      // Crisp 1080x1080 pure-white studio square with clean margin (zero text clutter)
+      const inner = await sharp(rawBuffer)
+        .flatten({ background: { r: 255, g: 255, b: 255 } })
+        .resize(968, 968, {
+          fit: "contain",
+          background: { r: 255, g: 255, b: 255, alpha: 1 },
+        })
+        .png()
+        .toBuffer();
+      return sharp({
+        create: {
+          width: 1080,
+          height: 1080,
+          channels: 3,
+          background: { r: 255, g: 255, b: 255 },
+        },
+      })
+        .composite([{ input: inner, gravity: "center" }])
+        .jpeg({ quality: 92 })
+        .toBuffer();
+    }
+
+    // Full-bleed lifestyle / editorial product photo (1080x1080 clean square)
+    return sharp(rawBuffer)
+      .resize(1080, 1080, { fit: "cover", position: "center" })
+      .jpeg({ quality: 92 })
+      .toBuffer();
+  } catch {
+    return generateMagazineCardPngBuffer(target, body, item);
+  }
+}
+
 async function sendMessage(channel, body, target, item = {}) {
   const enrichedBody = enrichBodyText(target, body, item);
-  const pngBytes = await generateMagazineCardPngBuffer(target, enrichedBody, item);
+  const useStudioProduct =
+    item.media_style === "product-studio" ||
+    target.toolSlug === "indirim-ai" ||
+    target.toolSlug === "araba-ai";
+  const imgBytes = useStudioProduct
+    ? await generateProductStudioImageBuffer(target, enrichedBody, item)
+    : await generateMagazineCardPngBuffer(target, enrichedBody, item);
+  const isJpeg = imgBytes[0] === 0xff && imgBytes[1] === 0xd8;
   const previewDir = path.join(projectRoot, "reports", "social-media", "whatsapp-cards");
   await fs.mkdir(previewDir, { recursive: true });
-  await fs.writeFile(path.join(previewDir, `${target.key}-latest.png`), pngBytes);
-  const mediaBase64 = pngBytes.toString("base64");
-  const mediaMime = "image/png";
+  await fs.writeFile(path.join(previewDir, `${target.key}-latest.${isJpeg ? "jpg" : "png"}`), imgBytes);
+  const mediaBase64 = imgBytes.toString("base64");
+  const mediaMime = isJpeg ? "image/jpeg" : "image/png";
 
   const result = await client.pupPage.evaluate(
     async ({ channelId, body, mediaBase64, mediaMime }) => {
@@ -819,7 +935,7 @@ async function sendMessage(channel, body, target, item = {}) {
       const mediaInfo = {
         mimetype: mediaMime,
         data: mediaBase64,
-        filename: "uretir-hook-card.png",
+        filename: mediaMime === "image/jpeg" ? "uretir-product-card.jpg" : "uretir-hook-card.png",
       };
 
       // Strategy 1: Meta's native WAWebPrepRawMedia.prepRawMedia().sendToChat() (handles @newsletter natively)

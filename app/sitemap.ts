@@ -35,6 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl("/spor-ai"), changeFrequency: "daily", priority: 0.93 },
     { url: absoluteUrl("/fitness-ai"), changeFrequency: "weekly", priority: 0.8 },
     { url: absoluteUrl("/beslenme-ai"), changeFrequency: "weekly", priority: 0.8 },
+    { url: absoluteUrl("/diyet-ai"), changeFrequency: "weekly", priority: 0.8 },
     { url: absoluteUrl("/oyun-ai"), changeFrequency: "daily", priority: 0.92 },
     { url: absoluteUrl("/harita"), changeFrequency: "daily", priority: 0.9 },
     { url: absoluteUrl("/kesfet"), changeFrequency: "daily", priority: 0.9 },

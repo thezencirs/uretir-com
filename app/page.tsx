@@ -8,8 +8,9 @@ export default function HomePage() {
       <div className="sr-only">
         <h1>Üretir — Türkiye üretir, gençler yetişir.</h1>
         <p>
-          Üretir Evreni; gündem, finans, tasarruf, emlak, otomobil, teşvik, ihracat, spor, oyun yapay zekâ araçlarını
-          ve 6 ücretsiz Windows masaüstü yazılımını tek bir 3B interaktif galaksi deneyiminde gruplar.
+          Üretir Evreni; yapay zekâ ile günlük hayat arasındaki köprü — gündem, finans, tasarruf, emlak, otomobil,
+          teşvik, ihracat, spor, oyun AI kanallarını ve 6 ücretsiz UretirAI ürününü tek bir 3B galaksi deneyiminde
+          gruplar.
         </p>
         <nav aria-label="Üretir Gezegen Grupları ve Araçları">
           {galaxyPlanets.map((group) => (

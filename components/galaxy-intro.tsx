@@ -332,7 +332,7 @@ export function GalaxyIntro() {
         <span ref={fillRef} />
       </div>
 
-      {/* 6 Gruplanmış Gezegen Etiketi */}
+      {/* 5 Gruplanmış Gezegen Etiketi */}
       <nav className="galaxy-labels" aria-label="Üretir gezegen grupları">
         {galaxyPlanets.map((planet) => (
           <button

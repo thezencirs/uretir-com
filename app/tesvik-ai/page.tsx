@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
-import { TesvikAIHub } from "@/components/tesvik-ai-hub";
+import { TesvikAiPlanner } from "@/components/calculators/tesvik-ai-planner";
+import { ContentHubPage } from "@/components/content-hub-page";
 
 export const metadata: Metadata = {
-  title: "TeşvikAI — Aile Yardımları, e-Devlet Sosyal Destekler ve Devlet Teşvikleri Hesaplama",
+  title: "TeşvikAI — KOSGEB, TÜBİTAK ve Destek Başvuru Hazırlık Merkezi",
   description:
-    "Aile destek ödemesi, yeni doğum ve çocuk yardımı (5.000 TL), SED maaşı, 150 bin TL faizsiz evlilik kredisi, evde bakım maaşı ve KOSGEB/İŞKUR hibeleri için gelir kriteri robotu.",
+    "İşletme profilinize göre teşvik ve destek başvurusu hazırlık kontrol listesi, eksik belge analizi, resmî kurum bağlantıları ve hazır AI hazırlık görevi.",
   alternates: { canonical: "/tesvik-ai" },
   openGraph: {
-    title: "TeşvikAI — Aile Yardımları ve Devlet Teşvikleri Hesaplama Robotu",
-    description:
-      "Hane gelirinizi ve kişi sayısını girin; e-Devlet doğum yardımı, SED, faizsiz evlilik kredisi, evde bakım ve kira/fatura desteklerinden size uygun olanları görün.",
+    title: "TeşvikAI — Destek ve Teşvik Hazırlık Kontrol Listesi",
+    description: "KOSGEB, TÜBİTAK ve Ticaret Bakanlığı resmî kaynaklarıyla destek başvurusu hazırlık aracı.",
     url: "/tesvik-ai",
     type: "website",
   },
 };
 
 export default function TesvikAIPage() {
-  return <TesvikAIHub />;
+  return <ContentHubPage hubId="tesvik-ai" interactiveTool={<TesvikAiPlanner />} />;
 }

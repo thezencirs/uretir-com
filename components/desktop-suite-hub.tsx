@@ -14,6 +14,7 @@ import {
   RefreshCw,
   ShieldCheck,
 } from "lucide-react";
+import { UretirAiChannelsBridge } from "@/components/uretir-ai-channels-bridge";
 import type { DesktopAppManifestEntry, DesktopManifestDocument } from "@/lib/masaustu-store";
 
 function formatSize(bytes: number): string {
@@ -34,7 +35,13 @@ function formatDateTr(iso: string): string {
   }
 }
 
-export function DesktopSuiteHub({ manifest }: { manifest: DesktopManifestDocument }) {
+export function DesktopSuiteHub({
+  manifest,
+  showAiChannels = false,
+}: {
+  manifest: DesktopManifestDocument;
+  showAiChannels?: boolean;
+}) {
   const categories = useMemo(() => {
     const uniq = Array.from(new Set(manifest.apps.map((a) => a.category)));
     return ["Tümü", ...uniq];
@@ -136,10 +143,10 @@ export function DesktopSuiteHub({ manifest }: { manifest: DesktopManifestDocumen
   }
 
   return (
-    <div className="section-wrap pb-24 md:pb-32">
+    <div id="urunler" className="section-wrap scroll-mt-24 pb-24 md:pb-32">
       {/* Kategori Filtre Şeridi + Sürüm Özeti */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b hairline py-6">
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Uygulama kategorileri">
+        <div className="flex flex-wrap gap-2" role="tablist" aria-label="UretirAI ürün kategorileri">
           {categories.map((cat) => {
             const active = selectedCategory === cat;
             return (
@@ -306,7 +313,7 @@ export function DesktopSuiteHub({ manifest }: { manifest: DesktopManifestDocumen
           <p className="eyebrow">01 · Tek Tıkla Güncelleme</p>
           <h3 className="font-display text-2xl">Kurulumdan sonra otomatik güncel</h3>
           <p className="text-sm leading-6 text-muted">
-            Her uygulamanın üst çubuğundaki veya sistem tepsisindeki <strong>Güncelle</strong> düğmesi doğrudan{" "}
+            Her Üretir uygulamasının üst çubuğundaki veya sistem tepsisindeki <strong>Güncelle</strong> düğmesi doğrudan{" "}
             <code className="font-mono text-xs">/api/masaustu/manifest</code> adresini sorgular, yeni sürümü SHA-256
             imzasıyla doğrulayıp saniyeler içinde kendini yeniler.
           </p>
@@ -341,6 +348,8 @@ export function DesktopSuiteHub({ manifest }: { manifest: DesktopManifestDocumen
         </div>
       </section>
 
+      {showAiChannels && <UretirAiChannelsBridge />}
+
       {/* Hata & Öneri Bildirim Merkezi */}
       <section id="hata-bildir" className="mt-16 grid scroll-mt-24 gap-10 lg:grid-cols-[.9fr_1.1fr]">
         <div>
@@ -350,7 +359,7 @@ export function DesktopSuiteHub({ manifest }: { manifest: DesktopManifestDocumen
             <span className="italic text-[#769d32]">bildirin.</span>
           </h2>
           <p className="mt-5 max-w-md text-sm leading-7 text-muted">
-            Masaüstü uygulamasındaki <strong>Hata Bildir</strong> düğmesi doğrudan buraya bağlanır. Bir aksaklık
+            UretirAI ürünlerinin içindeki <strong>Hata Bildir</strong> düğmesi doğrudan buraya bağlanır. Bir aksaklık
             yaşadıysanız veya yeni bir özellik fikriniz varsa aşağıdan iletebilirsiniz; bildirim anında takip numarasıyla
             kayıt altına alınır.
           </p>

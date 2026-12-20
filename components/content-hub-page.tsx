@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, CircleAlert, Network, ShieldCheck, Sparkles } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -5,7 +6,7 @@ import { HubKnowledgeSection } from "@/components/hub-knowledge-section";
 import { KnowledgeGraphFoundation } from "@/components/knowledge-graph-foundation";
 import { contentHubs, type ContentHubId } from "@/lib/content-hubs";
 
-export function ContentHubPage({ hubId }: { hubId: ContentHubId }) {
+export function ContentHubPage({ hubId, interactiveTool }: { hubId: ContentHubId; interactiveTool?: ReactNode }) {
   const hub = contentHubs.find((item) => item.id === hubId);
   if (!hub) return null;
   const relatedHubs = contentHubs.filter((item) => item.id !== hubId);
@@ -37,6 +38,8 @@ export function ContentHubPage({ hubId }: { hubId: ContentHubId }) {
         </aside>
       </div>
     </section>
+
+    {interactiveTool}
 
     <section className="section-wrap py-8 md:py-14">
       <div className="grid gap-5 md:grid-cols-3">

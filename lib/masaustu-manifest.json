@@ -24,7 +24,7 @@
                      "sha256":  "73ac518a8530c703c31ec68f3181fcfe71150b22bb81a0155495e31ae7260640",
                      "downloadUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.0.0/UretirPin-v2.0.0-win.zip",
                      "sumsUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.0.0/SHA256SUMS.txt",
-                     "pageUrl":  "https://www.uretir.com/masaustu#uretir-pin"
+                     "pageUrl":  "https://www.uretir.com/uretir-ai#uretir-pin"
                  },
                  {
                      "slug":  "uretir-line",
@@ -47,7 +47,7 @@
                      "sha256":  "60a92cc62bc976d260128794d905e7e29e7bb81732edf54ca24070a854a70213",
                      "downloadUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.0.0/UretirLine-v2.0.0-win.zip",
                      "sumsUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.0.0/SHA256SUMS.txt",
-                     "pageUrl":  "https://www.uretir.com/masaustu#uretir-line"
+                     "pageUrl":  "https://www.uretir.com/uretir-ai#uretir-line"
                  },
                  {
                      "slug":  "uretir-ref",
@@ -70,7 +70,7 @@
                      "sha256":  "69cd9808b085c126187a67522108c6ab5adef41f75526c6ac8da4f082a64b45f",
                      "downloadUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.0.0/UretirRef-v2.0.0-win.zip",
                      "sumsUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.0.0/SHA256SUMS.txt",
-                     "pageUrl":  "https://www.uretir.com/masaustu#uretir-ref"
+                     "pageUrl":  "https://www.uretir.com/uretir-ai#uretir-ref"
                  },
                  {
                      "slug":  "uretir-arsiv",
@@ -93,7 +93,7 @@
                      "sha256":  "58ae595d3b8b29bdf1975888570885868e5d1f2b2611eb9bbddd02cd29e6b878",
                      "downloadUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.0.0/UretirArsiv-v2.0.0-win.zip",
                      "sumsUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.0.0/SHA256SUMS.txt",
-                     "pageUrl":  "https://www.uretir.com/masaustu#uretir-arsiv"
+                     "pageUrl":  "https://www.uretir.com/uretir-ai#uretir-arsiv"
                  },
                  {
                      "slug":  "uretir-oku",
@@ -116,7 +116,7 @@
                      "sha256":  "83ea4fa218b95dc074a5dcbd238cc46b53fe1c479cc278adf9c2c2fd9d33647d",
                      "downloadUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.0.0/UretirOku-v2.0.0-win.zip",
                      "sumsUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.0.0/SHA256SUMS.txt",
-                     "pageUrl":  "https://www.uretir.com/masaustu#uretir-oku"
+                     "pageUrl":  "https://www.uretir.com/uretir-ai#uretir-oku"
                  },
                  {
                      "slug":  "uretir-studio",
@@ -139,7 +139,7 @@
                      "sha256":  "59fd1db72c38dd35062152fa8c244b1427e4da2975df1fb38db20f058b732ecb",
                      "downloadUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.0.0/UretirStudio-v2.0.0-win.zip",
                      "sumsUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.0.0/SHA256SUMS.txt",
-                     "pageUrl":  "https://www.uretir.com/masaustu#uretir-studio",
+                     "pageUrl":  "https://www.uretir.com/uretir-ai#uretir-studio",
                      "fullZipName":  "UretirStudio-v2.0.0-win-full.zip",
                      "fullSizeBytes":  84406845,
                      "fullSha256":  "1084c3fa883da8accd29548feac0146b66f517ed558dd3f18afc0cd2fdb3d8e3",

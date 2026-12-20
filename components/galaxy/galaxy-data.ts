@@ -29,23 +29,33 @@ export type GalaxyPlanet = {
 };
 
 /**
- * 6 Ana Galaksi Gezegeni — Tüm Üretir AI araçları ve Masaüstü Paketi düzenli gruplar halinde.
- * Her gezegene tıklandığında kamera o gezegene odaklanır ve grubun araçları açılır.
+ * 5 Ana Galaksi Gezegeni — Yapay zekâ ile günlük hayatın köprüsü.
+ * Her gezegene tıklandığında kamera o gezegene odaklanır ve grubun AI kanalları açılır.
+ * 6 ücretsiz Üretir ürünü ayrı bir masaüstü gezegeni yerine doğrudan UretirAI merkezinde yer alır.
  */
 export const galaxyPlanets: GalaxyPlanet[] = [
   {
     id: "gundem",
     title: "Gündem & Bilgi",
-    tagline: "4 AI Aracı",
-    description: "81 il canlı gündem haritası, doğrulanmış üretim araştırmaları ve insan hikâyeleri.",
-    href: "/haber-ai",
+    tagline: "4 AI Kanalı",
+    description: "UretirAI merkezi (AI köprüsü + 6 Üretir ürünü), 81 il gündem haritası, üreten insanlar ve kültür-medya akışı.",
+    href: "/uretir-ai",
     kind: "terra",
-    ring: 0,
-    phase: 0.25,
-    radius: 1.16,
+    ring: 2,
+    phase: 5.92,
+    radius: 1.32,
     colors: ["#14507a", "#3f8d3b", "#dfd094"],
     atmosphere: "#86dba4",
     tools: [
+      {
+        id: "uretir-ai",
+        name: "UretirAI",
+        tagline: "AI köprüsü & 6 ürün",
+        description: "Türkçe görev dönüştürücü, kişisel AI başlangıç haritası ve 6 ücretsiz Üretir ürünü (Studio, Oku, Arşiv, Pin, Line, Ref).",
+        href: "/uretir-ai",
+        accent: "#c8f560",
+        badge: "6 Ürün + AI",
+      },
       {
         id: "haber-ai",
         name: "HaberAI",
@@ -54,14 +64,6 @@ export const galaxyPlanets: GalaxyPlanet[] = [
         href: "/haber-ai",
         accent: "#58c48a",
         badge: "Canlı",
-      },
-      {
-        id: "uretir-ai",
-        name: "UretirAI",
-        tagline: "Üretim bilgi merkezi",
-        description: "Üretim, sektör ve teknoloji sorularını kaynaklı varlık ağıyla araştır.",
-        href: "/uretir-ai",
-        accent: "#78a5b6",
       },
       {
         id: "insan-ai",
@@ -84,7 +86,7 @@ export const galaxyPlanets: GalaxyPlanet[] = [
   {
     id: "yasam",
     title: "Emlak & Araç",
-    tagline: "3 AI Aracı",
+    tagline: "3 AI Kanalı",
     description: "Haritalı konut ve kamu ihale analizleri, sıfır/2. el otomobil kıyası ve mimari rehber.",
     href: "/ev-ai",
     kind: "rose",
@@ -125,7 +127,7 @@ export const galaxyPlanets: GalaxyPlanet[] = [
   {
     id: "finans",
     title: "Finans & Tasarruf",
-    tagline: "4 AI Aracı",
+    tagline: "4 AI Kanalı",
     description: "Canlı piyasalar, resmî banka kart puanları ve 360 günlük gerçek dip fiyat takibi.",
     href: "/finans-ai",
     kind: "gas",
@@ -175,7 +177,7 @@ export const galaxyPlanets: GalaxyPlanet[] = [
   {
     id: "uretim",
     title: "Teşvik & Stüdyo",
-    tagline: "3 AI Aracı",
+    tagline: "3 AI Kanalı",
     description: "Devlet teşvik ve hibe rehberi, ihracat hazırlığı ve görsel tasarım stüdyosu.",
     href: "/tesvik-ai",
     kind: "lava",
@@ -214,7 +216,7 @@ export const galaxyPlanets: GalaxyPlanet[] = [
   {
     id: "eglence",
     title: "Spor & Oyun",
-    tagline: "2 AI Aracı",
+    tagline: "2 AI Kanalı",
     description: "Süper Lig xG ve UEFA ülke puanı istatistikleri, oyun indirimleri ve hafıza oyunu.",
     href: "/spor-ai",
     kind: "violet",
@@ -240,62 +242,6 @@ export const galaxyPlanets: GalaxyPlanet[] = [
         description: "Oyun indirimlerini takip et ve reklamsız İngilizce Memo hafıza oyununu oyna.",
         href: "/oyun-ai",
         accent: "#a78bfa",
-      },
-    ],
-  },
-  {
-    id: "masaustu",
-    title: "Masaüstü Paketi",
-    tagline: "6 Windows Aracı",
-    description: "Reklamsız, SHA-256 doğrulamalı ve tek tıkla güncellenen 6 ücretsiz Windows uygulaması.",
-    href: "/masaustu",
-    kind: "ocean",
-    ring: 2,
-    phase: 5.52,
-    radius: 1.28,
-    colors: ["#08356e", "#2b8ce0", "#e6f5ff"],
-    atmosphere: "#6bc2ff",
-    tools: [
-      {
-        id: "masaustu-hub",
-        name: "Tüm Masaüstü Paketi",
-        tagline: "6 uygulama · v2.0.0",
-        description: "Tek tıkla indir, SHA-256 doğrula ve uygulama içinden otomatik güncelle.",
-        href: "/masaustu",
-        accent: "#c8f560",
-        badge: "Yeni",
-      },
-      {
-        id: "uretir-studio",
-        name: "Uretir Studio",
-        tagline: "16:9 + 9:16 kayıt & kurgu",
-        description: "Eşzamanlı yatay/dikey ekran kaydı, canlı toplantı ve zaman çizelgeli video kurgu.",
-        href: "/masaustu#uretir-studio",
-        accent: "#38bdf8",
-      },
-      {
-        id: "uretir-oku",
-        name: "Uretir Oku",
-        tagline: "60+ format okuyucu",
-        description: "Harici yazılım olmadan PDF, DWG/DXF CAD, Ofis, EPUB kitap ve 3B aç.",
-        href: "/masaustu#uretir-oku",
-        accent: "#60a5fa",
-      },
-      {
-        id: "uretir-arsiv",
-        name: "Uretir Arşiv",
-        tagline: "ZIP / 7z / RAR / ISO",
-        description: "Reklamsız, sağ tık menülü hafif arşiv açma ve sıkıştırma yöneticisi.",
-        href: "/masaustu#uretir-arsiv",
-        accent: "#818cf8",
-      },
-      {
-        id: "uretir-pin-line-ref",
-        name: "UretirPin · Line · Ref",
-        tagline: "Sabitleme, ip & pano",
-        description: "Pencere sabitleme, sarkaç fizikli masaüstü ipi ve sonsuz referans tuvali.",
-        href: "/masaustu#uretir-pin",
-        accent: "#a3e635",
       },
     ],
   },

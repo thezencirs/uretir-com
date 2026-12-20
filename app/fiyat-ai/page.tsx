@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
+import { FiyatAiCalculator } from "@/components/calculators/fiyat-ai-calculator";
 import { ContentHubPage } from "@/components/content-hub-page";
 
 export const metadata: Metadata = {
-  title: "FiyatAI — Hammadde ve maliyet rehberleri",
-  description: "Hammadde tekliflerini, fiyat serilerini ve toplam maliyeti kaynak, birim, tarih ve kapsam farklarıyla değerlendirin.",
+  title: "FiyatAI — Birim Fiyat Hesaplayıcı ve Maliyet Karşılaştırma",
+  description:
+    "Farklı gramaj, litre veya çoklu paket ürünlerin gerçek birim fiyatını (1 kg, 1 L, 1 adet) anında karşılaştırın, tasarruf oranını hesaplayın ve hazır AI görevi oluşturun.",
   alternates: { canonical: "/fiyat-ai" },
-  robots: { index: false, follow: true },
-  openGraph: { title: "FiyatAI — Üretir", description: "Hammadde ve üretim girdileri için fiyat okuryazarlığı merkezi.", url: "/fiyat-ai", type: "website" },
+  openGraph: {
+    title: "FiyatAI — Birim Fiyat ve Maliyet Karşılaştırma",
+    description: "Gerçek birim fiyat hesaplayıcı, çoklu paket kıyası ve maliyet okuryazarlığı rehberleri.",
+    url: "/fiyat-ai",
+    type: "website",
+  },
 };
 
 export default function FiyatAIPage() {
-  return <ContentHubPage hubId="fiyat-ai" />;
+  return <ContentHubPage hubId="fiyat-ai" interactiveTool={<FiyatAiCalculator />} />;
 }

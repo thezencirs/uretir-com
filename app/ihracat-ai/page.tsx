@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
+import { IhracatAiPlanner } from "@/components/calculators/ihracat-ai-planner";
 import { ContentHubPage } from "@/components/content-hub-page";
 
 export const metadata: Metadata = {
-  title: "IhracatAI — Üreticiler için ihracat rehberleri",
-  description: "Hedef pazar, hazırlık, resmî destek kaynakları, belge ve süreç araştırması için ihracat bilgi merkezi.",
+  title: "İhracatAI — FOB/CIF Maliyet Tablosu ve İlk İhracat Hazırlık Merkezi",
+  description:
+    "Yurt dışı siparişleriniz için FOB ve CIF birim maliyet/teklif hesabı, ilk ihracat belge kontrol listesi, Ticaret Bakanlığı resmî bağlantıları ve hazır AI teklif görevi.",
   alternates: { canonical: "/ihracat-ai" },
-  robots: { index: false, follow: true },
-  openGraph: { title: "IhracatAI — Üretir", description: "Üreticiler için kaynak odaklı ihracat bilgi merkezi.", url: "/ihracat-ai", type: "website" },
+  openGraph: {
+    title: "İhracatAI — FOB/CIF Maliyet ve İlk İhracat Hazırlık Aracı",
+    description: "Üreticiler için FOB/CIF birim fiyat tablosu, belge kontrol listesi ve resmî destek rehberleri.",
+    url: "/ihracat-ai",
+    type: "website",
+  },
 };
 
 export default function IhracatAIPage() {
-  return <ContentHubPage hubId="ihracat-ai" />;
+  return <ContentHubPage hubId="ihracat-ai" interactiveTool={<IhracatAiPlanner />} />;
 }

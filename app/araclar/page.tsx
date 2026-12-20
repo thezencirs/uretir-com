@@ -13,15 +13,15 @@ export const metadata: Metadata = {
 };
 
 const tools = [
-  { name: "UretirAI", description: "Üretim sorularını kaynaklar ve bağlantılı varlıklarla araştırın.", href: "/uretir-ai", color: "#78a5b6", status: "Bilgi temeli" },
-  { name: "OyunAI", description: "İngilizce kelimeleri görselleriyle eşleştiren Memo hafıza oyununu oynayın.", href: "/oyun-ai", color: "#4f46e5", status: "Kullanıma açık" },
-  { name: "TesvikAI", description: "Teşvik hazırlığını resmî kaynaklar ve kontrol listeleriyle yönetin.", href: "/tesvik-ai", color: "#8b80c2", status: "Editoryal temel" },
-  { name: "HibeAI", description: "Hibe programlarını takip edin.", href: "/yakinda", color: "#8b80c2", status: "Yakında" },
-  { name: "FiyatAI", description: "Hammadde tekliflerini ve fiyat serilerini doğru karşılaştırmayı öğrenin.", href: "/fiyat-ai", color: "#d97835", status: "Entegrasyon gelecek" },
-  { name: "EnerjiAI", description: "Enerji maliyetlerinizi optimize edin.", href: "/yakinda", color: "#769d32", status: "Yakında" },
-  { name: "IhracatAI", description: "İhracat hazırlığını ve resmî destek kaynaklarını tek rotada inceleyin.", href: "/ihracat-ai", color: "#b26959", status: "Bilgi temeli" },
-  { name: "InsanAI", description: "Üreten insanların katkılarını güvenilir kaynaklar ve ilişkilerle araştırın.", href: "/insan-ai", color: "#78a5b6", status: "Mimari hazır" },
-  { name: "Trend Merkezi", description: "Doğrulanmış arama ve sektör sinyallerinden içerik fırsatları üretin.", href: "/trendler", color: "#d97835", status: "Kaynak bekliyor" },
+  { name: "OyunAI", description: "Oyun indirimlerini izleyin ve reklamsız Memo hafıza oyununu oynayın.", href: "/oyun-ai", color: "#4f46e5", status: "Kullanıma açık" },
+  { name: "FiyatAI", description: "Farklı gramaj ve paketlerin gerçek birim fiyatını anında hesaplayın.", href: "/fiyat-ai", color: "#d97835", status: "Kullanıma açık" },
+  { name: "MimarAI", description: "Oda ölçüsüne göre boya, seramik ve parke fire hesabını çıkarın.", href: "/mimar-ai", color: "#c8a97e", status: "Kullanıma açık" },
+  { name: "TeşvikAI", description: "KOSGEB ve TÜBİTAK hazırlığını resmî kaynaklar ve kontrol listesiyle yönetin.", href: "/tesvik-ai", color: "#8b80c2", status: "Kullanıma açık" },
+  { name: "İhracatAI", description: "FOB/CIF birim maliyet tablosu ve ilk ihracat belge hazırlığını tamamlayın.", href: "/ihracat-ai", color: "#b26959", status: "Kullanıma açık" },
+  { name: "GüzelAI", description: "Elindeki bakım ürünleriyle aylık bütçe ve sabah-akşam sırasını planlayın.", href: "/guzel-ai", color: "#e07a9a", status: "Kullanıma açık" },
+  { name: "İnsanAI", description: "Mülakat provası, zor konuşma hazırlığı ve üreten insanlar arşivi.", href: "/insan-ai", color: "#78a5b6", status: "Kullanıma açık" },
+  { name: "MagazinAI", description: "Gündem başlıklarını 5 soruda kaynak kontrolünden geçirip sadeleştirin.", href: "/magazin-ai", color: "#b15c89", status: "Kullanıma açık" },
+  { name: "Trend Merkezi", description: "Doğrulanmış arama ve sektör sinyallerinden içerik fırsatları üretin.", href: "/trendler", color: "#d97835", status: "Bilgi mimarisi" },
 ];
 
 export default function AraclarPage() {
@@ -50,20 +50,20 @@ export default function AraclarPage() {
     <ToolShortcuts />
     <div className="section-wrap pb-20 md:pb-32">
       <Link
-        href="/masaustu"
+        href="/uretir-ai"
         className="mb-12 flex flex-wrap items-center justify-between gap-6 border hairline bg-[color:var(--surface)] p-6 transition hover:border-[color:var(--foreground)] md:p-8"
       >
         <div>
-          <p className="eyebrow">Windows · Tek Tık Güncelleme</p>
+          <p className="eyebrow">UretirAI · 6 Üretir Ürünü &amp; AI Köprüsü</p>
           <h2 className="mt-3 font-display text-3xl leading-none">
-            Üretir Masaüstü Paketi <span className="italic text-[#769d32]">(6 Uygulama)</span>
+            UretirAI <span className="italic text-[#769d32]">Ürünleri (6 Uygulama)</span>
           </h2>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-            UretirPin, UretirLine, UretirRef, Uretir Arşiv, Uretir Oku ve Uretir Studio — SHA-256 doğrulamalı, reklamsız Windows araçları.
+            UretirPin, UretirLine, UretirRef, Uretir Arşiv, Uretir Oku ve Uretir Studio — SHA-256 doğrulamalı, reklamsız, tek tıkla güncellenen Üretir ürünleri ve tüm AI kanalları tek merkezde.
           </p>
         </div>
         <span className="inline-flex min-h-11 items-center gap-2 bg-[color:var(--foreground)] px-5 text-xs font-bold uppercase tracking-[.12em] text-[color:var(--background)]">
-          Paketleri İncele <ArrowUpRight size={14} />
+          UretirAI&apos;yi Aç <ArrowUpRight size={14} />
         </span>
       </Link>
 

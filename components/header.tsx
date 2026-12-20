@@ -113,7 +113,7 @@ export function Header() {
                           {...analyticsAttributes({
                             event: "navigation_select",
                             surface: "header",
-                            target: item.href.replace(/^\//, "").replaceAll("/", "_") || "home",
+                            target: item.href.split("#")[0].replace(/^\//, "").replaceAll("/", "_") || "home",
                           })}
                         >
                           {item.label}

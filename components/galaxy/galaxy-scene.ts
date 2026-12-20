@@ -337,6 +337,7 @@ export type GalaxyScene = {
   snapTo: (value: number) => void;
   setPointer: (x: number, y: number, inside: boolean) => void;
   setHover: (id: string | null) => void;
+  setFocus: (id: string | null) => void;
   pickAt: () => string | null;
   travelTo: (id: string, done: () => void) => void;
   resize: () => void;
@@ -492,13 +493,16 @@ export function createGalaxyScene(options: GalaxySceneOptions): GalaxyScene {
   let pointerInside = false;
   let hoverId: string | null = null;
   let forcedHover: string | null = null;
+  let focusPlanetId: string | null = null;
+  let lastFocusPlanetId: string | null = null;
+  let focusBlend = 0;
   let orbitDamp = 1;
 
   let target = 0, current = 0, active = true, disposed = false, frame = 0, last = performance.now(), time = 0, intro = 0, idle = 0, lastProgress = 0;
   let travel: { id: string; t: number; done: () => void } | null = null;
   let width = 1, height = 1, aspect = 1;
   const parallax = new Vector2();
-  const camPos = new Vector3(), camLook = new Vector3(), tmpA = new Vector3(), tmpB = new Vector3(), projA = new Vector3(), projB = new Vector3();
+  const camPos = new Vector3(), camLook = new Vector3(), tmpA = new Vector3(), tmpB = new Vector3(), tmpC = new Vector3(), projA = new Vector3(), projB = new Vector3();
 
   function layout() {
     const rect = canvas.getBoundingClientRect();
@@ -526,16 +530,16 @@ export function createGalaxyScene(options: GalaxySceneOptions): GalaxyScene {
     const k = smoother(intro);
 
     const portrait = aspect < 0.95;
-    const ringScale = portrait ? 0.62 : Math.min(1, Math.max(0.52, aspect / 1.4));
-    const zStretch = portrait ? Math.min(2.0, Math.max(0.92, 0.95 / aspect)) : 0.92;
-    const baseDist = portrait ? 31.2 : 31.9;
-    const viewMul = Math.max(1, ((12 * ringScale + 2.2) / (0.384 * aspect)) / baseDist);
-    const planetScale = portrait ? 1 : Math.min(1, Math.max(0.6, ringScale * 1.25));
+    // 16:9 masaüstü ve 9:16 mobil için tam ekran sinematik yörünge kadrajı
+    const ringScale = portrait ? 0.72 : Math.min(1.06, Math.max(0.58, aspect / 1.38));
+    const zStretch = portrait ? Math.min(2.15, Math.max(1.22, 1.05 / aspect)) : 0.9;
+    const baseDist = portrait ? 29.2 : 29.5;
+    const viewMul = Math.max(1, ((12 * ringScale + 2.1) / (0.39 * aspect)) / baseDist);
+    const planetScale = portrait ? 1.08 : Math.min(1.12, Math.max(0.68, ringScale * 1.24));
 
-    // The camera stays on the planetary system; the Milky Way remains visible behind it.
-    // A short entrance glides in from slightly farther away.
-    (portrait ? camPos.set(0, 24, 20) : camPos.set(0, 17, 27)).multiplyScalar(viewMul * (1 + 0.45 * (1 - k)));
-    camPos.y += 6 * (1 - k);
+    // Kamera gezegen sistemine tam ekran odaklanır; Samanyolu arkada görkemli kalır.
+    (portrait ? camPos.set(0, 22.8, 18.8) : camPos.set(0, 15.6, 25.4)).multiplyScalar(viewMul * (1 + 0.42 * (1 - k)));
+    camPos.y += 5.5 * (1 - k);
     camLook.set(0, 0, 0);
 
     // Gentle pointer parallax keeps the scene alive.
@@ -544,13 +548,63 @@ export function createGalaxyScene(options: GalaxySceneOptions): GalaxyScene {
     camPos.x += parallax.x * 1.6 * move;
     camPos.y += parallax.y * 0.9 * move;
 
+    // Grup paneli açıkken kamerayı seçili gezegene yumuşakça yakınlaştır.
+    const focusWanted = focusPlanetId ? 1 : 0;
+    focusBlend += (focusWanted - focusBlend) * (reducedMotion ? 1 : 1 - Math.exp(-dt * 4.6));
+    if (focusBlend < 0.002 && !focusPlanetId) {
+      focusBlend = 0;
+      lastFocusPlanetId = null;
+    }
+
+    // Hover veya odaklanma sırasında yörünge akışını yavaşlat.
+    const dampTarget = (focusPlanetId || hoverId || forcedHover) ? 0.08 : 1;
+    orbitDamp += (dampTarget - orbitDamp) * (1 - Math.exp(-dt * 4));
+    idle += dt * 0.012 * orbitDamp * move;
+    orbitLines.forEach((line) => line.scale.set(ringScale, 1, (ringScale * zStretch) / 0.92));
+
+    runtimes.forEach((rt, index) => {
+      const ring = rt.data.ring;
+      rt.angle = rt.data.phase + current * Math.PI * 2 * ringTurns[ring] + idle * ringTurns[ring];
+      const a = ringRadii[ring] * ringScale;
+      rt.group.position.set(Math.cos(rt.angle) * a, Math.sin(rt.angle * 2 + index) * 0.22, Math.sin(rt.angle) * a * zStretch);
+      const reveal = smooth(0.22 + index * 0.05, 0.82 + index * 0.02, intro);
+      rt.group.scale.setScalar(Math.max(0.0001, planetScale * reveal));
+      rt.body.rotation.y += dt * 0.14 * move + (current - lastProgress) * 3;
+      const wanted = (hoverId === rt.data.id || forcedHover === rt.data.id || focusPlanetId === rt.data.id) ? 1 : 0;
+      rt.hover += (wanted - rt.hover) * (1 - Math.exp(-dt * 9));
+      rt.uniforms.uHover.value = rt.hover;
+      rt.uniforms.uTime.value = time;
+    });
+    lastProgress = current;
+
+    if (focusBlend > 0.002 && lastFocusPlanetId && !travel) {
+      const focusRt = runtimes.find((item) => item.data.id === lastFocusPlanetId);
+      if (focusRt) {
+        const fk = smoother(focusBlend);
+        planetWorld(focusRt, tmpA);
+        const radiusW = focusRt.data.radius * planetScale;
+        tmpB.copy(camPos).sub(tmpA).normalize().multiplyScalar(radiusW * (portrait ? 5.8 : 4.8)).add(tmpA);
+        tmpB.y += radiusW * (portrait ? 0.55 : 0.7);
+        // Gezegeni masaüstünde sol tarafa, mobilde üst tarafa yerleştir ki açılan araç paneli önünü kapatmasın
+        tmpC.copy(tmpA);
+        if (portrait) {
+          tmpC.y -= radiusW * 0.85;
+        } else {
+          const rightVec = tmpB.clone().sub(tmpA).cross(new Vector3(0, 1, 0)).normalize();
+          tmpC.addScaledVector(rightVec, -radiusW * 1.15);
+        }
+        camPos.lerp(tmpB, fk);
+        camLook.lerp(tmpC, fk);
+      }
+    }
+
     if (travel) {
-      travel.t = Math.min(1, travel.t + dt / 1.05);
+      travel.t = Math.min(1, travel.t + dt / 0.95);
       const rt = runtimes.find((item) => item.data.id === travel!.id);
       if (rt) {
         const tk = smoother(travel.t);
         planetWorld(rt, tmpA);
-        tmpB.copy(camPos).sub(tmpA).normalize().multiplyScalar(rt.data.radius * planetScale * 2.1).add(tmpA);
+        tmpB.copy(camPos).sub(tmpA).normalize().multiplyScalar(rt.data.radius * planetScale * 2.0).add(tmpA);
         camPos.lerp(tmpB, tk);
         camLook.lerp(tmpA, tk);
       }
@@ -561,35 +615,13 @@ export function createGalaxyScene(options: GalaxySceneOptions): GalaxyScene {
 
     starMaterial.uniforms.uTime.value = time;
     hazeMaterial.uniforms.uTime.value = time;
-    hazeMaterial.uniforms.uHaze.value = 0.24;
+    hazeMaterial.uniforms.uHaze.value = 0.28;
     background.position.copy(camera.position);
 
     const appear = smooth(0.15, 0.85, intro);
-    orbitMaterial.opacity = 0.16 * appear;
+    orbitMaterial.opacity = 0.16 * appear * (1 - focusBlend * 0.55);
     sunCore.material.opacity = appear;
-    sunCorona.material.opacity = 0.38 * appear;
-
-    // Hovering a planet slows the idle drift so it is easy to click.
-    const dampTarget = (hoverId || forcedHover) ? 0.1 : 1;
-    orbitDamp += (dampTarget - orbitDamp) * (1 - Math.exp(-dt * 4));
-    idle += dt * 0.012 * orbitDamp * move;
-    orbitLines.forEach((line) => line.scale.set(ringScale, 1, (ringScale * zStretch) / 0.92));
-
-    runtimes.forEach((rt, index) => {
-      const ring = rt.data.ring;
-      // The wheel drives the orbit: at progress 1 the outer ring has completed exactly one revolution.
-      rt.angle = rt.data.phase + current * Math.PI * 2 * ringTurns[ring] + idle * ringTurns[ring];
-      const a = ringRadii[ring] * ringScale;
-      rt.group.position.set(Math.cos(rt.angle) * a, Math.sin(rt.angle * 2 + index) * 0.22, Math.sin(rt.angle) * a * zStretch);
-      const reveal = smooth(0.25 + index * 0.05, 0.85 + index * 0.02, intro);
-      rt.group.scale.setScalar(Math.max(0.0001, planetScale * reveal));
-      rt.body.rotation.y += dt * 0.12 * move + (current - lastProgress) * 3;
-      const wanted = (hoverId === rt.data.id || forcedHover === rt.data.id) ? 1 : 0;
-      rt.hover += (wanted - rt.hover) * (1 - Math.exp(-dt * 9));
-      rt.uniforms.uHover.value = rt.hover;
-      rt.uniforms.uTime.value = time;
-    });
-    lastProgress = current;
+    sunCorona.material.opacity = 0.4 * appear;
 
     // Hover picking against generous invisible spheres.
     if (pointerInside && appear > 0.9 && !travel) {
@@ -607,7 +639,8 @@ export function createGalaxyScene(options: GalaxySceneOptions): GalaxyScene {
       const y = (-projA.y * 0.5 + 0.5) * height;
       projB.setFromMatrixColumn(camera.matrixWorld, 0).multiplyScalar(rt.data.radius * planetScale).add(tmpA).project(camera);
       const r = Math.abs((projB.x * 0.5 + 0.5) * width - x);
-      return { id: rt.data.id, x, y, r, show: appear > 0.8 && projA.z < 1 && !travel };
+      const showLabel = appear > 0.8 && projA.z < 1 && !travel && (!focusPlanetId || focusPlanetId === rt.data.id);
+      return { id: rt.data.id, x, y, r, show: showLabel };
     });
     onFrame({ progress: current, planets: screens });
   }
@@ -632,6 +665,10 @@ export function createGalaxyScene(options: GalaxySceneOptions): GalaxyScene {
     snapTo(value) { target = current = lastProgress = value; },
     setPointer(x, y, inside) { pointer.set(x, y); pointerInside = inside; },
     setHover(id) { forcedHover = id; },
+    setFocus(id) {
+      focusPlanetId = id;
+      if (id) lastFocusPlanetId = id;
+    },
     pickAt() { return hoverId; },
     travelTo(id, done) {
       const rt = runtimes.find((item) => item.data.id === id);

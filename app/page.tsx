@@ -1,21 +1,34 @@
+import Link from "next/link";
 import { GalaxyIntro } from "@/components/galaxy-intro";
-import { HomeCommandHub } from "@/components/home-command-hub";
-import { defaultSiteContent } from "@/lib/site-content-defaults";
-import { getPublishedContent } from "@/lib/site-content-store";
+import { galaxyPlanets } from "@/components/galaxy/galaxy-data";
 
-export const revalidate = 60;
-
-export default async function HomePage() {
-  const content = await getPublishedContent();
-  const isCustomHome =
-    content.home.title !== defaultSiteContent.home.title ||
-    content.home.description !== defaultSiteContent.home.description ||
-    content.home.eyebrow !== defaultSiteContent.home.eyebrow;
-
+export default function HomePage() {
   return (
-    <div className="home-galaxy-shell">
+    <div className="home-galaxy-only">
+      <div className="sr-only">
+        <h1>Üretir — Türkiye üretir, gençler yetişir.</h1>
+        <p>
+          Üretir Evreni; gündem, finans, tasarruf, emlak, otomobil, teşvik, ihracat, spor, oyun yapay zekâ araçlarını
+          ve 6 ücretsiz Windows masaüstü yazılımını tek bir 3B interaktif galaksi deneyiminde gruplar.
+        </p>
+        <nav aria-label="Üretir Gezegen Grupları ve Araçları">
+          {galaxyPlanets.map((group) => (
+            <section key={group.id}>
+              <h2>{group.title}</h2>
+              <ul>
+                {group.tools.map((tool) => (
+                  <li key={tool.id}>
+                    <Link href={tool.href}>
+                      {tool.name} — {tool.tagline}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </nav>
+      </div>
       <GalaxyIntro />
-      <HomeCommandHub customHome={isCustomHome ? content.home : undefined} />
     </div>
   );
 }

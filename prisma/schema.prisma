@@ -628,3 +628,26 @@ model PropertyListingObservation {
   @@index([isPublicAuction, fetchedAt(sort: Desc)])
   @@map("property_listing_observations")
 }
+
+model DesktopBugReport {
+  id           String   @id @default(uuid()) @db.Uuid
+  ticketId     String   @unique
+  appSlug      String
+  appName      String
+  appVersion   String
+  osVersion    String?
+  category     String   @default("Hata")
+  summary      String
+  details      String   @db.Text
+  contactEmail String?
+  stackTrace   String?  @db.Text
+  source       String   @default("desktop")
+  status       String   @default("OPEN")
+  adminNote    String?  @db.Text
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([appSlug, createdAt(sort: Desc)])
+  @@index([status, createdAt(sort: Desc)])
+  @@map("desktop_bug_reports")
+}

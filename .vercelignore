@@ -8,3 +8,7 @@ coverage
 whatsapp-bot
 .env.production.local
 .env
+hyperframes_81_il
+reports
+.wwebjs_cache
+scratch

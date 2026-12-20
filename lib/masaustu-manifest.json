@@ -1,0 +1,149 @@
+{
+    "updatedAt":  "2026-12-20T18:47:31.2563092Z",
+    "releaseTag":  "v2.0.0",
+    "runtimeUrl":  "https://dotnet.microsoft.com/en-us/download/dotnet/10.0",
+    "apps":  [
+                 {
+                     "slug":  "uretir-pin",
+                     "name":  "UretirPin",
+                     "exeName":  "UretirPin.exe",
+                     "version":  "2.0.0",
+                     "tag":  "v2.0.0",
+                     "category":  "Verimlilik",
+                     "runtime":  "Windows 10/11 (Kurulumsuz)",
+                     "license":  "MIT (%100 Özgün Kod)",
+                     "summary":  "Win+Ctrl+T ile aktif pencereyi ince mavi çerçeveyle her zaman üstte sabitler.",
+                     "highlights":  [
+                                        "Win+Ctrl+T anlık sabitleme",
+                                        "Sıfır RAM yükü ve sistem tepsisi",
+                                        "Windows ile otomatik başlama seçeneği"
+                                    ],
+                     "notes":  "Uretir Masaüstü Paketi v2.0.0 — uretir.com tek tık güncelleme, açık kaynak lisans uyumu ve hata bildirim sistemi.",
+                     "zipName":  "UretirPin-v2.0.0-win.zip",
+                     "sizeBytes":  24662,
+                     "sha256":  "73ac518a8530c703c31ec68f3181fcfe71150b22bb81a0155495e31ae7260640",
+                     "downloadUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.0.0/UretirPin-v2.0.0-win.zip",
+                     "sumsUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.0.0/SHA256SUMS.txt",
+                     "pageUrl":  "https://www.uretir.com/masaustu#uretir-pin"
+                 },
+                 {
+                     "slug":  "uretir-line",
+                     "name":  "UretirLine",
+                     "exeName":  "UretirLine.exe",
+                     "version":  "2.0.0",
+                     "tag":  "v2.0.0",
+                     "category":  "Tasarım \u0026 Pano",
+                     "runtime":  "Windows 10/11 (Kurulumsuz)",
+                     "license":  "MIT (%100 Özgün Kod)",
+                     "summary":  "Sarkaç fizikli masaüstü ip ve mandal panosu; görsel, not ve ekran kesitlerini el altında tutar.",
+                     "highlights":  [
+                                        "Gerçekçi ip ve mandal fiziği",
+                                        "Sürükle-bırak kesit, görsel ve dosya",
+                                        "Tek tıkla gizle/göster masaüstü üst katmanı"
+                                    ],
+                     "notes":  "Uretir Masaüstü Paketi v2.0.0 — uretir.com tek tık güncelleme, açık kaynak lisans uyumu ve hata bildirim sistemi.",
+                     "zipName":  "UretirLine-v2.0.0-win.zip",
+                     "sizeBytes":  53588,
+                     "sha256":  "60a92cc62bc976d260128794d905e7e29e7bb81732edf54ca24070a854a70213",
+                     "downloadUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.0.0/UretirLine-v2.0.0-win.zip",
+                     "sumsUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.0.0/SHA256SUMS.txt",
+                     "pageUrl":  "https://www.uretir.com/masaustu#uretir-line"
+                 },
+                 {
+                     "slug":  "uretir-ref",
+                     "name":  "UretirRef",
+                     "exeName":  "UretirRef.exe",
+                     "version":  "2.0.0",
+                     "tag":  "v2.0.0",
+                     "category":  "Tasarım \u0026 Pano",
+                     "runtime":  "Windows 10/11 (Kurulumsuz)",
+                     "license":  "MIT (%100 Özgün Kod)",
+                     "summary":  "Sonsuz tuval referans ve ilham görseli panosu; üstte sabitleme, şeffaflık ve tıklama geçirgen kilit.",
+                     "highlights":  [
+                                        "Sonsuz zoom \u0026 serbest yerleşimli tuval",
+                                        "Tıklama geçirgen kilit ve saydamlık",
+                                        ".uretirref proje kayıt ve açma desteği"
+                                    ],
+                     "notes":  "Uretir Masaüstü Paketi v2.0.0 — uretir.com tek tık güncelleme, açık kaynak lisans uyumu ve hata bildirim sistemi.",
+                     "zipName":  "UretirRef-v2.0.0-win.zip",
+                     "sizeBytes":  46312,
+                     "sha256":  "69cd9808b085c126187a67522108c6ab5adef41f75526c6ac8da4f082a64b45f",
+                     "downloadUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.0.0/UretirRef-v2.0.0-win.zip",
+                     "sumsUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.0.0/SHA256SUMS.txt",
+                     "pageUrl":  "https://www.uretir.com/masaustu#uretir-ref"
+                 },
+                 {
+                     "slug":  "uretir-arsiv",
+                     "name":  "Uretir Arşiv",
+                     "exeName":  "UretirArsiv.exe",
+                     "version":  "2.0.0",
+                     "tag":  "v2.0.0",
+                     "category":  "Sistem \u0026 Dosya",
+                     "runtime":  "Windows 10/11 (Kurulumsuz)",
+                     "license":  "MIT + 7-Zip LGPL v2.1 (İzinli)",
+                     "summary":  "Hafif sağ tık menülü arşiv açma ve sıkıştırma yöneticisi (.zip, .7z, .rar, .tar, .iso ve 30+ format).",
+                     "highlights":  [
+                                        "ZIP/7z/TAR oluşturma ve RAR/ISO/7z açma",
+                                        "Windows sağ tık menüsü entegrasyonu",
+                                        "Reklamsız, lisans uyarısız hafif arayüz"
+                                    ],
+                     "notes":  "Uretir Masaüstü Paketi v2.0.0 — uretir.com tek tık güncelleme, açık kaynak lisans uyumu ve hata bildirim sistemi.",
+                     "zipName":  "UretirArsiv-v2.0.0-win.zip",
+                     "sizeBytes":  1114376,
+                     "sha256":  "58ae595d3b8b29bdf1975888570885868e5d1f2b2611eb9bbddd02cd29e6b878",
+                     "downloadUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.0.0/UretirArsiv-v2.0.0-win.zip",
+                     "sumsUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.0.0/SHA256SUMS.txt",
+                     "pageUrl":  "https://www.uretir.com/masaustu#uretir-arsiv"
+                 },
+                 {
+                     "slug":  "uretir-oku",
+                     "name":  "Uretir Oku",
+                     "exeName":  "UretirOku.exe",
+                     "version":  "2.0.0",
+                     "tag":  "v2.0.0",
+                     "category":  "Belge \u0026 CAD",
+                     "runtime":  "Windows 10/11 (.NET 10 Desktop)",
+                     "license":  "MIT + Açık Kaynak Motorlar (MIT/BSD/Apache)",
+                     "summary":  "60+ uzantılı tek dosya evrensel okuyucu: PDF, e-kitap, ofis belgeleri, CAD (.dwg/.dxf), 3B ve medya.",
+                     "highlights":  [
+                                        "Harici yazılım olmadan PDF, DWG/DXF ve Ofis",
+                                        "EPUB kitap modu ve karanlık/sepya okuma",
+                                        "Sıkıştırılmış tek dosya + 0 arka plan servisi"
+                                    ],
+                     "notes":  "Uretir Masaüstü Paketi v2.0.0 — uretir.com tek tık güncelleme, açık kaynak lisans uyumu ve hata bildirim sistemi.",
+                     "zipName":  "UretirOku-v2.0.0-win.zip",
+                     "sizeBytes":  13505715,
+                     "sha256":  "83ea4fa218b95dc074a5dcbd238cc46b53fe1c479cc278adf9c2c2fd9d33647d",
+                     "downloadUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.0.0/UretirOku-v2.0.0-win.zip",
+                     "sumsUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.0.0/SHA256SUMS.txt",
+                     "pageUrl":  "https://www.uretir.com/masaustu#uretir-oku"
+                 },
+                 {
+                     "slug":  "uretir-studio",
+                     "name":  "Uretir Studio",
+                     "exeName":  "UretirStudio.exe",
+                     "version":  "2.0.0",
+                     "tag":  "v2.0.0",
+                     "category":  "Video \u0026 Kayıt",
+                     "runtime":  "Windows 10/11 (.NET 10 Desktop)",
+                     "license":  "thezencirs + FFmpeg LGPL v3 + Apache 2.0",
+                     "summary":  "16:9 ve 9:16 eşzamanlı ekran/kamera kaydı, canlı toplantı ve zaman çizelgeli video kurgu stüdyosu.",
+                     "highlights":  [
+                                        "Aynı anda yatay (16:9) + dikey (9:16) kayıt",
+                                        "Ticari uyumlu LGPL v3 FFmpeg video motoru",
+                                        "Sıfırdan sentezlenmiş %100 telifsiz SFX"
+                                    ],
+                     "notes":  "Uretir Masaüstü Paketi v2.0.0 — uretir.com tek tık güncelleme, açık kaynak lisans uyumu ve hata bildirim sistemi.",
+                     "zipName":  "UretirStudio-v2.0.0-win.zip",
+                     "sizeBytes":  331545,
+                     "sha256":  "59fd1db72c38dd35062152fa8c244b1427e4da2975df1fb38db20f058b732ecb",
+                     "downloadUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.0.0/UretirStudio-v2.0.0-win.zip",
+                     "sumsUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.0.0/SHA256SUMS.txt",
+                     "pageUrl":  "https://www.uretir.com/masaustu#uretir-studio",
+                     "fullZipName":  "UretirStudio-v2.0.0-win-full.zip",
+                     "fullSizeBytes":  84406845,
+                     "fullSha256":  "1084c3fa883da8accd29548feac0146b66f517ed558dd3f18afc0cd2fdb3d8e3",
+                     "fullDownloadUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.0.0/UretirStudio-v2.0.0-win-full.zip"
+                 }
+             ]
+}

@@ -15,6 +15,17 @@ Canonical site: https://www.uretir.com/
 - https://www.uretir.com/ai-guvenligi — Gerçek mi, Yapay Zekâ mı? Dijital Güvenlik Kalkanı (6 senaryo + 7 maddelik kontrol listesi)
 - https://www.uretir.com/kaynaklar/e-kitaplar — 3 Ücretsiz Okunabilir ve PDF Yazdırılabilir AI Başlangıç El Kitapçığı
 
+## Sosyal Medya Formatlı Dikey AI Profilleri & Araştırma Ajanları (4:5 Post · 9:16 Reels · Ajan)
+- https://www.uretir.com/kanallar — Tüm Dikey AI Profilleri Keşif & Takip Akışı
+- https://www.uretir.com/hukuk-ai — HukukAI (@hukuk.ai): Kira, işten çıkış, icra tebligatı ve dijital delil ön araştırma profili (Avukatlık hizmeti değildir; 1136 s. Kanun m. 35 uyarılı)
+- https://www.uretir.com/saglik-ai — SağlıkAI (@saglik.ai): Kan tahlili okuryazarlığı, MHRS poliklinik yönlendirme ve muayene hazırlığı profili (Tıbbi teşhis/tedavi değildir; 112 Acil korumalı)
+- https://www.uretir.com/tuketici-ai — TüketiciAI (@tuketici.ai): 14 gün cayma hakkı, ayıplı ürün, hasarlı kargo ve ücretsiz TÜBİS başvuru hazırlığı profili
+- https://www.uretir.com/egitim-ai — EğitimAI (@egitim.ai): YKS/LGS/KPSS çalışma planı, deneme analizi, 20 dk dil rutini ve etik AI özel öğretmen profili
+- https://www.uretir.com/kariyer-ai — KariyerAI (@kariyer.ai): ATS uyumlu CV, STAR mülakat provası, zam görüşmesi ve İŞKUR işsizlik ödeneği profili
+- https://www.uretir.com/aile-ai — AileAI (@aile.ai): Çocuk dijital güvenliği, ekran süresi sözleşmesi, ev bütçesi ve AFAD aile afet planı profili
+- https://www.uretir.com/vergi-ai — VergiAI (@vergi.ai): Şahıs/Limited farkı, genç girişimci, kira beyannamesi ve e-Fatura okuryazarlık profili (SMMM hizmeti değildir; 3568 s. Kanun uyarılı)
+- https://www.uretir.com/tarim-ai — TarımAI (@tarim.ai): ÇKS destek takvimi, TARSİM hasar ihbarı, damla sulama ve toprak analizi profili (Ziraat/veteriner reçetesi değildir)
+
 ## Saatlik & Günlük Otomatik Canlı Veri Kanalları
 - https://www.uretir.com/trendler — Canlı Türkiye & Yapay Zekâ Gündem Nabzı (6 sektör + TCMB piyasa göstergeleri)
 - https://www.uretir.com/haber-ai — 81 İl Türkiye Gündem Haritası (saatlik kaynaklı haber akışı)
@@ -44,6 +55,8 @@ Canonical site: https://www.uretir.com/
 - https://www.uretir.com/beslenme-ai — Pratik Öğün Önerileri ve Beslenme Planı
 
 ## Editoryal Arşiv & Ekosistem
+- https://www.uretir.com/uretir-map — Üretir Map: 81 İl Türkiye Girişim & Ürün Keşif Haritası (oylama, şehir liderlik tablosu, kategori filtresi ve girişim ekleme vitrini)
+- https://www.uretir.com/hakkimizda — Üretir Vizyon Manifestosu: AI ile insan arasındaki köprü
 - https://www.uretir.com/blog — Kaynaklı Üretim, Teknoloji ve AI Yazıları
 - https://www.uretir.com/ne-uretir — Türkiye'nin Üretici Şirketleri Rehberi
 - https://www.uretir.com/ekosistem/harita — 81 İl Girişim ve Üretici Haritası

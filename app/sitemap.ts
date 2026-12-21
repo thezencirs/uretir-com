@@ -11,6 +11,7 @@ import { RECRUITMENT_TRACKS } from "@/lib/tesvik-memur-data";
 import { EMLAK_GUIDES, INSAAT_GUIDES } from "@/lib/insaat-emlak-data";
 import { GLOSSARY_TERMS } from "@/lib/ai-literacy/glossary";
 import { PROFESSION_GUIDES } from "@/lib/ai-literacy/professions";
+import { SOCIAL_AI_CHANNELS } from "@/lib/social-channels";
 import provinces from "@/lib/haber-ai/provinces.json";
 
 export const revalidate = 300;
@@ -24,6 +25,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: absoluteUrl("/"), lastModified: now, changeFrequency: "hourly", priority: 1.0 },
     { url: absoluteUrl("/uretir-ai"), lastModified: now, changeFrequency: "daily", priority: 0.99 },
+    { url: absoluteUrl("/kanallar"), lastModified: now, changeFrequency: "daily", priority: 0.98 },
+    { url: absoluteUrl("/uretir-map"), lastModified: now, changeFrequency: "daily", priority: 0.98 },
     { url: absoluteUrl("/ai-sozlugu"), lastModified: now, changeFrequency: "weekly", priority: 0.96 },
     { url: absoluteUrl("/meslekler"), lastModified: now, changeFrequency: "weekly", priority: 0.96 },
     { url: absoluteUrl("/ai-testi"), lastModified: now, changeFrequency: "weekly", priority: 0.94 },
@@ -86,6 +89,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(indexablePosts.length ? [{ url: absoluteUrl("/blog"), lastModified: now, changeFrequency: "daily" as const, priority: 0.9 }] : []),
     ...(indexableCompanies.length ? [{ url: absoluteUrl("/ne-uretir"), lastModified: now, changeFrequency: "weekly" as const, priority: 0.88 }] : []),
   ];
+
+  const socialChannelRoutes: MetadataRoute.Sitemap = SOCIAL_AI_CHANNELS.map((ch) => ({
+    url: absoluteUrl(`/${ch.slug}`),
+    lastModified: new Date(`${ch.updatedAt}T00:00:00.000Z`),
+    changeFrequency: "weekly" as const,
+    priority: 0.96,
+  }));
 
   const glossaryRoutes: MetadataRoute.Sitemap = GLOSSARY_TERMS.map((term) => ({
     url: absoluteUrl(`/ai-sozlugu/${term.slug}`),
@@ -177,6 +187,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const allRoutes: MetadataRoute.Sitemap = [
     ...staticRoutes,
+    ...socialChannelRoutes,
     ...glossaryRoutes,
     ...professionRoutes,
     ...memurSubRoutes,

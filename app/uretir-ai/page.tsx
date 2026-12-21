@@ -5,6 +5,7 @@ import { AiBridgeStudio } from "@/components/ai-bridge/ai-bridge-studio";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { DesktopSuiteHub } from "@/components/desktop-suite-hub";
 import { galaxyPlanets } from "@/components/galaxy/galaxy-data";
+import { SOCIAL_AI_CHANNELS } from "@/lib/social-channels";
 import { fetchSectorPulse } from "@/lib/live-ai-pulse";
 import { getDesktopManifest } from "@/lib/masaustu-store";
 
@@ -101,6 +102,18 @@ export default async function UretirAIPage() {
               >
                 AI&apos;ı Anla (Sözlük &amp; Test)
               </a>
+              <Link
+                href="/kanallar"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-5 text-xs font-bold text-[var(--foreground)] transition hover:border-[#c8f560]"
+              >
+                AI Profilleri ({SOCIAL_AI_CHANNELS.length})
+              </Link>
+              <Link
+                href="/uretir-map"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-5 text-xs font-bold text-[var(--foreground)] transition hover:border-[#c8f560]"
+              >
+                Üretir Map (81 İl)
+              </Link>
               <a
                 href="#urunler"
                 className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-5 text-xs font-bold text-[var(--foreground)] transition hover:border-[#c8f560]"
@@ -170,6 +183,64 @@ export default async function UretirAIPage() {
               <span className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-[var(--foreground)] group-hover:text-[#6e9630]">
                 {cta} <ArrowUpRight size={13} aria-hidden="true" />
               </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Her Konuda Bir AI Profili — Dikey Post, Reels & Araştırma Ajanları */}
+      <section className="section-wrap border-b hairline py-14 md:py-16">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="rule-label">Sosyal Medya Formatlı Dikey AI Kanalları</p>
+            <h2 className="mt-4 font-display text-4xl leading-none md:text-5xl">
+              Her konuda bir <span className="italic text-[#769d32]">AI profili ve ajanı.</span>
+            </h2>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
+              HukukAI, SağlıkAI, TüketiciAI ve daha fazlası: her birinin kendi profili, 4:5 kaydırmalı postları, 9:16
+              kısa videoları (Reels) ve yasal sınırlı soru-cevap araştırma ajanı var.
+            </p>
+          </div>
+          <Link
+            href="/kanallar"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#c8f560] px-4 text-xs font-bold text-[#172013] transition hover:bg-[#d8fa88]"
+          >
+            Tüm AI Profilleri &amp; Akış <ArrowUpRight size={14} aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {SOCIAL_AI_CHANNELS.map((ch) => (
+            <Link
+              key={ch.slug}
+              href={`/${ch.slug}`}
+              className="group flex flex-col justify-between rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 transition hover:border-[#c8f560]"
+            >
+              <div>
+                <div className="flex items-center gap-3">
+                  <span
+                    className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-xs font-black"
+                    style={{
+                      backgroundColor: ch.avatarBg,
+                      color: ch.accent,
+                      border: `2px solid ${ch.accent}`,
+                    }}
+                  >
+                    {ch.monogram}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate font-display text-xl font-bold group-hover:text-[#769d32]">{ch.name}</p>
+                    <p className="truncate font-mono text-[10px] text-muted">{ch.handle}</p>
+                  </div>
+                </div>
+                <p className="mt-3 text-xs leading-5 text-muted">{ch.shortTagline}</p>
+              </div>
+              <div className="mt-4 flex items-center justify-between border-t border-[var(--line)] pt-3 text-[11px] font-bold">
+                <span className="text-muted">4:5 · 9:16 · Ajan</span>
+                <span className="inline-flex items-center gap-1 text-[#769d32]">
+                  Profili aç <ArrowUpRight size={12} />
+                </span>
+              </div>
             </Link>
           ))}
         </div>

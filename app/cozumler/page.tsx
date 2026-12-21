@@ -18,6 +18,68 @@ const data = {
       status: "KULLANIMA AÇIK",
     },
     {
+      label: "Üretir Map (81 İl Girişim Haritası)",
+      href: "/uretir-map",
+      description:
+        "Türkiye'nin 81 ilindeki teknoloji girişimlerini, yapay zekâ ürünlerini, oyun stüdyolarını ve teknoparkları haritada keşfet ve oyla.",
+      status: "YENİ · 81 İL HARİTA",
+    },
+    {
+      label: "AI Profilleri Akışı (8 Kanal)",
+      href: "/kanallar",
+      description:
+        "Sosyal medya profili gibi çalışan 8 dikey AI kanalı: 4:5 kaydırmalı postlar, 9:16 Reels ve yasal sınırlı araştırma ajanları.",
+      status: "YENİ · DİKEY AKIŞ",
+    },
+    {
+      label: "HukukAI",
+      href: "/hukuk-ai",
+      description: "Kira, işten çıkış, icra tebligatı ve dijital delil için dikey postlar, Reels ve hak ön araştırma ajanı.",
+      status: "AI PROFİLİ + AJAN",
+    },
+    {
+      label: "SağlıkAI",
+      href: "/saglik-ai",
+      description: "Kan tahlili okuryazarlığı, MHRS poliklinik yönlendirme ve muayene hazırlığı profili (teşhis yerine geçmez).",
+      status: "AI PROFİLİ + AJAN",
+    },
+    {
+      label: "TüketiciAI",
+      href: "/tuketici-ai",
+      description: "14 gün cayma hakkı, ayıplı ürün, hasarlı kargo ve ücretsiz TÜBİS başvuru hazırlığı profili.",
+      status: "AI PROFİLİ + AJAN",
+    },
+    {
+      label: "EğitimAI",
+      href: "/egitim-ai",
+      description: "YKS/LGS/KPSS çalışma planı, deneme analizi, 20 dk dil rutini ve etik AI özel öğretmen profili.",
+      status: "AI PROFİLİ + AJAN",
+    },
+    {
+      label: "KariyerAI",
+      href: "/kariyer-ai",
+      description: "ATS uyumlu CV, STAR mülakat provası, zam görüşmesi ve İŞKUR işsizlik ödeneği profili.",
+      status: "AI PROFİLİ + AJAN",
+    },
+    {
+      label: "AileAI",
+      href: "/aile-ai",
+      description: "Çocuk dijital güvenliği, ekran süresi sözleşmesi, ev bütçesi ve AFAD aile afet planı profili.",
+      status: "AI PROFİLİ + AJAN",
+    },
+    {
+      label: "VergiAI",
+      href: "/vergi-ai",
+      description: "Şahıs/Limited farkı, genç girişimci, kira beyannamesi ve e-Fatura mali okuryazarlık profili.",
+      status: "AI PROFİLİ + AJAN",
+    },
+    {
+      label: "TarımAI",
+      href: "/tarim-ai",
+      description: "ÇKS destek takvimi, TARSİM hasar ihbarı, damla sulama ve toprak analizi üretici profili.",
+      status: "AI PROFİLİ + AJAN",
+    },
+    {
       label: "HaberAI",
       href: "/haber-ai",
       description: "81 il interaktif Türkiye haber haritası ve resmî kaynaklı canlı şehir gündemi.",

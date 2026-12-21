@@ -46,7 +46,10 @@ export function StartupDirectory({
         ))}
         <Link href="/ne-uretir">Ne Üretir? Atlası</Link>
       </nav>
-      <p>
+      <p className="flex flex-wrap gap-3">
+        <Link className="member-primary" href="/uretir-map">
+          Yeni Üretir Map (81 İl Oylamalı Girişim Haritası) ↗
+        </Link>
         <Link className="member-primary" href="/uretir-id">
           Girişimini haritaya ekle ↗
         </Link>

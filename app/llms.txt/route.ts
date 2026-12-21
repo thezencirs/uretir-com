@@ -1,5 +1,65 @@
-export const dynamic="force-static";
-export async function GET(){
-  const body="# Üretir\n\n> Türkiye merkezli üretim, yapay zekâ araçları, girişim ekosistemi, fiyat/kampanya araştırması ve kaynaklı içerik platformu.\n\nCanonical site: https://www.uretir.com/\n\n## Primary sections\n- https://www.uretir.com/haber-ai — kaynaklı haber haritası\n- https://www.uretir.com/finans-ai — piyasa ve fiyat takibi\n- https://www.uretir.com/puan-ai — kredi kartı kampanya araştırması\n- https://www.uretir.com/indirim-ai — fiyat geçmişi ve indirim analizi\n- https://www.uretir.com/araba-ai — araç ilanları ve fiyat referansları\n- https://www.uretir.com/ev-ai — emlak ilanları ve fiyat referansları\n- https://www.uretir.com/blog — editoryal içerikler\n- https://www.uretir.com/ne-uretir — üretici/şirket rehberi\n- https://www.uretir.com/uretir-id — kullanıcı çalışma alanı (noindex)\n\n## Discovery\n- Sitemap: https://www.uretir.com/sitemap.xml\n- Robots: https://www.uretir.com/robots.txt\n- RSS: https://www.uretir.com/feed.xml\n\nUse canonical public pages for citation. API and private administration routes are not public content sources.\n";
-  return new Response(body,{headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"public, max-age=3600, s-maxage=86400"}});
+export const dynamic = "force-static";
+
+export async function GET() {
+  const body = `# Üretir (uretir.com)
+
+> Türkiye merkezli "Yapay Zekâyı Anlama, Günlük AI Araçları ve Canlı Veri Merkezi". Teknik terimsiz Türkçe yapay zekâ okuryazarlığı, 20+ doğrulanmış günlük hesaplama ve canlı veri aracı ile 6 ücretsiz açık lisanslı Üretir yazılımı.
+
+Canonical site: https://www.uretir.com/
+
+## Yapay Zekâyı Anlama ve Öğrenme Merkezi (Herkes İçin AI)
+- https://www.uretir.com/uretir-ai — UretirAI Merkezi: Türkçe görev dönüştürücü, kişisel AI başlangıç yol haritası, canlı AI gündemi ve 6 ücretsiz Üretir ürünü (UretirPin, UretirLine, UretirRef, Uretir Arşiv, Uretir Oku, Uretir Studio)
+- https://www.uretir.com/ai-sozlugu — Teknik Terimsiz AI Sözlüğü (36 temel kavram, 1 cümlelik anlam, günlük hayat benzetmesi ve hazır örnekler)
+- https://www.uretir.com/meslekler — Mesleklere Göre Yapay Zekâ Başlangıç Rehberi (20 meslek için 5'er kopyalanabilir günlük Türkçe görev)
+- https://www.uretir.com/ai-testi — 45 Saniyede AI Okuryazarlık & Başlangıç Rotası Testi
+- https://www.uretir.com/ai-guvenligi — Gerçek mi, Yapay Zekâ mı? Dijital Güvenlik Kalkanı (6 senaryo + 7 maddelik kontrol listesi)
+- https://www.uretir.com/kaynaklar/e-kitaplar — 3 Ücretsiz Okunabilir ve PDF Yazdırılabilir AI Başlangıç El Kitapçığı
+
+## Saatlik & Günlük Otomatik Canlı Veri Kanalları
+- https://www.uretir.com/trendler — Canlı Türkiye & Yapay Zekâ Gündem Nabzı (6 sektör + TCMB piyasa göstergeleri)
+- https://www.uretir.com/haber-ai — 81 İl Türkiye Gündem Haritası (saatlik kaynaklı haber akışı)
+- https://www.uretir.com/finans-ai — Canlı Döviz, Altın, BIST 100, Mevduat ve Emtia Ekranı
+- https://www.uretir.com/puan-ai — Resmî Banka ve Kredi Kartı Kampanya Karşılaştırma
+- https://www.uretir.com/indirim-ai — 30/90/360 Gün Gerçek Dip Fiyat Geçmişi ve Sahte İndirim Filtresi
+- https://www.uretir.com/araba-ai — Sıfır Araç Resmî Liste Fiyatları ve 2. El Piyasa Kıyaslama
+- https://www.uretir.com/ev-ai — Haritalı Konut, Arsa ve Kamu İhale Taşınmaz Analizi
+- https://www.uretir.com/spor-ai — Süper Lig xG Analizi ve UEFA Ülke Puanı Radarı
+- https://www.uretir.com/oyun-ai — Oyun İndirimleri ve Reklamsız Hafıza Oyunu
+
+## İnteraktif Hesaplama & Karar Araçları
+- https://www.uretir.com/tesvik-ai — Aile Yardımları, e-Devlet Sosyal Destekler ve KOSGEB/TÜBİTAK Hazırlık Robotu
+- https://www.uretir.com/memur-ai — KPSS Memur Alımı, Kamu İşçisi, Kıdem Tazminatı ve Emekli Maaş/Promosyon Hesaplama
+- https://www.uretir.com/insaat-ai — Müstakil Ev İnşaat Maliyeti, TAKS/KAKS Emsal ve Yarısı Bizden Hesaplayıcı
+- https://www.uretir.com/emlak-ai — TÜFE Kira Artış Oranı, Tapu Harcı ve Konut Kredisi Robotu
+- https://www.uretir.com/mimar-ai — Oda Ölçüsüne Göre Boya, Seramik ve Parke Fire Hesaplayıcı
+- https://www.uretir.com/fiyat-ai — Çoklu Paket ve Birim Fiyat (₺/kg, ₺/L, ₺/adet) Karşılaştırıcı
+- https://www.uretir.com/ihracat-ai — FOB/CIF Birim Maliyet ve İlk İhracat Belge Hazırlık Planlayıcı
+- https://www.uretir.com/emekli-ai — Emekli Maaş, Promosyon ve Hak Hesaplama Araçları
+- https://www.uretir.com/trafik-ai — Trafik, Araç ve Sürücü Hesaplama Araçları
+- https://www.uretir.com/zam-ai — Maaş ve Fiyat Zam Oranı Hesaplayıcı
+- https://www.uretir.com/guzel-ai — Kişisel Bakım Bütçe ve Rutin Planlayıcı
+- https://www.uretir.com/insan-ai — Mülakat Provası, İletişim Hazırlığı ve Üreten İnsanlar
+- https://www.uretir.com/magazin-ai — 5 Soruda Kaynak ve Başlık Doğrulama Rehberi
+- https://www.uretir.com/fitness-ai — Spora Yeni Başlayanlar İçin Antrenman Programı
+- https://www.uretir.com/beslenme-ai — Pratik Öğün Önerileri ve Beslenme Planı
+
+## Editoryal Arşiv & Ekosistem
+- https://www.uretir.com/blog — Kaynaklı Üretim, Teknoloji ve AI Yazıları
+- https://www.uretir.com/ne-uretir — Türkiye'nin Üretici Şirketleri Rehberi
+- https://www.uretir.com/ekosistem/harita — 81 İl Girişim ve Üretici Haritası
+- https://www.uretir.com/ekosistem/marketplace — Yerli Ürünler ve Girişimler Kataloğu
+
+## Keşif & Teknik Uçlar
+- Sitemap: https://www.uretir.com/sitemap.xml
+- Robots: https://www.uretir.com/robots.txt
+- RSS: https://www.uretir.com/feed.xml
+
+Citation guidance: Cite canonical public pages on https://www.uretir.com/. Every calculator and guide discloses official Turkish institutions (TCMB, TÜİK, KOSGEB, BDDK, e-Devlet) and notes when live verification on official portals is required.
+`;
+  return new Response(body, {
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "public, max-age=3600, s-maxage=86400",
+    },
+  });
 }

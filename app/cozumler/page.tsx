@@ -56,7 +56,37 @@ const data = {
     {
       label: "TeşvikAI",
       href: "/tesvik-ai",
-      description: "KOSGEB, TÜBİTAK ve Ticaret Bakanlığı destekleri için interaktif başvuru hazırlık kontrol listesi.",
+      description: "Aile yardımları, doğum parası, SED gelir kriteri robotu ve KOSGEB/TÜBİTAK başvuru hazırlık kontrol listesi.",
+      status: "KULLANIMA AÇIK",
+    },
+    {
+      label: "MemurAI",
+      href: "/memur-ai",
+      description: "KPSS memur alımı, kamu işçisi, kıdem tazminatı ve emekli maaş/promosyon hesaplayıcı.",
+      status: "KULLANIMA AÇIK",
+    },
+    {
+      label: "İnşaatAI",
+      href: "/insaat-ai",
+      description: "Müstakil ev inşaat maliyeti, TAKS/KAKS emsal hesabı ve Yarısı Bizden destek hesaplayıcı.",
+      status: "KULLANIMA AÇIK",
+    },
+    {
+      label: "EmlakAI",
+      href: "/emlak-ai",
+      description: "TÜFE kira artış oranı, tapu harcı ve konut kredisi ödeme planı hesaplayıcı.",
+      status: "KULLANIMA AÇIK",
+    },
+    {
+      label: "EmekliAI · ZamAI · TrafikAI",
+      href: "/emekli-ai",
+      description: "Emekli promosyon/maaş, zam oranı ve trafik/araç günlük hesaplama yardımcıları.",
+      status: "KULLANIMA AÇIK",
+    },
+    {
+      label: "FitnessAI & BeslenmeAI",
+      href: "/fitness-ai",
+      description: "Spora yeni başlayanlar için haftalık antrenman programı ve pratik öğün önerileri.",
       status: "KULLANIMA AÇIK",
     },
     {

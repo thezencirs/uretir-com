@@ -1,7 +1,71 @@
-export const siteNavigation=[
- {label:"Gelişmeler",href:"/gelismeler",description:"Gündemi, sporu ve üretimin geleceğini takip edin.",items:[{label:"HaberAI",href:"/haber-ai"},{label:"FinansAI",href:"/finans-ai"},{label:"SporAI",href:"/spor-ai"},{label:"Keşfet",href:"/kesfet"}]},
- {label:"Ekosistem",href:"/ekosistem",description:"Türkiye genelindeki bağımsız girişimleri keşfedin.",items:[{label:"Harita",href:"/ekosistem/harita"},{label:"Marketplace",href:"/ekosistem/marketplace"},{label:"81 İl Haritası",href:"/harita"}]},
- {label:"Çözümler",href:"/cozumler",description:"Üretir tarafından geliştirilen AI kanalları ve UretirAI ürünleri.",items:[{label:"UretirAI",href:"/uretir-ai"},{label:"PuanAI",href:"/puan-ai"},{label:"İndirimAI",href:"/indirim-ai"},{label:"SporAI",href:"/spor-ai"},{label:"OyunAI",href:"/oyun-ai"},{label:"ArabaAI",href:"/araba-ai"},{label:"EvAI",href:"/ev-ai"},{label:"MimarAI",href:"/mimar-ai"},{label:"GüzelAI",href:"/guzel-ai"},{label:"TeşvikAI",href:"/tesvik-ai"},{label:"FiyatAI",href:"/fiyat-ai"},{label:"İhracatAI",href:"/ihracat-ai"},{label:"İnsanAI",href:"/insan-ai"}]},
- {label:"Girişimler",href:"/girisimler",description:"Web ve uygulama dünyasındaki çalışmalarımız.",items:[{label:"WEB Çözümleri",href:"/girisimler/web"},{label:"Uygulamalar",href:"/uygulamalar"},{label:"Araçlar",href:"/araclar"}]},
- {label:"Kaynaklar",href:"/kaynaklar",description:"Öğrenin, paylaşın ve birlikte geliştirin.",items:[{label:"Topluluk",href:"/kaynaklar/topluluk"},{label:"Destek",href:"/kaynaklar/destek"},{label:"Hakkımızda",href:"/hakkimizda"},{label:"İletişim",href:"/iletisim"}]}
+export const siteNavigation = [
+  {
+    label: "Gelişmeler",
+    href: "/gelismeler",
+    description: "Canlı AI nabzı, 81 il gündemi, finans ve sporu takip edin.",
+    items: [
+      { label: "Canlı Trendler", href: "/trendler" },
+      { label: "HaberAI", href: "/haber-ai" },
+      { label: "FinansAI", href: "/finans-ai" },
+      { label: "SporAI", href: "/spor-ai" },
+      { label: "Keşfet", href: "/kesfet" },
+    ],
+  },
+  {
+    label: "Ekosistem",
+    href: "/ekosistem",
+    description: "Türkiye genelindeki üreticileri ve bağımsız girişimleri keşfedin.",
+    items: [
+      { label: "Harita", href: "/ekosistem/harita" },
+      { label: "Marketplace", href: "/ekosistem/marketplace" },
+      { label: "Ne Üretir?", href: "/ne-uretir" },
+      { label: "81 İl Haritası", href: "/harita" },
+    ],
+  },
+  {
+    label: "Çözümler",
+    href: "/cozumler",
+    description: "Üretir tarafından geliştirilen AI kanalları ve UretirAI ürünleri.",
+    items: [
+      { label: "UretirAI", href: "/uretir-ai" },
+      { label: "TeşvikAI", href: "/tesvik-ai" },
+      { label: "MemurAI", href: "/memur-ai" },
+      { label: "İnşaatAI", href: "/insaat-ai" },
+      { label: "EmlakAI", href: "/emlak-ai" },
+      { label: "PuanAI", href: "/puan-ai" },
+      { label: "İndirimAI", href: "/indirim-ai" },
+      { label: "ArabaAI", href: "/araba-ai" },
+      { label: "EvAI", href: "/ev-ai" },
+      { label: "MimarAI", href: "/mimar-ai" },
+      { label: "FiyatAI", href: "/fiyat-ai" },
+      { label: "İhracatAI", href: "/ihracat-ai" },
+      { label: "OyunAI", href: "/oyun-ai" },
+      { label: "GüzelAI", href: "/guzel-ai" },
+    ],
+  },
+  {
+    label: "Girişimler",
+    href: "/girisimler",
+    description: "Web, masaüstü ve günlük yardımcı uygulamalarımız.",
+    items: [
+      { label: "WEB Çözümleri", href: "/girisimler/web" },
+      { label: "Uygulamalar", href: "/uygulamalar" },
+      { label: "Araçlar", href: "/araclar" },
+    ],
+  },
+  {
+    label: "Kaynaklar",
+    href: "/kaynaklar",
+    description: "Yapay zekâyı sade Türkçe öğrenin, test edin ve birlikte geliştirin.",
+    items: [
+      { label: "AI Sözlüğü", href: "/ai-sozlugu" },
+      { label: "Meslek Rehberi", href: "/meslekler" },
+      { label: "45 Sn AI Testi", href: "/ai-testi" },
+      { label: "AI Güvenliği", href: "/ai-guvenligi" },
+      { label: "El Kitapçıkları", href: "/kaynaklar/e-kitaplar" },
+      { label: "Blog", href: "/blog" },
+      { label: "Topluluk", href: "/kaynaklar/topluluk" },
+      { label: "İletişim", href: "/iletisim" },
+    ],
+  },
 ];

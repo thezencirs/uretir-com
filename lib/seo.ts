@@ -1,9 +1,8 @@
 export const SITE_URL = "https://www.uretir.com";
 export const SITE_NAME = "Üretir";
-export const DEFAULT_TITLE =
-  "Üretir | Maaş, iş, alışveriş ve günlük hesaplama araçları";
+export const DEFAULT_TITLE = "Üretir — Yapay Zekâyı Anlama, Günlük AI Araçları ve Canlı Veri Merkezi";
 export const DEFAULT_DESCRIPTION =
-  "Maaş zammını hesapla, KPSS başvuru tarihlerini kaydet, kargo dahil fiyatları karşılaştır ve günlük araçlarını kendi panelinde düzenle.";
+  "Yapay zekâ ile günlük hayatın en sade Türkçe köprüsü: teknik terimsiz AI sözlüğü, 20 meslek rehberi, 45 saniyelik AI testi, 6 ücretsiz Üretir ürünü ve saatlik canlı veri araçları.";
 export const DEFAULT_OG_IMAGE = {
   url: "/opengraph-image",
   width: 1200,

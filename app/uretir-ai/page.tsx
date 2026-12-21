@@ -1,31 +1,75 @@
 import type { Metadata } from "next";
-import { ArrowDown } from "lucide-react";
+import Link from "next/link";
+import { ArrowDown, ArrowUpRight, BookOpen, Briefcase, ExternalLink, Radar, ShieldCheck, Sparkles } from "lucide-react";
 import { AiBridgeStudio } from "@/components/ai-bridge/ai-bridge-studio";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { DesktopSuiteHub } from "@/components/desktop-suite-hub";
 import { galaxyPlanets } from "@/components/galaxy/galaxy-data";
+import { fetchSectorPulse } from "@/lib/live-ai-pulse";
 import { getDesktopManifest } from "@/lib/masaustu-store";
 
+export const revalidate = 600;
+
 export const metadata: Metadata = {
-  title: "UretirAI — Herkes İçin Yapay Zekâ Köprüsü ve Üretir Ürünleri",
+  title: "UretirAI — Herkes İçin Yapay Zekâ Köprüsü, Öğrenme Merkezi ve Üretir Ürünleri",
   description:
-    "Yapay zekâ ile günlük hayatın köprüsü: teknik terim olmadan Türkçe görev dönüştürücü, kişisel başlangıç yol haritası, 6 ücretsiz Üretir ürünü ve kategorize edilmiş 15 AI kanalı.",
+    "Yapay zekâ ile günlük hayatın köprüsü: teknik terim olmadan Türkçe görev dönüştürücü, AI sözlüğü, meslek rehberleri, 45 saniyelik test, canlı AI gündemi ve 6 ücretsiz Üretir ürünü.",
   alternates: { canonical: "/uretir-ai" },
   openGraph: {
     title: "UretirAI — Herkes İçin Yapay Zekâ ve Üretir Ürünleri",
     description:
-      "Yapay zekâyı bilmeden ilk adımını at: Türkçe görev dönüştürücü, kişisel AI yol haritası, 6 ücretsiz Üretir yazılımı ve kategorize AI kanalları tek merkezde.",
+      "Yapay zekâyı bilmeden ilk adımını at: Türkçe görev dönüştürücü, kişisel AI yol haritası, AI sözlüğü, meslek rehberleri ve 6 ücretsiz Üretir yazılımı tek merkezde.",
     url: "/uretir-ai",
     type: "website",
   },
 };
 
-export default function UretirAIPage() {
+const LEARNING_CARDS = [
+  {
+    icon: BookOpen,
+    eyebrow: "01 · Anla",
+    title: "Teknik Terimsiz AI Sözlüğü",
+    description: "36 yapay zekâ kavramını 1 cümlelik sade Türkçe anlamı ve günlük hayat benzetmesiyle öğren.",
+    href: "/ai-sozlugu",
+    cta: "Sözlüğü incele",
+  },
+  {
+    icon: Briefcase,
+    eyebrow: "02 · Uygula",
+    title: "20 Meslek İçin AI Rehberi",
+    description: "Öğretmen, esnaf, mimar, öğrenci, muhasebeci ve daha fazlası için 5'er kopyalanabilir günlük görev.",
+    href: "/meslekler",
+    cta: "Mesleğini seç",
+  },
+  {
+    icon: Sparkles,
+    eyebrow: "03 · Seviyeni Gör",
+    title: "45 Saniyede AI Testi",
+    description: "6 kısa soruda seviyeni öğren, kendine özel 3 adımlı başlangıç rotası ve paylaşılabilir sonuç kartı al.",
+    href: "/ai-testi",
+    cta: "Testi başlat",
+  },
+  {
+    icon: ShieldCheck,
+    eyebrow: "04 · Korun",
+    title: "Gerçek mi, Yapay Zekâ mı?",
+    description: "Ses klonlama, sahte indirim, uydurulmuş kaynak ve veri gizliliği risklerine karşı pratik kalkan.",
+    href: "/ai-guvenligi",
+    cta: "Senaryoları dene",
+  },
+];
+
+export default async function UretirAIPage() {
   const manifest = getDesktopManifest();
   const totalAiChannels = galaxyPlanets.reduce(
     (sum, group) => sum + group.tools.filter((tool) => tool.id !== "uretir-ai").length,
     0
   );
+  const [aiNews, techNews] = await Promise.all([
+    fetchSectorPulse("yapay-zeka", 4),
+    fetchSectorPulse("teknoloji-girisim", 2),
+  ]);
+  const liveFeed = [...aiNews, ...techNews].slice(0, 6);
 
   return (
     <div className="page-reveal">
@@ -41,25 +85,31 @@ export default function UretirAIPage() {
             <p className="mt-7 max-w-xl text-base leading-7 text-muted">
               Yapay zekâyla yeni tanışan herkes için sakin, sade ve ücretsiz başlangıç noktası: önce{" "}
               <strong>Türkçe görev dönüştürücü</strong> ile ilk adımını at, ardından{" "}
-              <strong>{manifest.apps.length} ücretsiz Üretir ürünü</strong> ve{" "}
+              <strong>AI öğrenme merkezi</strong>, <strong>{manifest.apps.length} ücretsiz Üretir ürünü</strong> ve{" "}
               <strong>{totalAiChannels} kategorize AI kanalı</strong> ile işini hızlandır.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#ilk-adim"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[color:var(--foreground)] px-5 text-xs font-bold text-[color:var(--background)] transition hover:opacity-85"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#c8f560] px-5 text-xs font-bold text-[#172013] transition hover:bg-[#d8fa88]"
               >
                 AI&apos;a İlk Adımı At <ArrowDown size={14} aria-hidden="true" />
               </a>
               <a
-                href="#urunler"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border hairline px-5 text-xs font-bold transition hover:border-[color:var(--foreground)] hover:bg-[color:var(--surface)]"
+                href="#ogrenme-merkezi"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-5 text-xs font-bold text-[var(--foreground)] transition hover:border-[#c8f560]"
               >
-                Üretir Ürünleri ({manifest.apps.length}) <ArrowDown size={14} aria-hidden="true" />
+                AI&apos;ı Anla (Sözlük &amp; Test)
+              </a>
+              <a
+                href="#urunler"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-5 text-xs font-bold text-[var(--foreground)] transition hover:border-[#c8f560]"
+              >
+                Üretir Ürünleri ({manifest.apps.length})
               </a>
               <a
                 href="#ai-kanallari"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border hairline px-5 text-xs font-bold text-muted transition hover:border-[color:var(--foreground)] hover:text-[color:var(--foreground)]"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--line)] px-5 text-xs font-bold text-muted transition hover:border-[var(--foreground)] hover:text-[var(--foreground)]"
               >
                 AI Kanalları ({totalAiChannels})
               </a>
@@ -77,13 +127,96 @@ export default function UretirAIPage() {
             </div>
             <div>
               <p className="font-display text-4xl">%0</p>
-              <p className="mt-2 text-xs text-muted">Reklam & takip</p>
+              <p className="mt-2 text-xs text-muted">Reklam &amp; takip</p>
             </div>
           </div>
         </div>
       </div>
 
       <AiBridgeStudio />
+
+      {/* Yapay Zekâyı Anla — 4 Adımlı Öğrenme Merkezi */}
+      <section id="ogrenme-merkezi" className="section-wrap scroll-mt-24 border-b hairline py-14 md:py-16">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="rule-label">Yapay Zekâ Okuryazarlığı</p>
+            <h2 className="mt-4 font-display text-4xl leading-none md:text-5xl">
+              Yapay zekâyı <span className="italic text-[#769d32]">sade Türkçe</span> anla.
+            </h2>
+          </div>
+          <Link
+            href="/kaynaklar/e-kitaplar"
+            className="inline-flex items-center gap-1.5 rounded-full border hairline px-4 py-2 text-xs font-bold transition hover:border-[var(--foreground)]"
+          >
+            3 Ücretsiz El Kitapçığı <ArrowUpRight size={13} aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {LEARNING_CARDS.map(({ icon: Icon, eyebrow, title, description, href, cta }) => (
+            <Link
+              key={href}
+              href={href}
+              className="group flex flex-col justify-between border hairline bg-[var(--surface)] p-6 transition hover:border-[var(--foreground)]"
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[.12em] text-[#769d32]">{eyebrow}</span>
+                  <Icon size={17} className="text-muted transition group-hover:text-[var(--foreground)]" aria-hidden="true" />
+                </div>
+                <h3 className="mt-4 font-display text-2xl leading-tight">{title}</h3>
+                <p className="mt-2 text-xs leading-6 text-muted">{description}</p>
+              </div>
+              <span className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-[var(--foreground)] group-hover:text-[#6e9630]">
+                {cta} <ArrowUpRight size={13} aria-hidden="true" />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Bugün Yapay Zekâ Dünyasında Ne Oldu? — Canlı Otomatik Akış */}
+      {liveFeed.length > 0 && (
+        <section className="section-wrap border-b hairline py-14">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.14em] text-[#769d32]">
+                <Radar size={13} aria-hidden="true" /> Otomatik Canlı AI Akışı
+              </p>
+              <h2 className="mt-3 font-display text-3xl md:text-4xl">Bugün yapay zekâ dünyasında öne çıkanlar</h2>
+            </div>
+            <Link
+              href="/trendler"
+              className="inline-flex items-center gap-1.5 text-xs font-bold underline underline-offset-4 hover:text-[#6e9630]"
+            >
+              6 Sektör Canlı Trend Nabzı <ArrowUpRight size={13} aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {liveFeed.map((item) => (
+              <a
+                key={item.id}
+                href={item.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col justify-between border hairline bg-[var(--surface)] p-5 transition hover:border-[var(--foreground)]"
+              >
+                <div>
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[.1em] text-muted">
+                    {item.categoryLabel}
+                  </span>
+                  <h3 className="mt-2 text-sm font-semibold leading-6 group-hover:text-[#6e9630]">{item.title}</h3>
+                </div>
+                <div className="mt-4 flex items-center justify-between border-t hairline pt-3 text-[11px] text-muted">
+                  <span>{item.sourceName}</span>
+                  <ExternalLink size={12} aria-hidden="true" />
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       <DesktopSuiteHub manifest={manifest} showAiChannels />
     </div>

@@ -1,21 +1,20 @@
 import Link from "next/link";
 import Script from "next/script";
 
-const clientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
-const verification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
-const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
-const sponsorTitle = process.env.NEXT_PUBLIC_SPONSOR_TITLE;
-const sponsorDesc = process.env.NEXT_PUBLIC_SPONSOR_DESC;
-const sponsorUrl = process.env.NEXT_PUBLIC_SPONSOR_URL;
+const clientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim();
+const verification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
+const sponsorTitle = process.env.NEXT_PUBLIC_SPONSOR_TITLE?.trim();
+const sponsorDesc = process.env.NEXT_PUBLIC_SPONSOR_DESC?.trim();
+const sponsorUrl = process.env.NEXT_PUBLIC_SPONSOR_URL?.trim();
 
 export function GoogleMonetization() {
   if (!clientId) return null;
   return (
-    <Script
+    <script
       async
       src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(clientId)}`}
       crossOrigin="anonymous"
-      strategy="afterInteractive"
     />
   );
 }
@@ -41,13 +40,15 @@ export function GoogleSiteVerification() {
 }
 
 export function AdSlot({ slot, format = "auto" }: { slot: string; format?: string }) {
-  if (clientId) {
+  const normalizedSlot = slot.trim();
+  const isNumericAdSlot = /^\d{6,}$/.test(normalizedSlot);
+  if (clientId && isNumericAdSlot) {
     return (
       <ins
         className="adsbygoogle"
         style={{ display: "block", minHeight: 90 }}
         data-ad-client={clientId}
-        data-ad-slot={slot}
+        data-ad-slot={normalizedSlot}
         data-ad-format={format}
         data-full-width-responsive="true"
       />

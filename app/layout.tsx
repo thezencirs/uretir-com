@@ -9,7 +9,7 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { JsonLd } from "@/components/json-ld";
 import { LiveLanguageProvider } from "@/components/live-language-provider";
-import { GoogleAnalytics, GoogleMonetization, GoogleSiteVerification } from "@/components/google-monetization";
+import { GoogleAnalytics, GoogleMonetization } from "@/components/google-monetization";
 import { absoluteUrl, DEFAULT_DESCRIPTION, DEFAULT_TITLE, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const organizationSchema = {
@@ -81,6 +81,9 @@ const siteNavigationSchema = {
   ],
 };
 
+const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim();
+const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: DEFAULT_TITLE, template: "%s — Üretir" },
@@ -148,6 +151,8 @@ export const metadata: Metadata = {
     },
   },
   icons: { icon: "/icon.svg", shortcut: "/icon.svg", apple: "/icon.svg" },
+  verification: googleSiteVerification ? { google: googleSiteVerification } : undefined,
+  other: adsenseClient ? { "google-adsense-account": adsenseClient } : undefined,
 };
 
 export const viewport: Viewport = {
@@ -161,9 +166,10 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="tr" suppressHydrationWarning data-scroll-behavior="smooth">
-      <body>
-        <GoogleSiteVerification />
+      <head>
         <GoogleMonetization />
+      </head>
+      <body>
         <GoogleAnalytics />
         <Script id="theme-init" strategy="beforeInteractive">{`(() => { document.documentElement.lang = /^\\/en(?:\\/|$)/.test(location.pathname) ? "en" : "tr"; try { const saved = localStorage.getItem("uretir-theme"); const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; document.documentElement.classList.toggle("dark", dark); } catch {} })()`}</Script>
         <a href="#main-content" className="skip-link">

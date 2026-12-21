@@ -8,15 +8,12 @@ const slotByFormat: Record<AdSlotFormat, string | undefined> = {
   sidebar: process.env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR,
 };
 
-export function AdSlot({ format = "infeed", label = "Reklam alanı (etkin değil)" }: { format?: AdSlotFormat; label?: string }) {
-  const slot = slotByFormat[format];
-  if (slot && process.env.NEXT_PUBLIC_ADSENSE_CLIENT) {
+export function AdSlot({ format = "infeed" }: { format?: AdSlotFormat; label?: string }) {
+  const slot = slotByFormat[format]?.trim();
+  if (slot && /^\d{6,}$/.test(slot) && process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim()) {
     return <div className={`ad-slot ad-slot--${format}`} aria-label="Reklam">
       <GoogleAdSlot slot={slot} format={format === "infeed" ? "fluid" : "auto"} />
     </div>;
   }
-  return <aside className={`ad-slot ad-slot--${format}`} data-ad-format={format} aria-label={label}>
-    <span className="ad-slot__label">{label}</span>
-    <span className="ad-slot__note">Reklam entegrasyonu açıldığında yalnızca açıkça etiketlenmiş iş ortaklıkları burada gösterilir.</span>
-  </aside>;
+  return null;
 }

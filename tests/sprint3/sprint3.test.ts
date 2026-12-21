@@ -19,12 +19,15 @@ describe("Sprint 3 — 81 İl Atlası, 12 Hesaplama Robotu & Bağlamsal AI Köpr
     }
   });
 
-  it("12 yüksek talep hesaplama robotu tam GEO kısa cevap, SSS ve AI görevi içerir", () => {
-    expect(CALCULATOR_CATALOG).toHaveLength(12);
+  it("18 yüksek talep hesaplama robotu tam GEO kısa cevap, SSS ve AI görevi içerir", () => {
+    expect(CALCULATOR_CATALOG).toHaveLength(18);
     const slugs = new Set(CALCULATOR_CATALOG.map((c) => c.slug));
-    expect(slugs.size).toBe(12);
+    expect(slugs.size).toBe(18);
     expect(getCalculatorBySlug("mevduat-faizi-getirisi")?.parentToolHref).toBe("/finans-ai");
     expect(getCalculatorBySlug("tufe-kira-artisi")?.relatedAiProfileHref).toBe("/hukuk-ai");
+    expect(getCalculatorBySlug("brutten-nete-maas-hesaplama")?.parentToolHref).toBe("/memur-ai");
+    expect(getCalculatorBySlug("bes-devlet-katkisi-hesaplama")?.parentToolHref).toBe("/finans-ai");
+    expect(getCalculatorBySlug("dask-ve-konut-sigortasi-tahmini")?.parentToolHref).toBe("/emlak-ai");
     for (const calc of CALCULATOR_CATALOG) {
       expect(calc.shortAnswer.length).toBeGreaterThan(50);
       expect(calc.faqs.length).toBeGreaterThanOrEqual(3);

@@ -7,14 +7,14 @@ import { CALCULATOR_CATALOG } from "@/lib/calculators/catalog";
 import { SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Hesaplama Robotları — Mevduat, Kredi, Kira, Tapu, Boya, Seramik, KDV & Kıdem",
+  title: "Hesaplama Robotları — Maaş, BES, Mevduat, Kredi, MTV, DASK, Kira & Tapu",
   description:
-    "Türkiye için 12 yüksek ihtiyaçlı ücretsiz hesaplama aracı: 32 günlük mevduat faizi, kredi taksiti, TÜFE kira artışı, tapu harcı, boya/seramik/parke metrajı, kıdem tazminatı, KDV ve FOB/CIF.",
+    "Türkiye için 18 yüksek ihtiyaçlı ücretsiz hesaplama aracı: 2027 brüt-net maaş, BES %30 devlet katkısı, mevduat faizi, kredi taksiti, MTV, DASK, TÜFE kira, tapu harcı, boya/seramik/parke, kıdem, KDV ve şirket maliyeti.",
   alternates: { canonical: "/hesapla" },
   openGraph: {
-    title: "Üretir Hesaplama Robotları — 12 Ücretsiz Günlük Hesaplayıcı",
+    title: "Üretir Hesaplama Robotları — 18 Ücretsiz Günlük Hesaplayıcı",
     description:
-      "Mevduat, kredi, kira, tapu harcı, boya, seramik, parke, birim fiyat, kıdem, KDV, EV şarj ve ihracat hesaplama araçları.",
+      "2027 maaş, BES %30 katkı, mevduat, kredi, MTV, DASK, kira, tapu harcı, boya, seramik, parke, birim fiyat, kıdem, KDV, reel getiri ve şahıs-limited şirket kıyaslayıcı.",
     url: `${SITE_URL}/hesapla`,
     type: "website",
   },
@@ -45,8 +45,9 @@ export default function CalculatorsIndexPage() {
             Saniyeler içinde <span className="italic text-[#769d32]">net hesap.</span>
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-muted md:text-base">
-            Finans, emlak, tadilat, çalışma hayatı ve ticaret kararlarında şeffaf formüllü 12 ücretsiz hesaplama
-            aracı; her aracın altında o sonucu yapay zekâya yorumlatacak hazır Türkçe görev de bulunur.
+            Finans, sigorta, emlak, tadilat, çalışma hayatı ve ticaret kararlarında şeffaf formüllü{" "}
+            {CALCULATOR_CATALOG.length} ücretsiz hesaplama aracı; her aracın altında o sonucu yapay zekâya
+            yorumlatacak hazır Türkçe görev de bulunur.
           </p>
         </header>
 

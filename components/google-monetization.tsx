@@ -1,5 +1,8 @@
 import Link from "next/link";
 import Script from "next/script";
+import { AdSenseUnit } from "@/components/adsense-unit";
+import { analyticsAttributes } from "@/lib/analytics";
+import { isValidAdSenseSlot, selectHighRpmBridge } from "@/lib/monetization";
 
 const clientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim();
 const verification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
@@ -7,6 +10,8 @@ const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
 const sponsorTitle = process.env.NEXT_PUBLIC_SPONSOR_TITLE?.trim();
 const sponsorDesc = process.env.NEXT_PUBLIC_SPONSOR_DESC?.trim();
 const sponsorUrl = process.env.NEXT_PUBLIC_SPONSOR_URL?.trim();
+
+export { isValidAdSenseSlot };
 
 export function GoogleMonetization() {
   if (!clientId) return null;
@@ -39,18 +44,24 @@ export function GoogleSiteVerification() {
   return verification ? <meta name="google-site-verification" content={verification} /> : null;
 }
 
-export function AdSlot({ slot, format = "auto" }: { slot: string; format?: string }) {
+export function AdSlot({
+  slot,
+  format = "auto",
+  layout,
+}: {
+  slot: string;
+  format?: string;
+  layout?: "in-article";
+}) {
   const normalizedSlot = slot.trim();
-  const isNumericAdSlot = /^\d{6,}$/.test(normalizedSlot);
-  if (clientId && isNumericAdSlot) {
+  if (clientId && isValidAdSenseSlot(normalizedSlot)) {
     return (
-      <ins
-        className="adsbygoogle"
-        style={{ display: "block", minHeight: 90 }}
-        data-ad-client={clientId}
-        data-ad-slot={normalizedSlot}
-        data-ad-format={format}
-        data-full-width-responsive="true"
+      <AdSenseUnit
+        clientId={clientId}
+        slot={normalizedSlot}
+        format={format}
+        layout={layout}
+        minHeight={layout === "in-article" ? 140 : 100}
       />
     );
   }
@@ -69,6 +80,7 @@ export function AdSlot({ slot, format = "auto" }: { slot: string; format?: strin
             target="_blank"
             rel="sponsored noopener noreferrer"
             className="inline-flex items-center rounded-xl bg-[color:var(--foreground)] px-4 py-2 text-xs font-extrabold text-[color:var(--background)]"
+            {...analyticsAttributes({ event: "sponsor_cta_click", surface: "monetization", target: "active-sponsor" })}
           >
             İncele ↗
           </a>
@@ -77,33 +89,31 @@ export function AdSlot({ slot, format = "auto" }: { slot: string; format?: strin
     );
   }
 
-  const isPropertyOrCity = /insaat|emlak|province|ev/i.test(slot);
-  const primaryHref = isPropertyOrCity ? "/puan-ai" : "/memur-ai/emekli-banka-promosyonu-karsilastirma";
-  const primaryLabel = isPropertyOrCity
-    ? "Banka & Kredi Kartı Puan Kampanyalarını Karşılaştır (PuanAI)"
-    : "En Yüksek Emekli & Maaş Banka Promosyonlarını Gör (20.000 TL'ye Varan)";
-  const primarySub = isPropertyOrCity
-    ? "Yapı market, mobilya, sigorta ve fatura harcamalarında resmî banka iadelerini tek ekranda inceleyin."
-    : "Kamu ve özel bankaların güncel nakit promosyon + otomatik fatura ödüllerini karşılaştırın.";
+  const bridge = selectHighRpmBridge(slot);
 
   return (
     <aside aria-label="Önerilen finansal karşılaştırma aracı" className="rounded-2xl border hairline bg-[color:var(--surface)] p-4 md:p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider text-muted">
-            <span className="rounded bg-[#c8f560]/30 px-2 py-0.5 text-black dark:text-[#c8f560]">ÜRETİR FİNANS RADARI</span>
-            <Link href="/iletisim" className="underline hover:opacity-80">
+            <span className="rounded bg-[#c8f560]/30 px-2 py-0.5 text-black dark:text-[#c8f560]">{bridge.badge}</span>
+            <Link
+              href="/sponsorluk"
+              className="underline hover:opacity-80"
+              {...analyticsAttributes({ event: "sponsor_cta_click", surface: "monetization", target: "slot-sponsor-link" })}
+            >
               Bu alanda sponsor olun
             </Link>
           </div>
-          <p className="mt-1.5 text-sm font-bold">{primaryLabel}</p>
-          <p className="mt-0.5 text-xs text-muted">{primarySub}</p>
+          <p className="mt-1.5 text-sm font-bold">{bridge.label}</p>
+          <p className="mt-0.5 text-xs text-muted">{bridge.sub}</p>
         </div>
         <Link
-          href={primaryHref}
+          href={bridge.href}
           className="inline-flex shrink-0 items-center rounded-xl bg-[color:var(--foreground)] px-4 py-2.5 text-xs font-extrabold text-[color:var(--background)] transition hover:opacity-90"
+          {...analyticsAttributes({ event: "high_cpc_bridge_click", surface: "monetization", target: bridge.target })}
         >
-          Karşılaştır →
+          {bridge.cta}
         </Link>
       </div>
     </aside>

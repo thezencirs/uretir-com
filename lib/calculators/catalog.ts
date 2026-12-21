@@ -10,7 +10,13 @@ export type CalculatorSlug =
   | "tapu-harci-hesaplama"
   | "elektrikli-arac-sarj-maliyeti"
   | "kdv-dahil-haric-hesaplama"
-  | "ihracat-fob-cif-maliyet";
+  | "ihracat-fob-cif-maliyet"
+  | "brutten-nete-maas-hesaplama"
+  | "bes-devlet-katkisi-hesaplama"
+  | "mtv-ve-yillik-arac-gideri"
+  | "dask-ve-konut-sigortasi-tahmini"
+  | "altin-doviz-reel-getiri"
+  | "sahis-vs-limited-sirket-maliyeti";
 
 export type CalculatorSpec = {
   slug: CalculatorSlug;
@@ -435,6 +441,210 @@ export const CALCULATOR_CATALOG: CalculatorSpec[] = [
       {
         q: "İhracat desteklerini nereden kontrol edebilirim?",
         a: "Ticaret Bakanlığı (ticaret.gov.tr), Kolay İhracat Platformu ve Üretir TeşvikAI / İhracatAI üzerinden güncel çerçeveye ulaşabilirsiniz.",
+      },
+    ],
+    updatedAt: "2026-12-21",
+  },
+  {
+    slug: "brutten-nete-maas-hesaplama",
+    title: "2027 Brüt'ten Nete Maaş, Vergi Dilimi ve İşveren Maliyeti Hesaplayıcı",
+    h1: "Brüt'ten nete maaş ve işveren maliyeti hesaplayıcı",
+    category: "Çalışma & Vergi",
+    shortAnswer:
+      "Brüt maaştan %14 SGK işçi payı ve %1 işsizlik sigortası düşülerek gelir vergisi matrahı bulunur; kümülatif vergi dilimine göre gelir vergisi ile binde 7,59 damga vergisi hesaplanır ve asgari ücret vergi istisnası eklenerek net maaş elde edilir.",
+    description:
+      "2027 bordro planlamasında brüt maaşınıza göre aylık net ele geçen tutarı, gelir vergisi dilimi etkisini, SGK kesintilerini ve toplam işveren maliyetini saniyeler içinde hesaplayın.",
+    parentToolName: "MemurAI",
+    parentToolHref: "/memur-ai",
+    relatedAiProfileName: "KariyerAI",
+    relatedAiProfileHref: "/kariyer-ai",
+    aiPromptTemplate:
+      "Aylık [BRUT] TL brüt maaş teklifi aldım. Yılın ilk ayları ile son aylarında vergi dilimi değişiminin net maaşıma etkisini, yemek/yol/yan hak sorularını ve zam görüşmesi kontrol listesini 6 maddede hazırla.",
+    officialSource: "5510 sayılı SSGSS Kanunu, 193 sayılı Gelir Vergisi Kanunu & GİB Tarife Cetveli",
+    disclaimer:
+      "Simülasyon amaçlı ön hesaptır; kümülatif matrah, engellilik indirimi, BES otomatik katılımı ve işveren 5 puanlık Hazine teşviki bordroya göre değişir. Kesin bordro için SMMM veya İK biriminize danışın.",
+    faqs: [
+      {
+        q: "Yıl ortasında net maaşım neden düşer?",
+        a: "Kümülatif gelir vergisi matrahınız arttıkça %15'lik ilk dilimden %20 ve %27 dilimlerine geçilir; brüt sözleşmelerde bu durum net maaşta kademeli azalmaya yol açar.",
+      },
+      {
+        q: "Asgari ücret vergi istisnası herkese uygulanır mı?",
+        a: "Evet, tüm ücretlilerin brüt maaşının asgari ücrete isabet eden kısmı gelir vergisi ve damga vergisinden istisnadır.",
+      },
+      {
+        q: "İşveren maliyeti brüt maaşın ne kadar üzerindedir?",
+        a: "5 puanlık düzenli ödeme teşvikiyle yaklaşık %17,5 (teşviksiz %22,5) işveren SGK + işsizlik primi brüt maaşa eklenir.",
+      },
+    ],
+    updatedAt: "2026-12-21",
+  },
+  {
+    slug: "bes-devlet-katkisi-hesaplama",
+    title: "BES %30 Devlet Katkısı ve Uzun Vadeli Birikim Hesaplayıcı",
+    h1: "BES %30 devlet katkısı ve birikim hesaplayıcı",
+    category: "Finans & Kredi",
+    shortAnswer:
+      "Bireysel Emeklilik Sistemi'nde (BES) ödediğiniz her katkı payına devlet yıllık brüt asgari ücret tavanı içinde %30 oranında ek katkı sağlar; birikim hem kendi fon getiriniz hem devlet katkısı fon getirisiyle bileşik olarak büyür.",
+    description:
+      "Aylık BES katkı payınız, birikim süresi ve yıllık tahmini fon getirisine göre toplam kendi katkınızı, %30 devlet katkısını ve vade sonu tahmini fon büyüklüğünü hesaplayın.",
+    parentToolName: "FinansAI",
+    parentToolHref: "/finans-ai",
+    relatedAiProfileName: "VergiAI",
+    relatedAiProfileHref: "/vergi-ai",
+    aiPromptTemplate:
+      "Aylık [KATKI] TL ile [YIL] yıl boyunca BES birikimi planlıyorum. %30 devlet katkısı hak ediş süreleri (3-6-10 yıl ve 56 yaş), fon dağılım değişikliği ve erken çıkış stopaj kesintileri hakkında sade kontrol soruları listele.",
+    officialSource: "Emeklilik Gözetim Merkezi (EGM) & SEDDK BES Mevzuatı",
+    disclaimer:
+      "Yatırım tavsiyesi değildir; tahmini getiri oranı simülasyon içindir. Devlet katkısı hak edişi 3. yılda %15, 6. yılda %35, 10. yılda %60 ve 10 yıl + 56 yaş emeklilikte %100'dür.",
+    faqs: [
+      {
+        q: "BES %30 devlet katkısının yıllık üst sınırı nedir?",
+        a: "Bir takvim yılında yararlanılabilecek azami devlet katkısı, ilgili yılın yıllık toplam brüt asgari ücretinin %30'u ile sınırlıdır.",
+      },
+      {
+        q: "Devlet katkısının tamamını ne zaman hak ederim?",
+        a: "Sistemde en az 10 yıl kalıp 56 yaşını doldurarak emeklilik hakkı kazandığınızda devlet katkısı ve getirilerinin %100'ü size ödenir.",
+      },
+      {
+        q: "BES fon dağılımını yılda kaç kez değiştirebilirim?",
+        a: "Mevzuat gereği katılımcılar fon dağılım tercihlerini yılda en fazla 12 kez güncelleyebilir.",
+      },
+    ],
+    updatedAt: "2026-12-21",
+  },
+  {
+    slug: "mtv-ve-yillik-arac-gideri",
+    title: "2027 MTV Taksit ve Yıllık Araç Sahip Olma Maliyeti Hesaplayıcı",
+    h1: "MTV ve yıllık araç toplam maliyet hesaplayıcı",
+    category: "Tasarruf & Ticaret",
+    shortAnswer:
+      "Motorlu Taşıtlar Vergisi (MTV) her yıl Ocak ve Temmuz aylarında iki eşit taksitte ödenir; gerçek araç bütçesi için yıllık MTV'ye zorunlu trafik sigortası, kasko, periyodik bakım ve yıllık yakıt/şarj tutarı eklenerek aylık sabit araç gideri bulunur.",
+    description:
+      "Ocak ve Temmuz MTV taksitlerinizle birlikte kasko, trafik sigortası, bakım ve yakıt giderlerini tek tabloda toplayıp aracınızın gerçek aylık ve kilometre başı maliyetini görün.",
+    parentToolName: "ArabaAI",
+    parentToolHref: "/araba-ai",
+    relatedAiProfileName: "TüketiciAI",
+    relatedAiProfileHref: "/tuketici-ai",
+    aiPromptTemplate:
+      "Aracımın yıllık MTV, sigorta, bakım ve yakıt toplam giderini bütçelemek istiyorum. Kasko poliçesinde İMM limiti, ikame araç ve yetkili/özel servis farkı için sigorta acentesine soracağım 6 soruyu yaz.",
+    officialSource: "Gelir İdaresi Başkanlığı (GİB) MTV Tarifesi & SBM Sigorta Rehberi",
+    disclaimer:
+      "Resmî MTV tutarı aracın tescil yılı, motor hacmi/kW gücü ve taşıt değerine göre GİB Dijital Vergi Dairesi'nden kesinleştirilmelidir.",
+    faqs: [
+      {
+        q: "MTV taksitleri hangi aylarda ödenir?",
+        a: "Birinci taksit her yıl 1–31 Ocak arasında, ikinci taksit ise 1–31 Temmuz arasında ödenir.",
+      },
+      {
+        q: "Elektrikli araçlarda MTV nasıl hesaplanır?",
+        a: "Sadece elektrikli motorlu araçlar, motor gücü (kW) ve araç yaşına göre belirlenen tarifenin %25'i oranında indirimli MTV öder.",
+      },
+      {
+        q: "Kredi kartıyla MTV ödemesinde taksit yapılır mı?",
+        a: "Birçok banka Ocak ve Temmuz dönemlerinde GİB üzerinden yapılan MTV ödemelerine 2–4 faizsiz taksit kampanyası sunar; PuanAI üzerinden bankanızın güncel koşullarını inceleyebilirsiniz.",
+      },
+    ],
+    updatedAt: "2026-12-21",
+  },
+  {
+    slug: "dask-ve-konut-sigortasi-tahmini",
+    title: "DASK & Konut Sigortası Teminat ve Yıllık Prim Ön Hesaplayıcı",
+    h1: "DASK teminatı ve konut sigortası bütçe hesaplayıcı",
+    category: "Emlak & Mimari",
+    shortAnswer:
+      "Zorunlu Deprem Sigortası (DASK) teminat tutarı dairenin brüt m² alanı ile resmî m² birim maliyetinin çarpımıyla (azami teminat tavanı dahilinde) hesaplanır; binanın gerçek yeniden yapım ve eşya değeri için ek isteğe bağlı konut sigortası tamamlayıcı olarak yapılır.",
+    description:
+      "Konutunuzun brüt metrekaresi, deprem risk bölgesi ve eşya değerine göre DASK bina teminatını, tahmini yıllık prim aralığını ve eksik sigorta açığını ön bilgi olarak hesaplayın.",
+    parentToolName: "EmlakAI",
+    parentToolHref: "/emlak-ai",
+    relatedAiProfileName: "HukukAI",
+    relatedAiProfileHref: "/hukuk-ai",
+    aiPromptTemplate:
+      "[M2] m² dairem için DASK ve tamamlayıcı konut sigortası yaptıracağım. Deprem sonrası eksik sigorta (underinsurance) riski, eşya teminatı, su baskını ve kira kaybı klozları için sigortacıma soracağım 6 kritik soruyu çıkar.",
+    officialSource: "Doğal Afet Sigortaları Kurumu (DASK) Tarife ve Talimat Tebliği",
+    disclaimer:
+      "Ön bilgilendirme simülasyonudur; kesin DASK primi UAVT adres kodu, yapı tarzı, bina inşa yılı ve güncel DASK m² birim bedeline göre sigorta şirketinizce belirlenir.",
+    faqs: [
+      {
+        q: "DASK tüm ev değerini karşılar mı?",
+        a: "Hayır. DASK arsa payını değil, yalnızca binanın belirlenen m² birim bedeli ve üst tavan sınırına kadar yeniden inşa maliyetini karşılar; kalan kısım için konut sigortası yaptırılır.",
+      },
+      {
+        q: "DASK olmadan elektrik/su aboneliği veya tapu işlemi yapılır mı?",
+        a: "Hayır. Tapu devri, konut kredisi kullanımı ve elektrik/su/doğalgaz aboneliklerinde geçerli DASK poliçesi zorunludur.",
+      },
+      {
+        q: "Kiracılar konut sigortası yaptırabilir mi?",
+        a: "DASK mal sahibi adına yapılır; ancak kiracılar kendi mobilya, beyaz eşya ve elektronik eşyaları için 'eşya sigortası' yaptırabilir.",
+      },
+    ],
+    updatedAt: "2026-12-21",
+  },
+  {
+    slug: "altin-doviz-reel-getiri",
+    title: "Altın & Döviz Enflasyon Arındırılmış Reel Getiri Hesaplayıcı",
+    h1: "Enflasyon arındırılmış reel getiri hesaplayıcı",
+    category: "Finans & Kredi",
+    shortAnswer:
+      "Nominal kazanç tek başına alım gücünü göstermez; gerçek (reel) getiri Fisher formülüyle ((1 + Nominal Getiri) / (1 + Enflasyon Oranı) − 1) şeklinde hesaplanır ve birikiminizin alım gücünün artıp artmadığını netleştirir.",
+    description:
+      "Altın, döviz, mevduat veya herhangi bir varlıktaki alış-satış fiyatınız ile aynı dönemdeki enflasyon oranını girin; nominal kârın ötesinde gerçek alım gücü kazancınızı hesaplayın.",
+    parentToolName: "FinansAI",
+    parentToolHref: "/finans-ai",
+    relatedAiProfileName: "VergiAI",
+    relatedAiProfileHref: "/vergi-ai",
+    aiPromptTemplate:
+      "Bir birikim aracında %[NOMINAL] nominal artış, aynı dönemde %[ENFLASYON] enflasyon yaşandı. Alım gücü korunması, alım-satım makas maliyeti ve sepet çeşitlendirmesi kavramlarını yatırım tavsiyesi vermeden sade Türkçe açıkla.",
+    officialSource: "TÜİK Finansal Yatırım Araçlarının Reel Getiri Oranları Metodolojisi",
+    disclaimer:
+      "Eğitim ve finansal okuryazarlık simülasyonudur; yatırım tavsiyesi değildir. Kur/altın alış-satış makası ve kambiyo/stopaj kesintileri gerçek net sonucu etkiler.",
+    faqs: [
+      {
+        q: "Nominal %45 kazanç, %40 enflasyonda neden %5 reel getiri etmez?",
+        a: "Reel getiri basit çıkarma ile değil bölme (Fisher formülü) ile bulunur: (1,45 / 1,40) − 1 = %3,57 reel getiri eder.",
+      },
+      {
+        q: "Alım-satım makas farkı getiriyi nasıl etkiler?",
+        a: "Özellikle kısa vadede banka veya kuyumcu alış-satış makası %2–%5 arası başlangıç maliyeti doğurabilir; reel kazanç için makasın aşılması gerekir.",
+      },
+      {
+        q: "Hangi enflasyon verisini kullanmalıyım?",
+        a: "Resmî dönem karşılaştırmalarında TÜİK TÜFE veya kendi hane sepetinizin aynı dönemdeki fiyat artış oranını baz alabilirsiniz.",
+      },
+    ],
+    updatedAt: "2026-12-21",
+  },
+  {
+    slug: "sahis-vs-limited-sirket-maliyeti",
+    title: "Şahıs Şirketi vs Limited Şirket Yıllık Vergi & Maliyet Kıyaslayıcı",
+    h1: "Şahıs şirketi vs Limited şirket maliyet kıyaslayıcı",
+    category: "Çalışma & Vergi",
+    shortAnswer:
+      "Şahıs şirketinde kâr artan oranlı gelir vergisi (%15–%40) ile vergilendirilirken Limited şirkette sabit kurumlar vergisi (%25) uygulanır; ancak Limited şirkette kuruluş, aylık SMMM ve kâr dağıtımı stopajı da toplam hesaba katılmalıdır.",
+    description:
+      "Yıllık tahmini net kârınız, 29 yaş altı Genç Girişimci istisnası durumunuz ve aylık muhasebe/Bağ-Kur giderlerinize göre Şahıs ve Limited şirket toplam yıllık yükünü karşılaştırın.",
+    parentToolName: "VergiAI",
+    parentToolHref: "/vergi-ai",
+    relatedAiProfileName: "VergiAI",
+    relatedAiProfileHref: "/vergi-ai",
+    aiPromptTemplate:
+      "Yıllık tahmini [KAR] TL net kâr hedefleyen bir iş kuruyorum. Şahıs şirketi mi Limited şirket mi seçerken mali müşavirime (SMMM) soracağım kâr dağıtımı, Genç Girişimci istisnası, e-Fatura ve şirket kapatma maliyet sorularını 7 maddede hazırla.",
+    officialSource: "193 s. Gelir Vergisi Kanunu, 5520 s. Kurumlar Vergisi Kanunu & GİB",
+    disclaimer:
+      "Genel karşılaştırma simülasyonudur; mali müşavirlik veya hukuki danışmanlık yerine geçmez (3568 s. Kanun). Kesin şirket türü kararı için yetkili SMMM ile görüşün.",
+    faqs: [
+      {
+        q: "Hangi kâr seviyesinde Limited şirket avantajlı olmaya başlar?",
+        a: "Şahıs şirketinde gelir vergisi dilimi %35 ve %40'a çıktıkça kurumlar vergisi (%25) farkı büyür; ancak Limited'den şahsa nakit kâr dağıtımı yapıldığında stopaj ekleneceği unutulmamalıdır.",
+      },
+      {
+        q: "Genç Girişimci istisnası Limited şirkette geçerli midir?",
+        a: "Hayır. 18–29 yaş arası ilk kez mükellef olanlara sağlanan 3 yıllık gelir vergisi istisnası ve 1 yıllık Bağ-Kur desteği yalnızca şahıs işletmeleri ve adi ortaklıklarda geçerlidir.",
+      },
+      {
+        q: "Hangi şirketi açmak ve kapatmak daha kolaydır?",
+        a: "Şahıs şirketi aynı gün dijital vergi dairesinden düşük maliyetle açılıp kapatılabilir; Limited şirkette ticaret sicil tescili ve tasfiye süreci daha uzun ve maliyetlidir.",
       },
     ],
     updatedAt: "2026-12-21",

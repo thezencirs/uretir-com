@@ -31,7 +31,7 @@ export default function PrivacyPage() {
           <p className="eyebrow">Kısa, şeffaf ve açık</p>
           <p className="mt-5 text-xs leading-5 text-muted">
             Son güncelleme
-            <br />5 Kasım 2026
+            <br />21 Aralık 2026
           </p>
         </div>
         <div className="grid gap-10 text-[16px] leading-8 text-muted">
@@ -108,11 +108,12 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="font-display text-3xl text-[color:var(--foreground)]">Yapay Zekâ Sağlayıcısı</h2>
+            <h2 className="font-display text-3xl text-[color:var(--foreground)]">Yapay Zekâ ve Otomatik Araç İşleme</h2>
             <p className="mt-4">
-              PuanAI, yapılandırıldığı ortamlarda yanıt açıklamasını üretmek için kullanıcı sorusunu ve yalnızca kural
-              motorundan geçen doğrulanmış kampanya özetlerini OpenAI Responses API&apos;ye gönderir. Model kampanya
-              veritabanı değildir ve kampanya seçme veya doğrulama yetkisine sahip değildir.
+              PuanAI ve dikey araştırma ajanları, yanıt açıklamasını üretmek için yalnızca doğrulanan resmî kural
+              motoru özetlerini işler; kart numarası, T.C. kimlik numarası veya banka şifresi istemez. Yapılandırıldığı
+              ortamlarda anonimleştirilmiş soru metni yalnızca özetleme amacıyla yetkili dil modeli servislerine
+              iletilebilir.
             </p>
           </section>
 

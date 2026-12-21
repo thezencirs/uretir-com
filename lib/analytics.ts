@@ -13,6 +13,9 @@ export const analyticsEventNames = [
   "contact_select",
   "rss_select",
   "theme_select",
+  "calculator_interact",
+  "sponsor_cta_click",
+  "high_cpc_bridge_click",
 ] as const;
 
 export type AnalyticsEventName = (typeof analyticsEventNames)[number];
@@ -27,7 +30,10 @@ export type AnalyticsSurface =
   | "puan_ai_advisor"
   | "contact"
   | "newsletter"
-  | "theme";
+  | "theme"
+  | "calculator"
+  | "monetization"
+  | "sponsorluk";
 
 export type AnalyticsEventDetail = Readonly<{
   name: AnalyticsEventName;

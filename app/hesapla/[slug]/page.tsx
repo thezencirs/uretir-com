@@ -44,9 +44,7 @@ export default async function CalculatorDetailPage({
   if (!spec) notFound();
 
   const related = CALCULATOR_CATALOG.filter((c) => c.slug !== spec.slug).slice(0, 4);
-  const hasAdSense = Boolean(
-    process.env.NEXT_PUBLIC_ADSENSE_CLIENT && process.env.NEXT_PUBLIC_ADSENSE_SLOT_INFEED
-  );
+  const infeedSlot = process.env.NEXT_PUBLIC_ADSENSE_SLOT_INFEED || spec.slug;
 
   const appSchema = {
     "@context": "https://schema.org",
@@ -101,12 +99,10 @@ export default async function CalculatorDetailPage({
           <InteractiveCalculator spec={spec} />
         </div>
 
-        {/* Optional AdSense In-Feed Slot (zero empty box when env not set) */}
-        {hasAdSense && (
-          <div className="mt-8">
-            <GoogleAdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_INFEED!} format="fluid" />
-          </div>
-        )}
+        {/* High-RPM Post-Result Monetization / Smart Vertical Bridge */}
+        <div className="mt-8">
+          <GoogleAdSlot slot={infeedSlot} format="fluid" layout="in-article" />
+        </div>
 
         {/* Legal & Official Source Strip */}
         <div className="mt-8 rounded-2xl border border-amber-500/30 bg-amber-500/[0.06] p-4 text-xs leading-relaxed text-muted">
@@ -153,7 +149,7 @@ export default async function CalculatorDetailPage({
           <div className="flex items-end justify-between">
             <h2 className="font-display text-2xl font-bold">Diğer hesaplama robotları</h2>
             <Link href="/hesapla" className="text-xs font-bold underline underline-offset-4 hover:text-[#769d32]">
-              Tümü (12) →
+              Tümü ({CALCULATOR_CATALOG.length}) →
             </Link>
           </div>
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

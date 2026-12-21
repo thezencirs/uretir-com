@@ -77,6 +77,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl("/kaynaklar/topluluk"), lastModified: now, changeFrequency: "daily", priority: 0.8 },
     { url: absoluteUrl("/urun-gonder"), lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: absoluteUrl("/hakkimizda"), lastModified: now, changeFrequency: "monthly", priority: 0.65 },
+    { url: absoluteUrl("/sponsorluk"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/iletisim"), lastModified: now, changeFrequency: "monthly", priority: 0.65 },
     { url: absoluteUrl("/kullanim-kosullari"), lastModified: now, changeFrequency: "yearly", priority: 0.4 },
     { url: absoluteUrl("/gizlilik-politikasi"), lastModified: now, changeFrequency: "yearly", priority: 0.4 },

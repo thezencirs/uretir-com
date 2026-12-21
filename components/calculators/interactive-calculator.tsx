@@ -29,6 +29,12 @@ export function InteractiveCalculator({ spec }: { spec: CalculatorSpec }) {
       case "elektrikli-arac-sarj-maliyeti": return 17;
       case "kdv-dahil-haric-hesaplama": return 10000;
       case "ihracat-fob-cif-maliyet": return 1000;
+      case "brutten-nete-maas-hesaplama": return 65000;
+      case "bes-devlet-katkisi-hesaplama": return 4000;
+      case "mtv-ve-yillik-arac-gideri": return 9500;
+      case "dask-ve-konut-sigortasi-tahmini": return 110;
+      case "altin-doviz-reel-getiri": return 100000;
+      case "sahis-vs-limited-sirket-maliyeti": return 1200000;
     }
   });
   const [b, setB] = useState<number>(() => {
@@ -45,6 +51,12 @@ export function InteractiveCalculator({ spec }: { spec: CalculatorSpec }) {
       case "elektrikli-arac-sarj-maliyeti": return 5.5;
       case "kdv-dahil-haric-hesaplama": return 20;
       case "ihracat-fob-cif-maliyet": return 12;
+      case "brutten-nete-maas-hesaplama": return 20;
+      case "bes-devlet-katkisi-hesaplama": return 10;
+      case "mtv-ve-yillik-arac-gideri": return 26000;
+      case "dask-ve-konut-sigortasi-tahmini": return 9500;
+      case "altin-doviz-reel-getiri": return 155000;
+      case "sahis-vs-limited-sirket-maliyeti": return 0; // 0 = Hayır, 1 = Evet (Genç Girişimci)
     }
   });
   const [c, setC] = useState<number>(() => {
@@ -61,6 +73,12 @@ export function InteractiveCalculator({ spec }: { spec: CalculatorSpec }) {
       case "elektrikli-arac-sarj-maliyeti": return 7;
       case "kdv-dahil-haric-hesaplama": return 1; // 1 = hariçten dahile, 2 = dahilden harice
       case "ihracat-fob-cif-maliyet": return 25;
+      case "brutten-nete-maas-hesaplama": return 30000;
+      case "bes-devlet-katkisi-hesaplama": return 38;
+      case "mtv-ve-yillik-arac-gideri": return 14000;
+      case "dask-ve-konut-sigortasi-tahmini": return 1; // 1..5 risk bölgesi
+      case "altin-doviz-reel-getiri": return 42;
+      case "sahis-vs-limited-sirket-maliyeti": return 3500;
     }
   });
   const [d, setD] = useState<number>(() => {
@@ -77,6 +95,12 @@ export function InteractiveCalculator({ spec }: { spec: CalculatorSpec }) {
       case "elektrikli-arac-sarj-maliyeti": return 46;
       case "kdv-dahil-haric-hesaplama": return 0;
       case "ihracat-fob-cif-maliyet": return 2400;
+      case "brutten-nete-maas-hesaplama": return 1; // 1 = 5 puan teşvikli, 0 = teşviksiz
+      case "bes-devlet-katkisi-hesaplama": return 10;
+      case "mtv-ve-yillik-arac-gideri": return 65000;
+      case "dask-ve-konut-sigortasi-tahmini": return 600000;
+      case "altin-doviz-reel-getiri": return 3;
+      case "sahis-vs-limited-sirket-maliyeti": return 9500;
     }
   });
 
@@ -356,6 +380,226 @@ export function InteractiveCalculator({ spec }: { spec: CalculatorSpec }) {
             { label: "Toplam CIF Teklif", value: `$${fmtNum(cifTotal)}` },
           ],
           formulaNote: "FOB = EXW × (1 + Marj%) · CIF = FOB + Uluslararası Navlun & Sigorta.",
+        };
+      }
+      case "brutten-nete-maas-hesaplama": {
+        const sgkWorker = a * 0.14;
+        const unempWorker = a * 0.01;
+        const taxBase = Math.max(0, a - sgkWorker - unempWorker);
+        const minWageTaxBase = Math.max(0, c * 0.85);
+        const incomeTaxExemption = minWageTaxBase * 0.15;
+        const stampTaxExemption = c * 0.00759;
+        const incomeTax = Math.max(0, taxBase * (b / 100) - incomeTaxExemption);
+        const stampTax = Math.max(0, a * 0.00759 - stampTaxExemption);
+        const netSalary = Math.max(0, a - sgkWorker - unempWorker - incomeTax - stampTax);
+        const employerRate = d === 1 ? 0.175 : 0.225;
+        const employerTotal = a * (1 + employerRate);
+        return {
+          fields: [
+            { label: "Aylık Brüt Maaş (TL)", value: a, onChange: setA, step: 2500 },
+            {
+              label: "Bulunulan Gelir Vergisi Dilimi",
+              value: b,
+              onChange: setB,
+              options: [
+                { label: "%15 (1. Dilim — Yıl Başı)", value: 15 },
+                { label: "%20 (2. Dilim)", value: 20 },
+                { label: "%27 (3. Dilim)", value: 27 },
+                { label: "%35 (4. Dilim)", value: 35 },
+                { label: "%40 (5. Dilim)", value: 40 },
+              ],
+            },
+            { label: "Güncel Brüt Asgari Ücret İstisna Bazı (TL)", value: c, onChange: setC, step: 1000 },
+            {
+              label: "İşveren SGK Teşviki",
+              value: d,
+              onChange: setD,
+              options: [
+                { label: "5 Puanlık Düzenli Ödeme Teşviki (%17,5)", value: 1 },
+                { label: "Teşviksiz Standart İşveren Payı (%22,5)", value: 0 },
+              ],
+            },
+          ],
+          results: [
+            { label: "Tahmini Aylık Net Maaş", value: fmtTRY(netSalary), accent: true },
+            { label: "Toplam İşveren Maliyeti", value: fmtTRY(employerTotal) },
+            { label: "SGK + İşsizlik İşçi Kesintisi (%15)", value: fmtTRY(sgkWorker + unempWorker) },
+            { label: "Net Gelir + Damga Vergisi (İstisna Sonrası)", value: fmtTRY(incomeTax + stampTax) },
+          ],
+          formulaNote: "Net = Brüt − %15 SGK/İşsizlik − (Gelir Vergisi − İstisna) − (Damga − İstisna).",
+        };
+      }
+      case "bes-devlet-katkisi-hesaplama": {
+        const years = Math.max(1, Math.min(40, b));
+        const months = years * 12;
+        const monthlyRate = Math.pow(1 + Math.max(0, c) / 100, 1 / 12) - 1;
+        const stateMonthly = a * 0.3;
+        const fv = (pmt: number, r: number, n: number) =>
+          r > 0 ? pmt * ((Math.pow(1 + r, n) - 1) / r) * (1 + r) : pmt * n;
+        const ownPrincipal = a * months;
+        const statePrincipal = stateMonthly * months;
+        const ownFuture = fv(a, monthlyRate, months);
+        const stateFuture = fv(stateMonthly, monthlyRate * 0.85, months);
+        const vestRate = years >= 10 ? 1 : years >= 6 ? 0.35 : years >= 3 ? 0.15 : 0;
+        const vestedState = stateFuture * vestRate;
+        return {
+          fields: [
+            { label: "Aylık Katkı Payı (TL)", value: a, onChange: setA, step: 500 },
+            { label: "Birikim Süresi (Yıl)", value: b, onChange: setB, step: 1 },
+            { label: "Tahmini Yıllık Fon Getirisi (%)", value: c, onChange: setC, step: 2 },
+            {
+              label: "Emeklilik Hak Ediş Senaryosu",
+              value: d,
+              onChange: setD,
+              options: [
+                { label: "10 Yıl + 56 Yaş (%100 Devlet Katkısı)", value: 10 },
+                { label: "10 Yıl Öncesi Çıkış (Kademeli Hak Ediş)", value: 6 },
+              ],
+            },
+          ],
+          results: [
+            {
+              label: "Vade Sonu Toplam Tahmini Birikim",
+              value: fmtTRY(ownFuture + (d === 10 && years >= 10 ? stateFuture : vestedState)),
+              accent: true,
+            },
+            { label: "Kendi Ödediğiniz Toplam Ana Para", value: fmtTRY(ownPrincipal) },
+            { label: "Toplam %30 Devlet Katkısı Ana Parası", value: fmtTRY(statePrincipal) },
+            { label: "Kendi Fonlarınızın Tahmini Değeri", value: fmtTRY(ownFuture) },
+          ],
+          formulaNote: "Aylık bileşik değerleme + %30 devlet katkısı (10 yıl & 56 yaşta %100 hak ediş).",
+        };
+      }
+      case "mtv-ve-yillik-arac-gideri": {
+        const yearlyTotal = a + b + c + d;
+        const monthlyTotal = yearlyTotal / 12;
+        const mtvInstallment = a / 2;
+        return {
+          fields: [
+            { label: "Yıllık Toplam MTV Tutarı (TL)", value: a, onChange: setA, step: 500 },
+            { label: "Yıllık Kasko + Trafik Sigortası (TL)", value: b, onChange: setB, step: 1000 },
+            { label: "Yıllık Bakım + Muayene + Lastik (TL)", value: c, onChange: setC, step: 1000 },
+            { label: "Yıllık Yakıt / Elektrik Şarj Tutarı (TL)", value: d, onChange: setD, step: 2500 },
+          ],
+          results: [
+            { label: "Aylık Gerçek Araç Bütçesi", value: fmtTRY(monthlyTotal), accent: true },
+            { label: "Yıllık Toplam Sahip Olma Gideri", value: fmtTRY(yearlyTotal) },
+            { label: "Ocak / Temmuz MTV Taksiti (×2)", value: fmtTRY(mtvInstallment) },
+            { label: "Günlük Sabit Maliyet (365 Gün)", value: fmtTRY(yearlyTotal / 365) },
+          ],
+          formulaNote: "Yıllık Gider = MTV + Sigorta + Bakım + Yakıt · MTV = 2 Eşit Taksit (Ocak & Temmuz).",
+        };
+      }
+      case "dask-ve-konut-sigortasi-tahmini": {
+        const daskCap = 1750000;
+        const daskCoverage = Math.min(a * b, daskCap);
+        const zoneFactor = c === 1 ? 0.0024 : c === 2 ? 0.0019 : c === 3 ? 0.0014 : c === 4 ? 0.001 : 0.00075;
+        const estDaskPremium = Math.max(350, daskCoverage * zoneFactor);
+        const realRebuildCost = a * Math.max(b * 2.2, 22000);
+        const coverageGap = Math.max(0, realRebuildCost - daskCoverage);
+        const estHomeInsurance = (coverageGap + d) * 0.0018;
+        return {
+          fields: [
+            { label: "Konut Brüt Alanı (m²)", value: a, onChange: setA, step: 5 },
+            { label: "DASK m² Birim Teminat Bedeli (TL)", value: b, onChange: setB, step: 500 },
+            {
+              label: "Deprem Risk Bölgesi (1 En Yüksek)",
+              value: c,
+              onChange: setC,
+              options: [
+                { label: "1. Bölge (Yüksek Deprem Riski)", value: 1 },
+                { label: "2. Bölge", value: 2 },
+                { label: "3. Bölge (Orta Risk)", value: 3 },
+                { label: "4. Bölge", value: 4 },
+                { label: "5. Bölge (Düşük Risk)", value: 5 },
+              ],
+            },
+            { label: "Tamamlayıcı Eşya Bedeli (TL)", value: d, onChange: setD, step: 50000 },
+          ],
+          results: [
+            { label: "DASK Azami Bina Teminatı", value: fmtTRY(daskCoverage), accent: true },
+            { label: "Tahmini Yıllık DASK Primi", value: fmtTRY(estDaskPremium) },
+            { label: "Önerilen Tamamlayıcı Konut Teminat Açığı", value: fmtTRY(coverageGap) },
+            { label: "Tahmini Tamamlayıcı Konut+Eşya Primi", value: fmtTRY(estHomeInsurance) },
+          ],
+          formulaNote: "DASK Teminatı = min(Brüt m² × m² Birim Bedeli, Azami Tavan) · Kesin teklif UAVT koduna göre verilir.",
+        };
+      }
+      case "altin-doviz-reel-getiri": {
+        const startVal = Math.max(1, a);
+        const spreadNetEnd = b * (1 - Math.max(0, d) / 100);
+        const nominalPct = ((spreadNetEnd - startVal) / startVal) * 100;
+        const realPct = ((1 + nominalPct / 100) / (1 + Math.max(0, c) / 100) - 1) * 100;
+        const inflationAdjustedTarget = startVal * (1 + Math.max(0, c) / 100);
+        return {
+          fields: [
+            { label: "Başlangıç Yatırım Tutarı (TL)", value: a, onChange: setA, step: 10000 },
+            { label: "Dönem Sonu Brüt Değer (TL)", value: b, onChange: setB, step: 10000 },
+            { label: "Aynı Dönem Enflasyon Oranı (%)", value: c, onChange: setC, step: 1 },
+            { label: "Alım-Satım Makas / Masraf Payı (%)", value: d, onChange: setD, step: 0.5 },
+          ],
+          results: [
+            { label: "Enflasyon Arındırılmış Reel Getiri", value: `${realPct >= 0 ? "+" : ""}${fmtNum(realPct, "%")}`, accent: true },
+            { label: "Nominal Net Getiri (Makas Sonrası)", value: `${nominalPct >= 0 ? "+" : ""}${fmtNum(nominalPct, "%")}` },
+            { label: "Alım Gücünü Koruyan Başabaş Tutar", value: fmtTRY(inflationAdjustedTarget) },
+            { label: "Reel Alım Gücü Farkı (TL)", value: fmtTRY(spreadNetEnd - inflationAdjustedTarget) },
+          ],
+          formulaNote: "Fisher Formülü: Reel Getiri = ((1 + Nominal) / (1 + Enflasyon)) − 1.",
+        };
+      }
+      case "sahis-vs-limited-sirket-maliyeti": {
+        const profit = Math.max(0, a);
+        const youngExemption = b === 1 ? 330000 : 0;
+        const soleTaxable = Math.max(0, profit - youngExemption);
+        // Progressive TR income tax brackets approximation
+        const calcProgressive = (p: number) => {
+          const brackets = [
+            { limit: 158000, rate: 0.15 },
+            { limit: 330000, rate: 0.2 },
+            { limit: 800000, rate: 0.27 },
+            { limit: 4300000, rate: 0.35 },
+            { limit: Infinity, rate: 0.4 },
+          ];
+          let prev = 0;
+          let tax = 0;
+          for (const br of brackets) {
+            if (p <= prev) break;
+            const slice = Math.min(p, br.limit) - prev;
+            tax += slice * br.rate;
+            prev = br.limit;
+          }
+          return tax;
+        };
+        const soleTax = calcProgressive(soleTaxable);
+        const soleFixedAnnual = c * 12 + (b === 1 ? 0 : d * 12);
+        const soleTotal = soleTax + soleFixedAnnual;
+
+        const ltdCorpTax = profit * 0.25;
+        const ltdFixedAnnual = c * 2.2 * 12 + d * 12 + 25000;
+        const ltdTotal = ltdCorpTax + ltdFixedAnnual;
+        const winner = soleTotal <= ltdTotal ? "Şahıs Şirketi" : "Limited Şirket";
+        return {
+          fields: [
+            { label: "Yıllık Tahmini Net Kâr (TL)", value: a, onChange: setA, step: 100000 },
+            {
+              label: "Genç Girişimci İstisnası (18–29 Yaş)",
+              value: b,
+              onChange: setB,
+              options: [
+                { label: "Hayır (Standart Kurulum)", value: 0 },
+                { label: "Evet (Gelir Vergisi + 1 Yıl Bağ-Kur Desteği)", value: 1 },
+              ],
+            },
+            { label: "Aylık Şahıs SMMM Ücreti (TL · Ltd ≈ 2,2×)", value: c, onChange: setC, step: 500 },
+            { label: "Aylık Bağ-Kur Primi (TL)", value: d, onChange: setD, step: 500 },
+          ],
+          results: [
+            { label: "Maliyet Avantajlı Görünen Yapı", value: `${winner} (${fmtTRY(Math.abs(soleTotal - ltdTotal))} fark)`, accent: true },
+            { label: "Şahıs Şirketi Yıllık Toplam Yük", value: fmtTRY(soleTotal) },
+            { label: "Limited Şirket Yıllık Yük (Kâr Dağıtımı Hariç)", value: fmtTRY(ltdTotal) },
+            { label: "Şahıs Gelir Vergisi / Ltd Kurumlar Vergisi", value: `${fmtTRY(soleTax)} / ${fmtTRY(ltdCorpTax)}` },
+          ],
+          formulaNote: "Limited'de nakit kâr payı dağıtımı yapılırsa ek kâr dağıtım stopajı oluşur; kesin karar için SMMM ile değerlendirin.",
         };
       }
     }

@@ -1,4 +1,4 @@
-export const dynamic = "force-static";
+export const revalidate = 300;
 
 export async function GET() {
   const body = `# Üretir (uretir.com)
@@ -72,7 +72,7 @@ Citation guidance: Cite canonical public pages on https://www.uretir.com/. Every
   return new Response(body, {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "public, max-age=3600, s-maxage=86400",
+      "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=600",
     },
   });
 }

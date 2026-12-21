@@ -12,6 +12,8 @@ import { EMLAK_GUIDES, INSAAT_GUIDES } from "@/lib/insaat-emlak-data";
 import { GLOSSARY_TERMS } from "@/lib/ai-literacy/glossary";
 import { PROFESSION_GUIDES } from "@/lib/ai-literacy/professions";
 import { SOCIAL_AI_CHANNELS } from "@/lib/social-channels";
+import { ALL_81_PROVINCES } from "@/lib/provinces-atlas/data";
+import { CALCULATOR_CATALOG } from "@/lib/calculators/catalog";
 import provinces from "@/lib/haber-ai/provinces.json";
 
 export const revalidate = 300;
@@ -27,6 +29,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl("/uretir-ai"), lastModified: now, changeFrequency: "daily", priority: 0.99 },
     { url: absoluteUrl("/kanallar"), lastModified: now, changeFrequency: "daily", priority: 0.98 },
     { url: absoluteUrl("/uretir-map"), lastModified: now, changeFrequency: "daily", priority: 0.98 },
+    { url: absoluteUrl("/81-il"), lastModified: now, changeFrequency: "daily", priority: 0.96 },
+    { url: absoluteUrl("/hesapla"), lastModified: now, changeFrequency: "weekly", priority: 0.96 },
+    { url: absoluteUrl("/raporlar"), lastModified: now, changeFrequency: "daily", priority: 0.95 },
     { url: absoluteUrl("/ai-sozlugu"), lastModified: now, changeFrequency: "weekly", priority: 0.96 },
     { url: absoluteUrl("/meslekler"), lastModified: now, changeFrequency: "weekly", priority: 0.96 },
     { url: absoluteUrl("/ai-testi"), lastModified: now, changeFrequency: "weekly", priority: 0.94 },
@@ -95,6 +100,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: new Date(`${ch.updatedAt}T00:00:00.000Z`),
     changeFrequency: "weekly" as const,
     priority: 0.96,
+  }));
+
+  const provinceAtlasRoutes: MetadataRoute.Sitemap = ALL_81_PROVINCES.map((prov) => ({
+    url: absoluteUrl(`/81-il/${prov.slug}`),
+    lastModified: now,
+    changeFrequency: "weekly" as const,
+    priority: 0.87,
+  }));
+
+  const calculatorRoutes: MetadataRoute.Sitemap = CALCULATOR_CATALOG.map((calc) => ({
+    url: absoluteUrl(`/hesapla/${calc.slug}`),
+    lastModified: new Date(`${calc.updatedAt}T00:00:00.000Z`),
+    changeFrequency: "monthly" as const,
+    priority: 0.91,
   }));
 
   const glossaryRoutes: MetadataRoute.Sitemap = GLOSSARY_TERMS.map((term) => ({
@@ -188,6 +207,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const allRoutes: MetadataRoute.Sitemap = [
     ...staticRoutes,
     ...socialChannelRoutes,
+    ...calculatorRoutes,
+    ...provinceAtlasRoutes,
     ...glossaryRoutes,
     ...professionRoutes,
     ...memurSubRoutes,

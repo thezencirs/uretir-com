@@ -1,0 +1,36 @@
+name: "Üretir Haftalık Veri Gazeteciliği & 81 İl / Hesaplayıcı Önbellek Senkronizasyonu"
+
+on:
+  schedule:
+    # Her Pazartesi 04:00 UTC (07:00 TSİ)
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  weekly-data-journalism:
+    name: "Haftalık Canlı Veri Raporu & 81 İl / Hesaplayıcı Doğrulaması"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Weekly Data-Journalism Pulse
+        env:
+          SITE_URL: ${{ secrets.SITE_URL || 'https://www.uretir.com' }}
+        run: node scripts/generate-weekly-data-pulse.mjs
+
+      - name: Upload Weekly Data Report Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: uretir-weekly-report-${{ github.run_number }}
+          path: reports/weekly/latest-report.json
+          retention-days: 30

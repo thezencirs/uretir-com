@@ -5,6 +5,7 @@ export const siteNavigation = [
     description: "Canlı AI nabzı, 81 il gündemi, finans ve sporu takip edin.",
     items: [
       { label: "Canlı Trendler", href: "/trendler" },
+      { label: "Veri Raporları", href: "/raporlar" },
       { label: "HaberAI", href: "/haber-ai" },
       { label: "FinansAI", href: "/finans-ai" },
       { label: "SporAI", href: "/spor-ai" },
@@ -17,6 +18,8 @@ export const siteNavigation = [
     description: "Türkiye genelindeki üreticileri ve bağımsız girişimleri keşfedin.",
     items: [
       { label: "Üretir Map (81 İl)", href: "/uretir-map" },
+      { label: "81 İl Atlası", href: "/81-il" },
+      { label: "Hesaplama Robotları", href: "/hesapla" },
       { label: "Girişim Haritası", href: "/ekosistem/harita" },
       { label: "Marketplace", href: "/ekosistem/marketplace" },
       { label: "Ne Üretir?", href: "/ne-uretir" },

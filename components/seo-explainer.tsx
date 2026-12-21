@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ContextualAiStrip } from "@/components/ai-bridge/contextual-ai-strip";
 
 export type SeoExplainerKey =
   | "haber-ai"
@@ -353,6 +354,8 @@ export function SeoExplainer({ slug }: { slug: SeoExplainerKey }) {
         ))}
       </ul>
 
+      <ContextualAiStrip slug={slug} />
+
       <div className="mt-10 grid gap-6 border-t border-black/10 pt-8 dark:border-white/10 md:grid-cols-2">
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-muted">
@@ -389,7 +392,7 @@ export function SeoExplainer({ slug }: { slug: SeoExplainerKey }) {
             ))}
           </div>
           <div className="mt-6 rounded-xl border border-black/10 bg-black/[0.02] p-4 text-xs leading-relaxed text-muted dark:border-white/10 dark:bg-white/[0.02]">
-            <strong className="block text-[color:var(--foreground)]">
+            <strong className="block text-[var(--foreground)]">
               Otonom Yayın ve Doğal Sesli Motion-Graphic Video Akışı (09:00 · 12:00 · 15:00 · 20:00)
             </strong>
             <p className="mt-1">

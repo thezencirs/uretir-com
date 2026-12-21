@@ -56,6 +56,9 @@ Canonical site: https://www.uretir.com/
 
 ## Editoryal Arşiv & Ekosistem
 - https://www.uretir.com/uretir-map — Üretir Map: 81 İl Türkiye Girişim & Ürün Keşif Haritası (oylama, şehir liderlik tablosu, kategori filtresi ve girişim ekleme vitrini)
+- https://www.uretir.com/81-il — 81 İl Ne Üretir? Temiz URL'li Şehir Üretim & Gündem Atlası (/81-il/adana .. /81-il/duzce)
+- https://www.uretir.com/hesapla — 12 Ücretsiz Hesaplama Robotu (mevduat, kredi, TÜFE kira, tapu harcı, boya, seramik, parke, birim fiyat, kıdem, EV şarj, KDV, FOB/CIF)
+- https://www.uretir.com/raporlar — Haftalık Otomatik Canlı Veri Gazeteciliği Raporu
 - https://www.uretir.com/hakkimizda — Üretir Vizyon Manifestosu: AI ile insan arasındaki köprü
 - https://www.uretir.com/blog — Kaynaklı Üretim, Teknoloji ve AI Yazıları
 - https://www.uretir.com/ne-uretir — Türkiye'nin Üretici Şirketleri Rehberi

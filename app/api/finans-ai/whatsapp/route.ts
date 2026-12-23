@@ -30,7 +30,7 @@ export async function GET(request: NextRequest) {
 
   try {
     const snapshot = await getFinanceSnapshot();
-    const wanted = ["USD", "EUR", "GRAM", "XU100.IS", "BTC-USD", "BRENT"];
+    const wanted = ["USD", "EUR", "GRAM", "SILVER", "BTC", "ETH"];
     const selected = wanted
       .flatMap((id) => snapshot.items.filter((item) => item.id === id))
       .filter((item) => item.price !== null);
@@ -50,7 +50,7 @@ export async function GET(request: NextRequest) {
 
     const usd = selected.find((x) => x.id === "USD");
     const gram = selected.find((x) => x.id === "GRAM");
-    const bist = selected.find((x) => x.id === "XU100.IS");
+    const eur = selected.find((x) => x.id === "EUR");
 
     const hookMove =
       gram && gram.change !== null && Math.abs(gram.change) >= 0.4
@@ -71,13 +71,13 @@ export async function GET(request: NextRequest) {
       tool: "finans-ai",
       format: "png",
       title: `Dolar ${usd ? formatPrice(usd.price, usd.unit) : ""} · Gram Altın ${gram ? formatPrice(gram.price, gram.unit) : ""}`,
-      subtitle: "Döviz · Altın · BIST 100 · Bitcoin · Brent Petrol Canlı Piyasa Özeti",
+      subtitle: "TCMB Döviz · Gram Altın · Gümüş · Kripto Açık Veri Özeti",
       price: gram ? `Altın: ${formatPrice(gram.price, gram.unit)}` : "Canlı Piyasalar",
-      badge: "FİNANSAI · CANLI EKONOMİ EKRANI",
+      badge: "FİNANSAI · TCMB & AÇIK PİYASA",
       s1l: "Dolar / TL",
       s1v: usd ? formatPrice(usd.price, usd.unit) : "Canlı",
-      s2l: "BIST 100 Endeksi",
-      s2v: bist ? formatPrice(bist.price, bist.unit) : "Canlı",
+      s2l: "Euro / TL",
+      s2v: eur ? formatPrice(eur.price, eur.unit) : "Canlı",
     });
 
     return NextResponse.json(

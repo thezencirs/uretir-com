@@ -10,11 +10,6 @@ function text(v:unknown){return typeof v==="string"?v.trim():"";}
 function normalizeName(v:string){return v.toLocaleLowerCase("tr-TR").normalize("NFKD").replace(/[^a-z0-9çğıöşü]+/gi," ").replace(/\s+/g," ").trim();}
 function hash(v:string){return createHash("sha256").update(v).digest("hex");}
 function brandName(v:unknown){if(typeof v==="string")return v;if(v&&typeof v==="object")return text((v as Record<string,unknown>).name);return "";}
-function imageUrl(v:unknown,base:string){
-  const raw=typeof v==="string"?v:Array.isArray(v)?v.find(x=>typeof x==="string"):v&&typeof v==="object"?((v as Record<string,unknown>).url??(v as Record<string,unknown>).contentUrl):null;
-  if(typeof raw!=="string"||!raw.trim())return null;
-  try{const u=new URL(raw,base);return u.protocol==="https:"&&!u.username&&!u.password?u.toString():null;}catch{return null;}
-}
 
 function productNodes(html:string){
   return jsonLdObjects(html).filter(o=>{
@@ -36,13 +31,12 @@ export function parseProductPage(html:string,url:string,source:CommerceSource){
     const brand=brandName(node.brand),gtin=text(node.gtin13??node.gtin14??node.gtin12??node.gtin);
     const key=gtin?"gtin:"+gtin.replace(/\D/g,""):"name:"+hash(normalizeName((brand?brand+" ":"")+name)).slice(0,32);
     const availability:"IN_STOCK"|"OUT_OF_STOCK"|"UNKNOWN"=/outofstock|soldout/i.test(offer.availability)?"OUT_OF_STOCK":/instock|limitedavailability/i.test(offer.availability)?"IN_STOCK":"UNKNOWN";
-    return {productKey:key,productName:name,amount:offer.price,currency:/TRY|TRL/i.test(offer.currency)?"TRY":offer.currency||"TRY",availability,sourceUrl:url,imageUrl:imageUrl(node.image,url),sourceName:source.name,trustScore:source.trustScore};
+    return {productKey:key,productName:name,amount:offer.price,currency:/TRY|TRL/i.test(offer.currency)?"TRY":offer.currency||"TRY",availability,sourceUrl:url,imageUrl:null,sourceName:source.name,trustScore:source.trustScore};
   }
   const title=html.match(/<meta[^>]+(?:property|name)=["']og:title["'][^>]+content=["']([^"']+)/i)?.[1]?.trim();
   const amount=parseMoney(html.match(/<meta[^>]+(?:property|itemprop)=["'](?:product:price:amount|price)["'][^>]+content=["']([^"']+)/i)?.[1]);
-  const fallbackImage=imageUrl(html.match(/<meta[^>]+(?:property|name)=["']og:image["'][^>]+content=["']([^"']+)/i)?.[1],url);
   if(title&&amount){
-    return {productKey:"name:"+hash(normalizeName(title)).slice(0,32),productName:title,amount,currency:"TRY",availability:"UNKNOWN" as const,sourceUrl:url,imageUrl:fallbackImage,sourceName:source.name,trustScore:source.trustScore};
+    return {productKey:"name:"+hash(normalizeName(title)).slice(0,32),productName:title,amount,currency:"TRY",availability:"UNKNOWN" as const,sourceUrl:url,imageUrl:null,sourceName:source.name,trustScore:source.trustScore};
   }
   return null;
 }
@@ -106,6 +100,10 @@ async function collectSource(source:CommerceSource,pagesPerSource:number){
 }
 
 export async function collectTrustedCommercePrices(sourceBatch=4,pagesPerSource=4){
+  // Varsayılan sıfır-risk modu: izinsiz mağaza HTML taraması kapalıdır; yalnızca izinli Affiliate XML/API akışları çalışır.
+  if(process.env.INDIRIMAI_ENABLE_HTML_CRAWL!=="1"){
+    return {checkedAt:new Date().toISOString(),sources:[],stored:0,mode:"affiliate_only_safe_mode"};
+  }
   const slot=Math.floor(Date.now()/(6*3600_000)),offset=(slot*sourceBatch)%commerceSources.length;
   const selected=Array.from({length:Math.min(sourceBatch,commerceSources.length)},(_,i)=>commerceSources[(offset+i)%commerceSources.length]);
   const results=await Promise.all(selected.map(s=>collectSource(s,pagesPerSource).catch(()=>({source:s.id,discovered:0,stored:0,skipped:pagesPerSource}))));

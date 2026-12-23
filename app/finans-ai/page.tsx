@@ -4,33 +4,33 @@ import { ChannelToolNavigation } from "@/components/channel-tool-navigation";
 import { SeoExplainer } from "@/components/seo-explainer";
 import { SITE_URL } from "@/lib/seo";
 
-const ogImage = `${SITE_URL}/api/visual-card?tool=finans-ai&format=png&title=Canl%C4%B1+D%C3%B6viz%2C+Alt%C4%B1n%2C+BIST+100+ve+Emtia+Piyasa+Ekran%C4%B1`;
+const ogImage = `${SITE_URL}/api/visual-card?tool=finans-ai&format=png&title=Resm%C3%AE+TCMB+D%C3%B6viz%2C+Alt%C4%B1n%2C+G%C3%BCm%C3%BC%C5%9F+ve+Mevduat+Ekran%C4%B1`;
 
 export const metadata: Metadata = {
   alternates: { canonical: "/finans-ai" },
-  title: "FinansAI · Canlı Döviz, Gram Altın, BIST 100, Kripto ve Emtia Ekranı",
+  title: "FinansAI · Resmî TCMB Döviz, Gram Altın, Gümüş, Kripto ve Mevduat Hesaplayıcı",
   description:
-    "TCMB döviz kurları (Dolar, Euro), gram altın, Borsa İstanbul BIST 100, Bitcoin ve Brent petrol fiyatlarını birincil kaynak ve 1 aylık eğilim grafikleriyle takip edin.",
+    "TCMB resmî döviz kurları (Dolar, Euro, Sterlin), teorik gram altın/gümüş, açık kripto-emtia referansları ve 32 günlük mevduat getirisi hesaplayıcısı.",
   keywords: [
-    "canlı döviz kuru",
+    "TCMB canlı döviz kuru",
     "gram altın fiyatı",
-    "Borsa İstanbul BIST 100",
+    "gram gümüş fiyatı",
     "dolar euro TL",
-    "Bitcoin fiyatı",
-    "Brent petrol",
+    "32 günlük mevduat faizi hesaplama",
+    "Bitcoin USD referans",
     "FinansAI",
   ],
   openGraph: {
-    title: "FinansAI · Canlı Döviz, Altın, BIST 100 ve Piyasa Ekranı — Üretir",
-    description: "Borsa İstanbul, döviz, altın, kripto ve emtia fiyatlarını kaynak ve veri zamanıyla takip edin.",
+    title: "FinansAI · Resmî TCMB Döviz, Altın ve Mevduat Hesaplayıcı — Üretir",
+    description: "TCMB gösterge döviz kurları, kıymetli madenler ve mevduat karşılaştırma hesaplayıcısı.",
     url: `${SITE_URL}/finans-ai`,
     type: "website",
-    images: [{ url: ogImage, width: 1200, height: 675, alt: "FinansAI Canlı Piyasa Ekranı" }],
+    images: [{ url: ogImage, width: 1200, height: 675, alt: "FinansAI Piyasa ve Mevduat Ekranı" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "FinansAI · Canlı Döviz, Altın ve BIST 100 Ekranı",
-    description: "Dolar, Euro, Gram Altın, BIST 100 ve emtia verilerini canlı takip edin.",
+    title: "FinansAI · TCMB Döviz, Gram Altın ve Mevduat Ekranı",
+    description: "TCMB döviz kurları, gram altın, gümüş ve 32 günlük mevduat getirisi tek ekranda.",
     images: [ogImage],
   },
 };

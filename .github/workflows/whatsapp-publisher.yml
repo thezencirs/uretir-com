@@ -1,10 +1,8 @@
 name: WhatsApp six-channel publisher
 
 on:
-  schedule:
-    # Gün içi 7 kontrol penceresi (09:15–21:15 TSİ): GitHub cron gecikse bile yayın penceresi kaçmaz,
-    # kanal başına günlük limit ve aralık kurallarını bot kendi içinde uygular.
-    - cron: "15 6,8,10,12,14,16,18 * * *"
+  # Otomatik tarayıcı tabanlı WhatsApp cron'u Meta hesap kısıtlama riskini sıfırlamak için kapalıdır.
+  # Yalnızca yedek hat ile manuel tetikleme (workflow_dispatch) kullanılır.
   workflow_dispatch:
     inputs:
       force_publish:
@@ -103,7 +101,7 @@ jobs:
 
       - name: Encrypt updated session and delivery state
         id: encrypt-state
-        if: always()
+        if: success()
         shell: bash
         run: |
           set -euo pipefail
@@ -128,7 +126,7 @@ jobs:
           fi
 
       - name: Save encrypted WhatsApp session cache
-        if: always() && steps.encrypt-state.outputs.state_ready == '1'
+        if: success() && steps.encrypt-state.outputs.state_ready == '1'
         uses: actions/cache/save@v4
         with:
           path: whatsapp-bot/.autonomous-state.enc

@@ -1,11 +1,8 @@
 export type PropertySource={id:string;name:string;origin:string;kind:"MARKETPLACE"|"PUBLIC_NOTICE"|"PUBLIC_AUCTION";trustScore:number;requiresAgreement:boolean;detailPatterns:RegExp[];seedUrls:string[]};
+// Yalnızca kamuya açık resmî kamu ihale ve hazine taşınmaz portalları (sıfır telif / sıfır üçüncü parti ilan kazıma).
 export const propertySources:PropertySource[]=[
-{id:"emlakjet",name:"Emlakjet",origin:"https://www.emlakjet.com",kind:"MARKETPLACE",trustScore:94,requiresAgreement:true,detailPatterns:[/\/ilan\//i,/satilik-.*\d+\/?$/i,/kiralik-.*\d+\/?$/i],seedUrls:["https://www.emlakjet.com/satilik-konut","https://www.emlakjet.com/kiralik-konut"]},
-{id:"sahibinden",name:"sahibinden.com",origin:"https://www.sahibinden.com",kind:"MARKETPLACE",trustScore:95,requiresAgreement:true,detailPatterns:[/\/ilan\/emlak-/i],seedUrls:["https://www.sahibinden.com/satilik","https://www.sahibinden.com/kiralik"]},
-{id:"hepsiemlak",name:"Hepsiemlak",origin:"https://www.hepsiemlak.com",kind:"MARKETPLACE",trustScore:93,requiresAgreement:true,detailPatterns:[/\/ilan\//i,/satilik-.*\d+$/i,/kiralik-.*\d+$/i],seedUrls:["https://www.hepsiemlak.com/satilik","https://www.hepsiemlak.com/kiralik"]},
-{id:"zingat",name:"Zingat",origin:"https://www.zingat.com",kind:"MARKETPLACE",trustScore:90,requiresAgreement:true,detailPatterns:[/\/.*satilik.*\d+/i,/\/.*kiralik.*\d+/i,/\/ilan\//i],seedUrls:["https://www.zingat.com/satilik-konut","https://www.zingat.com/kiralik-konut"]},
 {id:"ilan-gov",name:"ilan.gov.tr",origin:"https://www.ilan.gov.tr",kind:"PUBLIC_NOTICE",trustScore:100,requiresAgreement:false,detailPatterns:[/\/ilan\/\d+\/emlak-/i],seedUrls:["https://medya.ilan.gov.tr/widgets/189ea3f0-b4dc-4026-bbe5-bbbe3d5f890a.html","https://www.ilan.gov.tr"]},
 {id:"uyap-esatis",name:"UYAP e-Satış",origin:"https://esatis.uyap.gov.tr",kind:"PUBLIC_AUCTION",trustScore:100,requiresAgreement:false,detailPatterns:[/\/pp\/index\.jsp\?[^#]*kayitId=/i,/kayitId=/i,/ihale/i,/tasinmaz/i,/taşınmaz/i,/dosya/i],seedUrls:["https://esatis.uyap.gov.tr/pp/index.jsp"]},
 {id:"milli-emlak",name:"Milli Emlak",origin:"https://www.milliemlak.gov.tr",kind:"PUBLIC_AUCTION",trustScore:100,requiresAgreement:false,detailPatterns:[/ihale/i,/tasinmaz/i,/taşınmaz/i,/sat/i],seedUrls:["https://www.milliemlak.gov.tr"]}
 ];
-export function enabledPropertySources(){const partner=process.env.EVAI_ENABLE_PARTNER_SOURCES==="1";return propertySources.filter(s=>!s.requiresAgreement||partner);}
+export function enabledPropertySources(){return propertySources.filter(s=>!s.requiresAgreement);}

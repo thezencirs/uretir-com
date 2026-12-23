@@ -63,7 +63,7 @@ export function MarketplaceHub({ data }: { data: MarketplaceDashboard }) {
   }, [data.listings, search, city, platform, max, onlyTrusted]);
 
   return (
-    <main className="market-shell section-wrap">
+    <div className="market-shell section-wrap">
       <header className="market-hero">
         <div>
           <span className="rule-label">
@@ -430,7 +430,7 @@ export function MarketplaceHub({ data }: { data: MarketplaceDashboard }) {
           yapmayın.
         </p>
       </aside>
-    </main>
+    </div>
   );
 }
 

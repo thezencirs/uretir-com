@@ -94,27 +94,29 @@ export async function getAutomotiveSnapshot(now = new Date()) {
     /* Fall back to curated official automotive dataset when DB is unavailable. */
   }
 
-  const seenPrices = new Set(latest.map((p) => `${p.brand}|${p.model}`));
-  for (const seed of CURATED_VEHICLE_PRICES) {
-    const key = `${seed.brand}|${seed.model}`;
-    if (!seenPrices.has(key)) {
-      latest.push({ ...seed, fetchedAt: checkedAt });
-      seenPrices.add(key);
+  const FALLBACK_REF_DATE = "2026-11-01T00:00:00.000Z";
+  if (latest.length === 0) {
+    for (const seed of CURATED_VEHICLE_PRICES) {
+      latest.push({
+        ...seed,
+        model: `${seed.model} (Temsili Referans)`,
+        fetchedAt: FALLBACK_REF_DATE,
+      });
     }
   }
   latest.sort((a, b) => a.brand.localeCompare(b.brand, "tr") || a.effectivePrice - b.effectivePrice);
 
-  for (const seed of CURATED_VEHICLE_CAMPAIGNS) {
-    const k = `${seed.brand}|${seed.title}`;
-    if (!dedupCampaigns.has(k)) {
+  if (dedupCampaigns.size === 0) {
+    for (const seed of CURATED_VEHICLE_CAMPAIGNS) {
+      const k = `${seed.brand}|${seed.title}`;
       dedupCampaigns.set(k, {
         brand: seed.brand,
-        title: seed.title,
-        summary: seed.summary,
-        validFrom: validFromDefault,
-        validUntil: validUntilDefault,
+        title: `${seed.title} (Temsili Örnek)`,
+        summary: `${seed.summary} Güncel kampanya koşullarını markanın resmî sayfasından doğrulayın.`,
+        validFrom: null,
+        validUntil: null,
         sourceUrl: seed.sourceUrl,
-        fetchedAt: checkedAt,
+        fetchedAt: FALLBACK_REF_DATE,
       });
     }
   }

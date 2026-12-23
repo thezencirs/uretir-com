@@ -108,7 +108,7 @@ export function discountExplorer(data: Awaited<ReturnType<typeof getPriceLowRepo
       imageUrl:visualUrl,
       rank:ranked?.rank,
       rankLabel:ranked?.label,
-      notice:provisional?"Henüz 30 günlük dip fiyat etiketi için yeterli geçmiş yok.":undefined,
+      notice:item.productKey.startsWith("seed:")?"Örnek karşılaştırma referansıdır; güncel stok ve fiyatı mağazanın resmî sayfasından doğrulayın.":provisional?"Henüz 30 günlük dip fiyat etiketi için yeterli geçmiş yok.":undefined,
       facts:[
         {label:"Gözlenen en düşük",value:formatToolPrice(item.windowLow,item.currency)},
         {label:"Gözlenen en yüksek",value:formatToolPrice(item.windowHigh,item.currency)},

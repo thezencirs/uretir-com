@@ -129,7 +129,7 @@ export function getSeparateCategoryPostPlans(): CategoryPostPlan[] {
       scheduledTime: "14:00 TSİ",
       plannedBy: "İçerik Fikri Ajanı + EvAI Ajanı",
       complianceStatus: "TELİFSİZ KAYNAK DOĞRULANDI",
-      visualStyle: "Tam Ekran Mimari Konut Fotoğrafı + Sahibinden / Emlakjet / Kamu İhale m² Kıyas Kartı",
+      visualStyle: "Tam Ekran Mimari Konut Görseli + Resmî Kamu İhale (ilan.gov.tr · Milli Emlak · UYAP) m² Kıyas Kartı",
       audioMode: "Yumuşak Akustik Gitar & Piyano (Yapay Ses Yok)",
       hookHeadline: "Bölge Metrekare Ortalamasının %18 Altında Kalan Konut ve Kamu İhale Kayıtları",
       whatsappCta: "Emsal altı konut ve ihale bildirimleri için EvAI WhatsApp kanalına katıl",
@@ -141,7 +141,7 @@ export function getSeparateCategoryPostPlans(): CategoryPostPlan[] {
       scheduledTime: "16:00 TSİ",
       plannedBy: "Instagram Viral Uzmanı + ArabaAI Ajanı",
       complianceStatus: "TELİFSİZ KAYNAK DOĞRULANDI",
-      visualStyle: "Tam Ekran Otomobil Stüdyo Fotoğrafı + Sıfır Liste vs Sahibinden/Arabam 2. El Kıyas Kartı",
+      visualStyle: "Tam Ekran Otomobil Stüdyo Görseli + Resmî Sıfır Liste ve Finansman Kampanya Kıyas Kartı",
       audioMode: "Derin Sinematik Bass & Akustik Ritim (Yapay Ses Yok)",
       hookHeadline: "Sıfır Liste Fiyatının Altında Listelenen 2. El ve Kampanyalı Araç Modelleri",
       whatsappCta: "Sıfır araç kampanyaları ve 2. el fırsatları için ArabaAI WhatsApp kanalına katıl",
@@ -227,7 +227,7 @@ export function getWhatsAppGrowthPlaybook(): WhatsAppGrowthPlaybook {
                 ? "Sabah açılış ve akşam kapanış döviz, altın, BIST özeti"
                 : t.slug === "araba-ai"
                   ? "Sıfır araç kampanya listesi ve emsal altı 2. el araç alarmı"
-                  : "Sahibinden, Emlakjet ve kamu ihale emsal altı konut alarmı",
+                  : "Resmî kamu ihale (ilan.gov.tr, Milli Emlak, UYAP) taşınmaz ve m² özeti",
     })),
   };
 }
@@ -512,54 +512,54 @@ export function getAgentFleetStatus(): {
     },
     {
       id: "ev-ai-crawler",
-      name: "EvAI Emlak & İlan Ajanı",
-      role: "Sahibinden, Emlakjet, Hepsiemlak, Letgo & Kamu İhale Konut Referans Ajanı",
+      name: "EvAI Kamu İhale & Taşınmaz Ajanı",
+      role: "ilan.gov.tr, Milli Emlak & UYAP e-Satış Kamu Taşınmaz Takip Ajanı",
       group: "data-crawler",
       targetCategorySlug: "ev-ai",
       status: "active",
       healthScore: 97,
-      cadence: "Saatlik taşınmaz referans ve ihale taraması",
+      cadence: "Saatlik resmî kamu taşınmaz ve ihale taraması",
       lastRunAt: nowIso,
       nextRunAt: nextHourIso,
       summary:
-        "Sahibinden, Emlakjet, Hepsiemlak, Letgo, TOKİ ve ilan.gov.tr üzerindeki konut/arsa verilerini telifsiz bölgesel m² referansı ve fotoğraf önizlemeleriyle /ev-ai vitrinine taşır.",
+        "Yalnızca kamuya açık resmî kaynaklardaki (ilan.gov.tr, Milli Emlak, UYAP e-Satış) taşınmaz ihale kayıtlarını robots.txt uyumuyla derler ve doğrudan resmî kaynak bağlantısıyla /ev-ai vitrinine taşır.",
       metrics: [
-        { label: "Kapsanan Platform", value: "Sahibinden · Emlakjet · Hepsiemlak · Letgo · Kamu" },
+        { label: "Kapsanan Kaynak", value: "ilan.gov.tr · Milli Emlak · UYAP e-Satış" },
         { label: "Değerleme Ölçütü", value: "Bölgesel m² Medyanı & EvAI Skoru" },
         { label: "Hedef Sayfa", value: "uretir.com/ev-ai" },
       ],
       rules: [
-        "İlanlar telifsiz piyasa referansı olarak fotoğraflı vitrinde gösterilir ve doğrudan kaynak platforma yönlendirilir.",
+        "Yalnızca kamuya açık resmî ihale portalları ve Üretir üye ilanları işlenir; tüm kayıtlar doğrudan özgün resmî bağlantısına yönlendirilir.",
       ],
       recentLogs: [
         {
           timestamp: nowIso,
-          action: "Çoklu platform konut referansları ve EvAI paylaşım paketi hazırlandı",
-          result: "Sahibinden, Emlakjet, Hepsiemlak, Letgo ve Kamu İhale vitrini aktif.",
+          action: "Resmî kamu ihale taşınmaz kayıtları ve EvAI özet paketi hazırlandı",
+          result: "ilan.gov.tr, Milli Emlak ve UYAP e-Satış vitrini aktif.",
           status: "ok",
         },
       ],
     },
     {
       id: "araba-ai-crawler",
-      name: "ArabaAI Otomotiv & İlan Ajanı",
-      role: "Sahibinden, Arabam.com, Letgo & Resmî Sıfır Araç Liste Ajanı",
+      name: "ArabaAI Resmî Otomotiv Liste Ajanı",
+      role: "Resmî Otomobil Marka Fiyat Listesi & Finansman Kampanya Ajanı",
       group: "data-crawler",
       targetCategorySlug: "araba-ai",
       status: "active",
       healthScore: 98,
-      cadence: "Saatlik sıfır liste ve 2. el piyasa makası taraması",
+      cadence: "Saatlik resmî sıfır araç fiyat listesi ve kampanya kontrolü",
       lastRunAt: nowIso,
       nextRunAt: nextHourIso,
       summary:
-        "BYD, Renault, Toyota, Volkswagen, Peugeot, Nissan resmî sıfır araç fiyat listeleriyle Sahibinden, Arabam.com ve Letgo 2. el piyasa referanslarını yan yana kıyaslar.",
+        "Otomobil markalarının kamuya açık resmî sıfır araç fiyat listelerini ve finansman kampanyalarını robots.txt kurallarına uyarak derler ve Üretir topluluk ilanlarıyla yan yana sunar.",
       metrics: [
-        { label: "Kapsanan Kaynak", value: "Sahibinden · Arabam.com · Letgo · Resmî Marka" },
-        { label: "Kıyaslama Modeli", value: "Sıfır Liste vs 2. El Piyasa Ortalaması" },
+        { label: "Kapsanan Kaynak", value: "Resmî Marka Fiyat Listeleri · Topluluk" },
+        { label: "Kıyaslama Modeli", value: "Resmî Liste vs Kampanya & Topluluk" },
         { label: "Hedef Sayfa", value: "uretir.com/araba-ai" },
       ],
       rules: [
-        "Her aracın 2. el piyasa referansı yanında markanın resmî sıfır liste/kampanya fiyatı gösterilir.",
+        "Her modelde markanın resmî fiyat listesi bağlantısı ve gözlem zamanı açıkça gösterilir.",
       ],
       recentLogs: [
         {

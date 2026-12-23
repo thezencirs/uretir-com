@@ -31,7 +31,7 @@ export default function PrivacyPage() {
           <p className="eyebrow">Kısa, şeffaf ve açık</p>
           <p className="mt-5 text-xs leading-5 text-muted">
             Son güncelleme
-            <br />21 Aralık 2026
+            <br />23 Aralık 2026
           </p>
         </div>
         <div className="grid gap-10 text-[16px] leading-8 text-muted">
@@ -114,6 +114,21 @@ export default function PrivacyPage() {
               motoru özetlerini işler; kart numarası, T.C. kimlik numarası veya banka şifresi istemez. Yapılandırıldığı
               ortamlarda anonimleştirilmiş soru metni yalnızca özetleme amacıyla yetkili dil modeli servislerine
               iletilebilir.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="font-display text-3xl text-[color:var(--foreground)]">Satış Ortaklığı (Affiliate) ve Hak İhlali Bildirimi</h2>
+            <p className="mt-4">
+              Üretir üzerindeki bazı dış mağaza bağlantıları satış ortaklığı (#işbirliği) parametresi içerebilir; bu yönlendirmeler
+              ürün fiyatını artırmaz. Telif, marka veya 5651 sayılı Kanun kapsamındaki <strong>Uyar-Kaldır</strong> taleplerinizi{" "}
+              <a
+                href="/kullanim-kosullari#uyar-kaldir"
+                className="text-[color:var(--foreground)] underline underline-offset-4"
+              >
+                Kullanım Koşulları &amp; Uyar-Kaldır
+              </a>{" "}
+              sayfamızdaki prosedürle iletebilirsiniz; geçerli başvurular 24–48 saat içinde sonuçlandırılır.
             </p>
           </section>
 

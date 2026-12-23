@@ -121,31 +121,21 @@ export async function vehicleReference(brand:string,model:string,year?:number){
  }
 }
 
-const CURATED_PROPERTY_FALLBACKS:Array<{
+// Yalnızca veritabanı tamamen erişilemez olduğunda kullanılacak resmî kamu portalı yönlendirmeleri (üçüncü parti özel ilan siteleri asla taklit edilmez).
+const OFFICIAL_PUBLIC_PROPERTY_FALLBACKS:Array<{
  key:string;title:string;city:string;district:string;rooms:string;grossM2:number;price:number;refPrice:number;sourceName:string;sourceUrl:string;isAuction:boolean;score:number;photoUrl:string;
 }>=[
- {key:"ev-sahibinden-istanbul-kadikoy-3plus1",title:"İstanbul Kadıköy Moda & Fenerbahçe Aksı · 3+1 125 m² Balkonlu Daire Piyasa Referansı",city:"İstanbul",district:"Kadıköy",rooms:"3+1",grossM2:125,price:8850000,refPrice:9650000,sourceName:"Sahibinden · Bölge Piyasa Referansı",sourceUrl:"https://www.sahibinden.com/satilik-daire/istanbul-kadikoy",isAuction:false,score:89,photoUrl:"https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=80"},
- {key:"ev-emlakjet-ankara-cankaya-3plus1",title:"Ankara Çankaya Çayyolu & Ümitköy · 3+1 145 m² Site İçi Konut Fiyat Gözlemi",city:"Ankara",district:"Çankaya",rooms:"3+1",grossM2:145,price:6290000,refPrice:6950000,sourceName:"Emlakjet · Bölgesel Endeks",sourceUrl:"https://www.emlakjet.com/satilik-konut/ankara-cankaya/",isAuction:false,score:87,photoUrl:"https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80"},
- {key:"ev-hepsiemlak-izmir-karsiyaka-3plus1",title:"İzmir Karşıyaka Mavişehir & Bostanlı · 3+1 135 m² Deniz Ulaşımlı Konut Referansı",city:"İzmir",district:"Karşıyaka",rooms:"3+1",grossM2:135,price:6390000,refPrice:6980000,sourceName:"Hepsiemlak · Bölge Referansı",sourceUrl:"https://www.hepsiemlak.com/izmir-karsiyaka-satilik",isAuction:false,score:86,photoUrl:"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80"},
- {key:"ev-letgo-bursa-nilufer-2plus1",title:"Bursa Nilüfer Özlüce & Görükle · 2+1 105 m² Yeni Nesil Rezidans / Daire Gözlemi",city:"Bursa",district:"Nilüfer",rooms:"2+1",grossM2:105,price:3850000,refPrice:4320000,sourceName:"Letgo · Emlak Vitrin Referansı",sourceUrl:"https://www.letgo.com",isAuction:false,score:84,photoUrl:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"},
- {key:"ev-sahibinden-antalya-konyaalti-2plus1",title:"Antalya Konyaaltı Hurma & Liman · 2+1 100 m² Havuzlu Site Konut Referansı",city:"Antalya",district:"Konyaaltı",rooms:"2+1",grossM2:100,price:5120000,refPrice:5650000,sourceName:"Sahibinden · Bölge Piyasa Referansı",sourceUrl:"https://www.sahibinden.com/satilik-daire/antalya-konyaalti",isAuction:false,score:85,photoUrl:"https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=900&q=80"},
- {key:"ev-emlakjet-kocaeli-kartepe-3plus1",title:"Kocaeli İzmit & Kartepe Aksı · 3+1 130 m² Bahçe Kullanımlı Daire Gözlemi",city:"Kocaeli",district:"İzmit",rooms:"3+1",grossM2:130,price:4190000,refPrice:4680000,sourceName:"Emlakjet · Bölgesel Endeks",sourceUrl:"https://www.emlakjet.com/satilik-konut/kocaeli/",isAuction:false,score:83,photoUrl:"https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=900&q=80"},
- {key:"ev-ankara-sincan-4plus1",title:"Ankara Sincan'da 4+1 165 m² Bağımsız Bölüm Kamu İhale Kaydı",city:"Ankara",district:"Sincan",rooms:"4+1",grossM2:165,price:2850000,refPrice:3450000,sourceName:"ilan.gov.tr · Kamu İhale",sourceUrl:"https://www.ilan.gov.tr/ilan/kategori/9/emlak-konut",isAuction:true,score:82,photoUrl:"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80"},
- {key:"ev-eskisehir-tepebasi-dubleks",title:"Eskişehir Tepebaşı'nda 184 m² 4+1 Dubleks Daire Kamu Satış Kaydı",city:"Eskişehir",district:"Tepebaşı",rooms:"4+1",grossM2:184,price:3420000,refPrice:4100000,sourceName:"ilan.gov.tr · Kamu İhale",sourceUrl:"https://www.ilan.gov.tr/ilan/kategori/9/emlak-konut",isAuction:true,score:80,photoUrl:"https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=900&q=80"},
- {key:"ev-toki-konya-selcuklu-3plus1",title:"Konya Selçuklu Yeni Yerleşim · 3+1 120 m² TOKİ / Emlak Konut Bölge Referansı",city:"Konya",district:"Selçuklu",rooms:"3+1",grossM2:120,price:3590000,refPrice:3990000,sourceName:"TOKİ & Emlak Konut Referansı",sourceUrl:"https://www.toki.gov.tr",isAuction:false,score:81,photoUrl:"https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=900&q=80"}
+ {key:"public-ilan-gov-konut",title:"Resmî Kamu İhale Konut & Arsa Portalı (Güncel İlanları Kaynakta İnceleyin)",city:"Ankara",district:"Çankaya",rooms:"Kamu İhale",grossM2:120,price:0,refPrice:0,sourceName:"ilan.gov.tr · Resmî İlan Portalı",sourceUrl:"https://www.ilan.gov.tr/ilan/kategori/9/emlak-konut",isAuction:true,score:80,photoUrl:"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80"},
+ {key:"public-uyap-esatis",title:"UYAP e-Satış Resmî Taşınmaz İhale Portalı (Doğrudan Resmî Kaynak)",city:"İstanbul",district:"Merkez",rooms:"Kamu İhale",grossM2:110,price:0,refPrice:0,sourceName:"UYAP e-Satış · Resmî Portal",sourceUrl:"https://esatis.uyap.gov.tr/pp/index.jsp",isAuction:true,score:80,photoUrl:"https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=900&q=80"},
+ {key:"public-milli-emlak",title:"Milli Emlak Hazine Taşınmaz Satış Duyuruları (Doğrudan Resmî Kaynak)",city:"İzmir",district:"Konak",rooms:"Arsa / Taşınmaz",grossM2:250,price:0,refPrice:0,sourceName:"Milli Emlak · Resmî Portal",sourceUrl:"https://www.milliemlak.gov.tr",isAuction:true,score:80,photoUrl:"https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=900&q=80"}
 ];
 
-const CURATED_VEHICLE_FALLBACKS:Array<{
+const OFFICIAL_VEHICLE_FALLBACKS:Array<{
  brand:string;model:string;listPrice:number;effectivePrice:number;city:string;district:string;sourceUrl:string;year:number;fuel:string;platformName?:string;photoUrl?:string;
 }>=[
- {brand:"BYD",model:"SEAL U DM-i 1.5L Design Plug-in Hybrid",listPrice:2190000,effectivePrice:2045000,city:"İstanbul",district:"Maslak",sourceUrl:"https://www.bydauto.com.tr/kampanyalar",year:2026,fuel:"Hibrit",platformName:"BYD Resmî Liste & Sahibinden Kıyas",photoUrl:"https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=900&q=80"},
- {brand:"Renault",model:"Megane Sedan Touch / Joy 1.3 TCe EDC 140 bg",listPrice:1645000,effectivePrice:1485000,city:"Bursa",district:"Nilüfer",sourceUrl:"https://www.sahibinden.com/renault-megane",year:2025,fuel:"Benzin",platformName:"Sahibinden · 2. El Piyasa Ortalaması",photoUrl:"https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80"},
- {brand:"Toyota",model:"Corolla 1.8 Hybrid Dream e-CVT",listPrice:1895000,effectivePrice:1720000,city:"Ankara",district:"Çankaya",sourceUrl:"https://www.arabam.com/ikinci-el/otomobil/toyota-corolla",year:2025,fuel:"Hibrit",platformName:"Arabam.com · 2. El & Sıfır Kıyas",photoUrl:"https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=900&q=80"},
- {brand:"Volkswagen",model:"Tiguan 1.5 eTSI 150 PS Life DSG",listPrice:2590000,effectivePrice:2390000,city:"İzmir",district:"Bornova",sourceUrl:"https://www.sahibinden.com/arazi-suv-pickup-volkswagen-tiguan",year:2025,fuel:"Hibrit",platformName:"Sahibinden · SUV Piyasa Referansı",photoUrl:"https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80"},
- {brand:"Renault",model:"Clio Evolution 1.0 TCe X-Tronic 90 hp",listPrice:1285000,effectivePrice:1145000,city:"Antalya",district:"Muratpaşa",sourceUrl:"https://www.letgo.com",year:2024,fuel:"Benzin",platformName:"Letgo · Şehir İçi Araç Vitrini",photoUrl:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80"},
- {brand:"Nissan",model:"Qashqai 1.3 DIG-T 158PS Mild Hybrid Designpack",listPrice:2080000,effectivePrice:1925000,city:"İstanbul",district:"Kadıköy",sourceUrl:"https://www.arabam.com/ikinci-el/arazi-suv-pick-up/nissan-qashqai",year:2025,fuel:"Hibrit",platformName:"Arabam.com · SUV Fiyat Endeksi",photoUrl:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80"},
- {brand:"Peugeot",model:"2008 Allure 1.2 PureTech 130hp EAT8",listPrice:1840000,effectivePrice:1675000,city:"Kocaeli",district:"İzmit",sourceUrl:"https://www.sahibinden.com/arazi-suv-pickup-peugeot-2008",year:2025,fuel:"Benzin",platformName:"Sahibinden · B-SUV Piyasa Gözlemi",photoUrl:"https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80"},
- {brand:"BYD",model:"SEAL 390 kW AWD Excellence %75",listPrice:4078000,effectivePrice:3772000,city:"Ankara",district:"Çankaya",sourceUrl:"https://www.bydauto.com.tr/kampanyalar",year:2026,fuel:"Elektrik",platformName:"BYD Resmî Türkiye Fiyat Listesi",photoUrl:"https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=900&q=80"}
+ {brand:"Togg",model:"T10X Resmî Fiyat Listesi (Temsili Referans — Resmî Kaynaktan Doğrulayın)",listPrice:1432600,effectivePrice:1432600,city:"İstanbul",district:"Maslak",sourceUrl:"https://www.togg.com.tr/price-list",year:2026,fuel:"Elektrik",platformName:"Togg Resmî Fiyat Listesi (Temsili)",photoUrl:"https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=900&q=80"},
+ {brand:"Renault",model:"Clio / Megane Resmî Fiyat Listesi (Temsili Referans — Resmî Kaynaktan Doğrulayın)",listPrice:1549000,effectivePrice:1549000,city:"Bursa",district:"Nilüfer",sourceUrl:"https://www.renault.com.tr/bireysel-fiyat-listesi.html",year:2026,fuel:"Benzin",platformName:"Renault Türkiye Resmî Liste (Temsili)",photoUrl:"https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80"},
+ {brand:"Toyota",model:"Corolla Hybrid Resmî Fiyat Listesi (Temsili Referans — Resmî Kaynaktan Doğrulayın)",listPrice:1765000,effectivePrice:1765000,city:"Ankara",district:"Çankaya",sourceUrl:"https://www.toyota.com.tr/fiyat-listesi",year:2026,fuel:"Hibrit",platformName:"Toyota Türkiye Resmî Liste (Temsili)",photoUrl:"https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=900&q=80"}
 ];
 
 const VEHICLE_HUB_CITIES:Array<{city:string;district:string}>=[
@@ -234,55 +224,54 @@ export async function marketplaceDashboard(kind:MarketplaceKind):Promise<Marketp
    } as MarketplaceListing;
   });
 
-  const existingIds=new Set(sourceListings.map(x=>x.title));
-  for(const fb of CURATED_PROPERTY_FALLBACKS){
-   if(existingIds.has(fb.title))continue;
-   const c=cityCenters[fb.city]||cityCenters["Ankara"];
-   const [lat,lng]=jitterCoords(c,fb.key);
-   const anomalyPct=Math.round(((fb.price/fb.refPrice)-1)*100);
-   const visualCard=buildVisualCardUrl("ev-ai",{
-    title:fb.title,
-    subtitle:`${fb.city} / ${fb.district} · ${fb.rooms} · ${fb.grossM2} m²`,
-    price:fb.price,
-    badge:fb.isAuction?"EVAI · KAMU / İHALE KAYDI":`EVAI SKORU ${fb.score}/100`,
-    s1l:"Konum & Alan",
-    s1v:`${fb.city} · ${fb.rooms} (${fb.grossM2} m²)`,
-    s2l:"Bölge Referansı",
-    s2v:`%${Math.abs(anomalyPct)} Avantajlı`
-   });
-   sourceListings.push({
-    id:"source:"+fb.key,
-    kind:"property",
-    title:fb.title,
-    description:`${fb.sourceName} · Telifsiz Piyasa Referansı · ${fb.rooms} (${fb.grossM2} m²)`,
-    price:fb.price,
-    currency:"TRY",
-    city:fb.city,
-    district:fb.district,
-    neighborhood:"",
-    latitude:lat,
-    longitude:lng,
-    locationPrecision:"approximate",
-    sellerRole:"agent",
-    sourceType:"source",
-    sourceName:fb.sourceName,
-    sourceUrl:fb.sourceUrl,
-    sellerName:null,
-    sellerHandle:null,
-    images:[fb.photoUrl,visualCard],
-    attributes:{rooms:fb.rooms,grossM2:fb.grossM2,propertyType:"RESIDENTIAL",listingType:"SALE",platform:fb.sourceName.split("·")[0].trim()},
-    updatedAt:now,
-    publishedAt:now,
-    expiresAt:null,
-    trustBadges:[
-     {label:fb.sourceName.split("·")[0].trim(),tone:"good",detail:"Telifsiz bölgesel piyasa referans kaydı."},
-     {label:`EvAI ${fb.score}/100`,tone:"good",detail:"Fiyat referans içinde"}
-    ],
-    priceReference:fb.refPrice,
-    priceAnomalyPct:anomalyPct,
-    reportCount:0,
-    detailUrl:null
-   });
+  // Canlı kamu ihale verisi varsa sabit yedek karıştırma; yalnızca tamamen boşsa resmî portal yönlendirmesi ekle.
+  if(sourceListings.length===0){
+   for(const fb of OFFICIAL_PUBLIC_PROPERTY_FALLBACKS){
+    const c=cityCenters[fb.city]||cityCenters["Ankara"];
+    const [lat,lng]=jitterCoords(c,fb.key);
+    const visualCard=buildVisualCardUrl("ev-ai",{
+     title:fb.title,
+     subtitle:`${fb.city} / ${fb.district} · ${fb.sourceName}`,
+     price:null,
+     badge:"EVAI · RESMÎ KAMU PORTALI",
+     s1l:"Kaynak",
+     s1v:fb.sourceName.split("·")[0].trim(),
+     s2l:"Durum",
+     s2v:"Resmî Kaynakta İncele"
+    });
+    sourceListings.push({
+     id:"source:"+fb.key,
+     kind:"property",
+     title:fb.title,
+     description:`${fb.sourceName} · Güncel ihale bedeli ve şartname için doğrudan resmî portalı inceleyin.`,
+     price:fb.price,
+     currency:"TRY",
+     city:fb.city,
+     district:fb.district,
+     neighborhood:"",
+     latitude:lat,
+     longitude:lng,
+     locationPrecision:"approximate",
+     sellerRole:"agent",
+     sourceType:"source",
+     sourceName:fb.sourceName,
+     sourceUrl:fb.sourceUrl,
+     sellerName:null,
+     sellerHandle:null,
+     images:[fb.photoUrl,visualCard],
+     attributes:{rooms:fb.rooms,grossM2:fb.grossM2,propertyType:"RESIDENTIAL",listingType:"AUCTION",platform:fb.sourceName.split("·")[0].trim()},
+     updatedAt:"2026-11-01T00:00:00.000Z",
+     publishedAt:"2026-11-01T00:00:00.000Z",
+     expiresAt:null,
+     trustBadges:[
+      {label:"Resmî Kamu Portalı",tone:"neutral",detail:"Doğrudan kamuya açık resmî ihale portalı bağlantısıdır."}
+     ],
+     priceReference:null,
+     priceAnomalyPct:null,
+     reportCount:0,
+     detailUrl:null
+    });
+   }
   }
 
   const listings=[...members,...sourceListings];
@@ -306,7 +295,7 @@ export async function marketplaceDashboard(kind:MarketplaceKind):Promise<Marketp
  }));
 
  const dynamicPrices=(auto?.prices&&auto.prices.length>0)
-  ? auto.prices.slice(0,12).map((p,idx)=>{
+  ? auto.prices.slice(0,18).map((p,idx)=>{
      const hub=VEHICLE_HUB_CITIES[idx%VEHICLE_HUB_CITIES.length];
      return {
       brand:p.brand,
@@ -318,13 +307,13 @@ export async function marketplaceDashboard(kind:MarketplaceKind):Promise<Marketp
       sourceUrl:p.sourceUrl,
       year:2026,
       fuel:"Resmî Liste",
-      platformName:`${p.brand} Resmî Kaynak`,
+      platformName:`${p.brand} Resmî Fiyat Listesi`,
       photoUrl:VEHICLE_FALLBACK_PHOTOS[idx%VEHICLE_FALLBACK_PHOTOS.length]
      };
     })
   : [];
 
- const rawPrices=[...CURATED_VEHICLE_FALLBACKS,...dynamicPrices];
+ const rawPrices=dynamicPrices.length>0?dynamicPrices:OFFICIAL_VEHICLE_FALLBACKS;
 
  const sourceVehicles:MarketplaceListing[]=rawPrices.slice(0,18).map((v,idx)=>{
   const c=cityCenters[v.city]||cityCenters["İstanbul"];
@@ -384,7 +373,7 @@ export async function marketplaceDashboard(kind:MarketplaceKind):Promise<Marketp
  });
 
  const allVehicleListings=[...enriched,...sourceVehicles];
- const refs=((auto?.prices&&auto.prices.length>0)?auto.prices.slice(0,180):CURATED_VEHICLE_FALLBACKS.map(v=>({brand:v.brand,model:v.model,effectivePrice:v.effectivePrice,campaignPrice:v.effectivePrice<v.listPrice?v.effectivePrice:null}))).map(p=>({
+ const refs=((auto?.prices&&auto.prices.length>0)?auto.prices.slice(0,180):OFFICIAL_VEHICLE_FALLBACKS.map(v=>({brand:v.brand,model:v.model,effectivePrice:v.effectivePrice,campaignPrice:v.effectivePrice<v.listPrice?v.effectivePrice:null}))).map(p=>({
   label:p.brand+" "+p.model,
   value:p.effectivePrice,
   detail:p.campaignPrice!==null?"Resmî kampanya fiyatı":"Resmî liste fiyatı"

@@ -709,7 +709,6 @@ async function prepareScenePhotoDataUri(scene) {
     path.resolve("public", "editorial", "robotics.png"),
     path.resolve("public", "editorial", "architecture.png"),
     path.resolve("public", "editorial", "startup-team.png"),
-    path.resolve("public", "images", "deals", "dyson-combi360.jpg"),
     path.resolve("reports", "social-media", "slot-09", "uretir-cover-09.jpg"),
     path.resolve("reports", "social-media", "slot-12", "uretir-cover-12.jpg"),
   ];

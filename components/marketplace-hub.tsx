@@ -13,21 +13,18 @@ const money = (n: number | null) =>
     : new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", maximumFractionDigits: 0 }).format(n);
 
 const PROPERTY_PLATFORMS = [
-  { id: "", label: "Tüm Platformlar" },
-  { id: "Sahibinden", label: "Sahibinden" },
-  { id: "Emlakjet", label: "Emlakjet" },
-  { id: "Hepsiemlak", label: "Hepsiemlak" },
-  { id: "Letgo", label: "Letgo" },
+  { id: "", label: "Tüm Kaynaklar" },
   { id: "ilan.gov.tr", label: "Kamu İhale (ilan.gov.tr)" },
-  { id: "TOKİ", label: "TOKİ & Emlak Konut" },
+  { id: "UYAP", label: "UYAP e-Satış" },
+  { id: "Milli Emlak", label: "Milli Emlak" },
+  { id: "Üretir", label: "Üretir Topluluk İlanları" },
 ];
 
 const VEHICLE_PLATFORMS = [
-  { id: "", label: "Tüm Platformlar" },
-  { id: "Sahibinden", label: "Sahibinden" },
-  { id: "Arabam.com", label: "Arabam.com" },
-  { id: "Letgo", label: "Letgo" },
+  { id: "", label: "Tüm Kaynaklar" },
   { id: "Resmî", label: "Resmî Marka Listesi" },
+  { id: "Kampanya", label: "Kampanyalı Modeller" },
+  { id: "Üretir", label: "Üretir Topluluk İlanları" },
 ];
 
 export function MarketplaceHub({ data }: { data: MarketplaceDashboard }) {
@@ -71,8 +68,8 @@ export function MarketplaceHub({ data }: { data: MarketplaceDashboard }) {
         <div>
           <span className="rule-label">
             {data.kind === "property"
-              ? "EVAI / ÇOKLU PLATFORM (SAHİBİNDEN · EMLAKJET · HEPSİEMLAK · LETGO · KAMU) HARİTALI VİTRİN"
-              : "ARABAAI / ÇOKLU PLATFORM (SAHİBİNDEN · ARABAM.COM · LETGO · RESMÎ MARKA) HARİTALI VİTRİN"}
+              ? "EVAI / RESMÎ KAMU İHALE (İLAN.GOV.TR · MİLLİ EMLAK · UYAP) & TOPLULUK HARİTALI VİTRİN"
+              : "ARABAAI / RESMÎ MARKA FİYAT LİSTELERİ & TOPLULUK HARİTALI VİTRİN"}
           </span>
           <h1>
             {data.kind === "property"
@@ -81,15 +78,15 @@ export function MarketplaceHub({ data }: { data: MarketplaceDashboard }) {
           </h1>
           <p>
             {data.kind === "property"
-              ? "Sahibinden, Emlakjet, Hepsiemlak, Letgo ve ilan.gov.tr kamu ihale piyasa referanslarını fotoğraflı önizleme kartları, yerel m² medyanı ve Türkiye haritası üzerinde tek ekranda karşılaştırın."
-              : "Sahibinden, Arabam.com ve Letgo ikinci el piyasa referanslarını markaların resmî sıfır araç liste/kampanya fiyatlarıyla fotoğraflı vitrin ve harita üzerinde yan yana kıyaslayın."}
+              ? "Kamuya açık resmî ihale taşınmaz ilanlarını (ilan.gov.tr, Milli Emlak, UYAP e-Satış) ve Üretir üye ilanlarını yerel m² medyanı ve Türkiye haritası üzerinde tek ekranda karşılaştırın."
+              : "Otomobil markalarının kamuya açık resmî sıfır araç fiyat listelerini, finansman kampanyalarını ve Üretir topluluk ilanlarını harita üzerinde yan yana kıyaslayın."}
           </p>
         </div>
         <div className="market-trust-promise">
-          <strong>Telifsiz Çoklu Platform Radarı · Komisyonsuz Karşılaştırma</strong>
+          <strong>Resmî Kaynaklı &amp; Komisyonsuz Karşılaştırma</strong>
           <p>
-            Üretir üzerinden satış komisyonu alınmaz; farklı ilan platformlarındaki piyasa referansları ve resmî kurum
-            verileri fotoğraf önizlemeleriyle şeffaf biçimde tek merkezde toplanır.
+            Üretir üzerinden satış komisyonu alınmaz; yalnızca kamuya açık resmî kaynaklar ve doğrulanmış Üretir
+            topluluk ilanları özgün kaynak bağlantısıyla tek merkezde sunulur.
           </p>
         </div>
       </header>
@@ -153,8 +150,8 @@ export function MarketplaceHub({ data }: { data: MarketplaceDashboard }) {
               onChange={(e) => setSearch(e.target.value)}
               placeholder={
                 data.kind === "property"
-                  ? "Sahibinden, Emlakjet, Letgo, ilçe, oda…"
-                  : "Sahibinden, Arabam, Letgo, marka, model…"
+                  ? "ilan.gov.tr, Milli Emlak, şehir, ilçe, oda…"
+                  : "Marka, model, şehir, yakıt…"
               }
             />
           </label>
@@ -206,7 +203,9 @@ export function MarketplaceHub({ data }: { data: MarketplaceDashboard }) {
                 Fotoğraflı İlan Önizleme Vitrini ({Math.min(visible.length, 9)} Seçili Vitrin Kaydı)
               </h2>
               <span style={{ fontSize: "0.8rem", color: "#64748b", fontWeight: 600 }}>
-                Sahibinden · Letgo · Emlakjet · Hepsiemlak · Arabam.com · Kamu İhale Telifsiz Referansları
+                {data.kind === "property"
+                  ? "ilan.gov.tr · Milli Emlak · UYAP e-Satış · Üretir Topluluk Kayıtları"
+                  : "Resmî Otomobil Marka Fiyat Listeleri · Üretir Topluluk İlanları"}
               </span>
             </div>
 

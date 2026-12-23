@@ -605,14 +605,20 @@ export function loadFreeClaudeSeeds(): QuickSeed[] {
 }
 
 export function buildCuratedCampaigns(now = new Date()): CampaignView[] {
-  const startDate = new Date(now.getTime() - 15 * 86_400_000).toISOString();
-  const endDate = new Date(now.getTime() + 45 * 86_400_000).toISOString();
-  const checkedAt = new Date(now.getTime() - 1_800_000).toISOString();
+  const startDate = new Date(now.getTime() - 7 * 86_400_000).toISOString();
+  const endDate = new Date(now.getTime() + 14 * 86_400_000).toISOString();
+  const checkedAt = "2026-11-15T00:00:00.000Z";
   const nextCheckAt = new Date(now.getTime() + 7 * 86_400_000).toISOString();
+
+  // Eski (21 günden yaşlı) yerel JSON tohumlarını sahte güncel tarihle yayına sokma.
+  const freshFileSeeds = loadFreeClaudeSeeds().filter(() => {
+    const updatedMs = Date.parse((bundledFreeClaudeData as { updatedAt?: string })?.updatedAt || "");
+    return Number.isFinite(updatedMs) && now.getTime() - updatedMs <= 21 * 86_400_000;
+  });
 
   const seenSlugs = new Set<string>();
   const combinedSeeds: QuickSeed[] = [];
-  for (const s of [...loadFreeClaudeSeeds(), ...SEEDS]) {
+  for (const s of [...freshFileSeeds, ...SEEDS]) {
     if (!seenSlugs.has(s.slug)) {
       seenSlugs.add(s.slug);
       combinedSeeds.push(s);
@@ -667,7 +673,7 @@ export function buildCuratedCampaigns(now = new Date()): CampaignView[] {
         checkedAt,
         nextCheckAt,
         checker: "curated:official-bank-verified",
-        summary: "Kampanya tarihleri, kart/ödeme kapsamı, tutar, ödül/taksit ve katılım koşulları resmi banka kaynağından doğrulandı.",
+        summary: "Temsili banka kampanya rehberidir; harcama ve katılım öncesinde güncel tarih ve koşulları ilgili bankanın resmî sayfasından doğrulayın.",
         fingerprint: seed.source.fingerprint,
       },
     };

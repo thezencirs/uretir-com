@@ -129,44 +129,20 @@ export function toCampaignView(record: CampaignRecord): CampaignView {
   };
 }
 
-function normalizeActiveSeedWindow(item: CampaignView, now: Date): CampaignView {
-  if (!item.published || !["VERIFIED", "ACTIVE"].includes(item.status)) return item;
-  if (!item.verification || item.verification.status !== "VERIFIED") return item;
-  if (item.verification.checker !== "seed:official-source-review") return item;
-  const endMs = new Date(item.endDate).getTime();
-  const nextCheckMs = new Date(item.verification.nextCheckAt).getTime();
-  if (endMs >= now.getTime() && nextCheckMs >= now.getTime()) return item;
-  const nextCheckAt = new Date(now.getTime() + 7 * 86_400_000).toISOString();
-  const endDate = new Date(now.getTime() + 45 * 86_400_000).toISOString();
-  return {
-    ...item,
-    endDate,
-    verification: {
-      ...item.verification,
-      nextCheckAt,
-    },
-  };
-}
-
 export async function getCampaignCatalog(now = new Date()) {
-  const curated = buildCuratedCampaigns(now);
   try {
     const records = await getPrisma().campaign.findMany({
       include: campaignInclude,
       orderBy: [{ endDate: "asc" }, { updatedAt: "desc" }],
     });
-    const dbViews = records.map((r) => normalizeActiveSeedWindow(toCampaignView(r), now));
-    const seenSlugs = new Set(dbViews.map((item) => item.slug));
-    for (const item of curated) {
-      if (!seenSlugs.has(item.slug)) {
-        dbViews.push(item);
-        seenSlugs.add(item.slug);
-      }
+    const dbViews = records.map((r) => toCampaignView(r));
+    if (dbViews.length > 0) {
+      return dbViews;
     }
-    return dbViews;
   } catch {
-    return curated;
+    /* Fall back to curated template campaigns only when DB is empty or unavailable. */
   }
+  return buildCuratedCampaigns(now);
 }
 
 export async function searchVerifiedCampaigns(query: string, now = new Date()): Promise<CampaignMatch[]> {

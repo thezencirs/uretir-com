@@ -87,7 +87,9 @@ function buildSingleDealCard(entry: CatalogPriceDeal) {
 export async function GET() {
   try {
     const report = await withReadRetry(() => getPriceLowReport());
-    const deals = rankAllPriceDeals(report, 12);
+    const deals = rankAllPriceDeals(report, 12).filter(
+      (entry) => !entry.item.productKey.startsWith("seed:"),
+    );
     if (!deals.length) {
       return NextResponse.json({
         channel_url: whatsappChannel,

@@ -63,19 +63,6 @@ const CURATED_INDIRIM_SEEDS:Array<{
   observedDays:number;coverageDays:number;provisional?:boolean;
 }>=[
   {
-    productKey:"telegram:dyson-360-combi-hepa-karbon-filtre-2al1ode",
-    productName:"Dyson 360° Combi HEPA+K-Karbon Hava Temizleyici Filtre (COMBI360 Kuponuyla 2 Al 1 Öde · Adet Fiyatı)",
-    merchantName:"Dyson Türkiye Resmî Mağaza",
-    sourceUrl:"https://www.dyson.com.tr",
-    currentPrice:1949.5,
-    windowDays:360,
-    windowLow:1949.5,
-    windowHigh:3899,
-    median:3899,
-    observedDays:64,
-    coverageDays:360
-  },
-  {
     productKey:"seed:apple-macbook-air-m3-13",
     productName:"Apple MacBook Air 13 inç M3 Çip 16GB RAM 256GB SSD",
     merchantName:"Amazon Türkiye",
@@ -300,6 +287,8 @@ const CURATED_INDIRIM_SEEDS:Array<{
   }
 ];
 
+const SAMPLE_REFERENCE_DATE = "2026-11-15T00:00:00.000Z";
+
 function buildFallbackReport(now=new Date()):PriceLowReport{
   const checkedAt=now.toISOString();
   const lows:Record<string,PriceLowItem[]>={"30":[], "90":[], "360":[]};
@@ -309,7 +298,7 @@ function buildFallbackReport(now=new Date()):PriceLowReport{
     const item:PriceLowItem={
       productKey:seed.productKey,
       productName:seed.productName,
-      merchantName:seed.merchantName,
+      merchantName:`${seed.merchantName} · Temsili Referans`,
       sourceUrl:seed.sourceUrl,
       imageUrl:seed.imageUrl||buildIndirimVisualUrl({productName:seed.productName,merchantName:seed.merchantName,currentPrice:seed.currentPrice,currency:"TRY",dropFromHighPct,windowDays:seed.windowDays}),
       currentPrice:seed.currentPrice,
@@ -319,30 +308,19 @@ function buildFallbackReport(now=new Date()):PriceLowReport{
       windowHigh:seed.windowHigh,
       median:seed.median,
       dropFromHighPct,
-      observedDays:seed.observedDays,
-      coverageDays:seed.coverageDays,
-      fetchedAt:checkedAt
+      observedDays:0,
+      coverageDays:0,
+      fetchedAt:SAMPLE_REFERENCE_DATE
     };
-    if(seed.provisional){
-      provisional.push({...item,eligibleWindowDays:seed.coverageDays});
-    }else{
-      lows[String(seed.windowDays)].push(item);
-      if(seed.windowDays===360){
-        lows["90"].push({...item,windowDays:90});
-        lows["30"].push({...item,windowDays:30});
-      }else if(seed.windowDays===90){
-        lows["30"].push({...item,windowDays:30});
-      }
-    }
+    provisional.push({...item,eligibleWindowDays:0});
   }
-  for(const key of Object.keys(lows))lows[key].sort((a,b)=>b.dropFromHighPct-a.dropFromHighPct||a.currentPrice-b.currentPrice);
-  provisional.sort((a,b)=>b.coverageDays-a.coverageDays||b.dropFromHighPct-a.dropFromHighPct||a.currentPrice-b.currentPrice);
+  provisional.sort((a,b)=>b.dropFromHighPct-a.dropFromHighPct||a.currentPrice-b.currentPrice);
   return {
     checkedAt,
     lows,
     provisional,
-    observationCount:CURATED_INDIRIM_SEEDS.reduce((acc,s)=>acc+s.observedDays,0),
-    productCount:CURATED_INDIRIM_SEEDS.length
+    observationCount:0,
+    productCount:0
   };
 }
 
@@ -423,31 +401,16 @@ export async function getPriceLowReport(now=new Date()):Promise<PriceLowReport>{
       if(windowDays===30&&!eligible&&currentPrice<=low*1.001)provisional.push({...item,eligibleWindowDays:coverageDays});
     }
   }
-  const fallback=buildFallbackReport(now);
-  for(const k of ["30","90","360"] as const){
-    const existingKeys=new Set(lows[k].map(x=>x.productKey));
-    for(const item of fallback.lows[k]){
-      if(item.productKey.startsWith("telegram:") || lows[k].length<18){
-        if(!existingKeys.has(item.productKey)){
-          lows[k].push(item);
-          existingKeys.add(item.productKey);
-        }
-      }
-    }
+  if(rows.length===0){
+    return buildFallbackReport(now);
   }
-  if(provisional.length<4){
-    const existingProv=new Set(provisional.map(x=>x.productKey));
-    for(const item of fallback.provisional){
-      if(!existingProv.has(item.productKey))provisional.push(item);
-    }
-  }
-  for(const key of Object.keys(lows))lows[key].sort((a,b)=>Number(b.productKey.startsWith("telegram:"))-Number(a.productKey.startsWith("telegram:"))||b.dropFromHighPct-a.dropFromHighPct||a.currentPrice-b.currentPrice);
+  for(const key of Object.keys(lows))lows[key].sort((a,b)=>b.dropFromHighPct-a.dropFromHighPct||a.currentPrice-b.currentPrice);
   provisional.sort((a,b)=>b.coverageDays-a.coverageDays||b.dropFromHighPct-a.dropFromHighPct||a.currentPrice-b.currentPrice);
   return {
     checkedAt:now.toISOString(),
     lows,
     provisional:provisional.slice(0,20),
-    observationCount:Math.max(rows.length,CURATED_INDIRIM_SEEDS.reduce((acc,s)=>acc+s.observedDays,0)),
-    productCount:Math.max(groups.size,CURATED_INDIRIM_SEEDS.length)
+    observationCount:rows.length,
+    productCount:groups.size
   };
 }

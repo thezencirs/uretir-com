@@ -9,6 +9,7 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { JsonLd } from "@/components/json-ld";
 import { LiveLanguageProvider } from "@/components/live-language-provider";
+import { CookieNotice } from "@/components/cookie-notice";
 import { GoogleAnalytics, GoogleMonetization } from "@/components/google-monetization";
 import { absoluteUrl, DEFAULT_DESCRIPTION, DEFAULT_TITLE, SITE_NAME, SITE_URL } from "@/lib/seo";
 
@@ -184,6 +185,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             {children}
           </main>
           <Footer />
+          <CookieNotice />
         </LiveLanguageProvider>
       </body>
     </html>

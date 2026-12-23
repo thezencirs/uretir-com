@@ -41,6 +41,13 @@ export default async function Page() {
   return (
     <>
       <ChannelToolNavigation active="indirim-ai" />
+      <div className="section-wrap pt-4">
+        <p className="rounded-xl border border-black/10 bg-black/[0.02] px-4 py-2.5 text-xs leading-5 text-muted dark:border-white/10 dark:bg-white/[0.03]">
+          <strong>Şeffaflık Notu (#işbirliği):</strong> İndirimAI fiyatları kamuya açık gözlemler veya temsili referanslardan derlenir;
+          nihai fiyat ve stok bilgisini ilgili mağazanın resmî sayfasından doğrulayın. Dış mağaza bağlantıları kullanıcıya ek maliyet
+          yansıtmadan satış ortaklığı geliri içerebilir.
+        </p>
+      </div>
       <CompareCost />
       <IndirimDealCalculator />
       <ToolExplorer slug="indirim-ai" data={data} />

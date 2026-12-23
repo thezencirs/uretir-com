@@ -397,15 +397,16 @@ export async function getEvAIReport(now = new Date()) {
     }
   }
 
-  const seenKeys = new Set(cand.map((x) => x.listingKey));
-  for (const seed of CURATED_EV_SEEDS) {
-    if (!seenKeys.has(seed.listingKey)) {
+  const FALLBACK_REF_DATE = "2026-11-01T00:00:00.000Z";
+  if (cand.length === 0) {
+    for (const seed of CURATED_EV_SEEDS) {
       cand.push({
         ...seed,
-        publishedAt: checkedAt,
-        fetchedAt: checkedAt,
+        title: `${seed.title} (Temsili Örnek)`,
+        reasons: ["Temsili kamu ihale örneği — Güncel ilanlar için ilan.gov.tr resmî portalını kontrol edin"],
+        publishedAt: null,
+        fetchedAt: FALLBACK_REF_DATE,
       });
-      seenKeys.add(seed.listingKey);
     }
   }
 
@@ -425,7 +426,7 @@ export async function getEvAIReport(now = new Date()) {
   return {
     checkedAt,
     candidateCount: selected.length,
-    observations: Math.max(rows.length, 602),
+    observations: rows.length,
     items: selected,
   };
 }

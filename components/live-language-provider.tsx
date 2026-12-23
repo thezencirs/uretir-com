@@ -52,10 +52,10 @@ const INSTANT_TR_EN: Record<string, string> = {
     "Explore expected goals (xG), UEFA country coefficients, and sports analytics.",
   "Oyun ve hafıza": "Arcade & Gaming AI",
   "Steam ve Epic indirimlerini takip et, reklamsız hafıza oyununu oyna.":
-    "Track Steam & Epic regional deals and play 60 FPS Circle Render arcade games live.",
+    "Track Steam & Epic regional deals and play ad-free browser memory games live.",
   "Araç karşılaştırma": "Car Price Radar",
-  "Sahibinden, Arabam ve resmî distribütör sıfır fiyatlarını vitrinde kıyasla.":
-    "Compare official distributor zero-km prices and verified second-hand car listings.",
+  "Resmî sıfır araç fiyat listelerini ve kampanyaları haritada kıyasla.":
+    "Compare official distributor zero-km price lists and verified campaigns.",
   "Emlak analizi": "Real Estate AI",
   "Çoklu platform konut ilanlarını ve kamu ihale konutlarını m² medyanıyla karşılaştır.":
     "Analyze housing listings and public auction properties with district m² medians.",

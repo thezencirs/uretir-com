@@ -25,7 +25,7 @@ export default function TermsPage() {
           <h1 className="mt-3 font-display text-4xl font-bold tracking-tight md:text-5xl">
             Kullanım Koşulları, Yasal Uyarı ve Künye
           </h1>
-          <p className="mt-3 text-sm text-muted">Son güncelleme: 21 Aralık 2026 · Yürürlük alanı: www.uretir.com</p>
+          <p className="mt-3 text-sm text-muted">Son güncelleme: 23 Aralık 2026 · Yürürlük alanı: www.uretir.com</p>
         </header>
 
         <section className="space-y-3">
@@ -98,7 +98,7 @@ export default function TermsPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="font-display text-2xl font-bold">4. Reklam, Google AdSense ve Çerez (Cookie) Kullanımı</h2>
+          <h2 className="font-display text-2xl font-bold">4. Reklam, Google AdSense, Satış Ortaklığı (#işbirliği) ve Çerezler</h2>
           <p className="text-sm leading-relaxed text-muted">
             Üretir, platformun ücretsiz sürdürülebilirliğini sağlamak amacıyla Google AdSense ve doğrudan kurumsal sponsorluklar aracılığıyla
             reklam gösterebilir. Google ve üçüncü taraf reklam sağlayıcıları, kullanıcıların bu siteye ve internetteki diğer sitelere yaptığı
@@ -108,13 +108,36 @@ export default function TermsPage() {
             </Link>{" "}
             sayfamızda açıklandığı üzere Google Reklam Ayarları üzerinden kişiselleştirilmiş reklamcılığı diledikleri zaman devre dışı bırakabilir.
           </p>
+          <p className="text-sm leading-relaxed text-muted">
+            <strong>6502 Sayılı Kanun ve Ticari Reklam Yönetmeliği Uyarınca Satış Ortaklığı (Affiliate / #işbirliği) Beyanı:</strong>{" "}
+            İndirimAI ve rehber sayfalarındaki dış mağaza bağlantılarının (<code className="text-xs">/go/...</code>) bir bölümü satış ortaklığı
+            (affiliate) bağlantısı içerebilir. Bu bağlantılar üzerinden yapılan alışverişlerden kullanıcıya <strong>hiçbir ek maliyet
+            yansımadan</strong> Üretir&apos;e komisyon sağlanabilir. Fiyat ve ürün karşılaştırmaları editoryal bağımsızlıkla sunulur;
+            nihai fiyat, stok ve satış sözleşmesi ilgili mağazanın sorumluluğundadır.
+          </p>
         </section>
 
-        <section className="space-y-3">
-          <h2 className="font-display text-2xl font-bold">5. Fikri Mülkiyet ve Kaynak Gösterimi</h2>
+        <section id="uyar-kaldir" className="scroll-mt-24 space-y-3">
+          <h2 className="font-display text-2xl font-bold">5. Fikri Mülkiyet, Özgün Editöryal Sentez ve 5651 / FSEK &ldquo;Uyar-Kaldır&rdquo;</h2>
+          <p className="text-sm leading-relaxed text-muted">
+            Üretir&apos;deki rehberler, hesaplayıcılar, veri raporları ve yapay zekâ okuryazarlığı içerikleri kamuya açık resmî kurum
+            verileri, akademik araştırmalar ve kamuya açık sektör gündemlerinden derlenen <strong>%100 özgün Türkçe sentez</strong>{" "}
+            olarak üretilir; üçüncü parti haber metinleri veya telifli görseller kopyalanmaz, haber indekslerinde yalnızca başlık ve
+            doğrudan özgün kaynak bağlantısı sunulur.
+          </p>
           <p className="text-sm leading-relaxed text-muted">
             Platformda yer alan banka, mağaza ve otomobil markaları ilgili hak sahiplerinin tescilli markalarıdır; Üretir üzerinde yalnızca
             tüketici karşılaştırması ve haber/bilgi verme hakkı kapsamında kaynak gösterilerek referans verilir.
+          </p>
+          <p className="text-sm leading-relaxed text-muted">
+            <strong>5651 Sayılı İnternet Kanunu ve 5846 Sayılı FSEK &ldquo;Uyar-Kaldır&rdquo; Prosedürü:</strong> Sitemizde yer alan herhangi bir
+            bağlantının, görselin, metnin veya marka referansının telif, marka veya kişilik hakkınızı ihlal ettiğini düşünüyorsanız;
+            ilgili sayfa URL&apos;si ve hak sahipliği açıklamasıyla birlikte{" "}
+            <a href="mailto:merhaba@uretir.com" className="font-semibold underline">
+              merhaba@uretir.com
+            </a>{" "}
+            adresine bildirmeniz hâlinde talebiniz <strong>en geç 24–48 saat</strong> içinde incelenir ve ihlal tespit edilen içerik
+            derhal kaldırılır veya düzeltilir.
           </p>
         </section>
 

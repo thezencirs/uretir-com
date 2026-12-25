@@ -38,16 +38,18 @@ const howToSchema = {
 
 export default function AjanKurulumRehberiPage() {
   return (
-    <div className="page-reveal">
+    <div className="page-reveal overflow-x-clip">
       <JsonLd data={howToSchema} />
-      <div className="section-wrap py-10 md:py-14">
-        <Breadcrumbs
-          items={[
-            { label: "UretirAI", href: "/uretir-ai" },
-            { label: "2 Ajan + 29 Skill Kurulum Rehberi" },
-          ]}
-        />
-        <div className="mt-8">
+      <div className="section-wrap min-w-0 py-8 md:py-14">
+        <div className="max-w-full overflow-hidden">
+          <Breadcrumbs
+            items={[
+              { label: "UretirAI", href: "/uretir-ai" },
+              { label: "2 Ajan + 29 Skill Kurulum Rehberi" },
+            ]}
+          />
+        </div>
+        <div className="mt-6 min-w-0 md:mt-8">
           <AjanGuideClient />
         </div>
       </div>

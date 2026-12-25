@@ -247,26 +247,26 @@ export function AjanGuideClient() {
   const activePrompt = PROMPTS[promptTab];
 
   return (
-    <div className="space-y-12 md:space-y-16">
+    <div className="min-w-0 max-w-full space-y-12 overflow-x-clip md:space-y-16">
       {/* HERO & 1-CLICK PDF DOWNLOAD */}
-      <section className="grid gap-8 border-b hairline pb-12 lg:grid-cols-[1.22fr_0.78fr] lg:items-end">
-        <div>
-          <div className="inline-flex flex-wrap items-center gap-2 rounded-full border hairline bg-surface px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em]">
-            <span className="h-2 w-2 rounded-full bg-[#7d9f31]" />
+      <section className="grid min-w-0 gap-8 border-b hairline pb-12 lg:grid-cols-[1.22fr_0.78fr] lg:items-end">
+        <div className="min-w-0">
+          <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border hairline bg-surface px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em]">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-[#7d9f31]" />
             <span>@thezencirsai · GELECEK AI 101 · DERS 02</span>
           </div>
-          <h1 className="font-display mt-5 text-4xl leading-[1.04] tracking-tight sm:text-5xl lg:text-6xl">
+          <h1 className="font-display mt-5 break-words text-3xl leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
             Ajan Ordusu Kurma: <span className="underline decoration-[#c8f560] decoration-4 underline-offset-4">2 Gerçek Ajan</span> + 29 Ücretsiz Skill
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
             Videoda gördüğün sıfır liralık sistemin tamamı burada. Tek tıkla 5 sayfalık Türkçe PDF rehberini indir, doğrulanmış açık kaynak GitHub repolarını kur ve kopyala-yapıştır promptlarla kendi iki ajanını 10 dakikada ayağa kaldır.
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3">
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <a
               href={PDF_URL}
               download="THEZENCIRSAI_2_Ajan_29_Skill_Kurulum_Rehberi.pdf"
-              className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-xl bg-[#c8f560] px-6 py-3.5 text-sm font-extrabold text-[#12190c] shadow-sm transition hover:brightness-95 active:scale-[0.99]"
+              className="inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-xl bg-[#c8f560] px-5 py-3.5 text-center text-sm font-extrabold text-[#12190c] shadow-sm transition hover:brightness-95 active:scale-[0.99] sm:w-auto sm:px-6"
             >
               <Download className="h-4 w-4 shrink-0" />
               <span>5 Adımlı Türkçe PDF Rehberini İndir (Ücretsiz)</span>
@@ -275,7 +275,7 @@ export function AjanGuideClient() {
               href={PDF_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl border hairline bg-surface px-5 py-3.5 text-sm font-bold transition hover:bg-[var(--surface-strong)]"
+              className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl border hairline bg-surface px-5 py-3.5 text-center text-sm font-bold transition hover:bg-[var(--surface-strong)] sm:w-auto"
             >
               <FileText className="h-4 w-4 shrink-0" />
               <span>PDF&apos;i Tarayıcıda Aç</span>
@@ -297,7 +297,7 @@ export function AjanGuideClient() {
         </div>
 
         {/* TWO FOCUSED AGENTS SUMMARY CARD */}
-        <div className="rounded-2xl border hairline bg-[#0d1118] p-5 text-[#f4f4f0] shadow-lg sm:p-6">
+        <div className="min-w-0 rounded-2xl border hairline bg-[#0d1118] p-5 text-[#f4f4f0] shadow-lg sm:p-6">
           <div className="flex items-center justify-between border-b border-white/10 pb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400">
             <span>2 ODAKLANMIŞ AJAN MİMARİSİ</span>
             <span className="rounded-full bg-[#c8f560]/15 px-2.5 py-0.5 text-[#c8f560]">0 TL YEREL</span>
@@ -335,14 +335,14 @@ export function AjanGuideClient() {
           </p>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid min-w-0 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {REPOS.map((item) => (
             <a
               key={item.repo}
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-col justify-between rounded-2xl border hairline bg-surface p-5 transition hover:-translate-y-0.5 hover:border-[#7d9f31]/60 hover:shadow-md"
+              className="group flex min-w-0 flex-col justify-between rounded-2xl border hairline bg-surface p-5 transition hover:-translate-y-0.5 hover:border-[#7d9f31]/60 hover:shadow-md"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -416,15 +416,15 @@ export function AjanGuideClient() {
             </ol>
           </div>
         ) : (
-          <div className="overflow-hidden rounded-2xl border hairline bg-[#0d1118] text-zinc-100">
+          <div className="min-w-0 max-w-full overflow-hidden rounded-2xl border hairline bg-[#0d1118] text-zinc-100">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-3 sm:px-5">
-              <div className="flex items-center gap-2 text-xs font-bold text-zinc-300">
-                <Terminal className="h-4 w-4 text-[#c8f560]" />
-                <span>{INSTALL_SNIPPETS[osTab].label}</span>
+              <div className="flex min-w-0 items-center gap-2 text-xs font-bold text-zinc-300">
+                <Terminal className="h-4 w-4 shrink-0 text-[#c8f560]" />
+                <span className="break-words">{INSTALL_SNIPPETS[osTab].label}</span>
               </div>
               <CopyButton text={INSTALL_SNIPPETS[osTab].cmd} label="Komutu Kopyala" />
             </div>
-            <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-[#e4e4e7] sm:p-5 sm:text-[13px]">
+            <pre className="max-w-full overflow-x-auto p-4 font-mono text-xs leading-relaxed text-[#e4e4e7] sm:p-5 sm:text-[13px]">
               <code>{INSTALL_SNIPPETS[osTab].cmd}</code>
             </pre>
             <div className="border-t border-white/10 bg-white/[0.03] px-4 py-3 text-xs leading-relaxed text-zinc-400 sm:px-5">
@@ -490,34 +490,34 @@ export function AjanGuideClient() {
           </p>
         </div>
 
-        <div className="grid gap-4 lg:grid-cols-2">
-          <div className="overflow-hidden rounded-2xl border hairline bg-[#0d1118] text-zinc-100">
-            <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+        <div className="grid min-w-0 gap-4 lg:grid-cols-2">
+          <div className="min-w-0 max-w-full overflow-hidden rounded-2xl border hairline bg-[#0d1118] text-zinc-100">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-3">
               <span className="inline-flex items-center gap-2 text-xs font-bold text-zinc-300">
-                <Mic className="h-4 w-4 text-[#c8f560]" /> 1. Python Paketleri (0 TL)
+                <Mic className="h-4 w-4 shrink-0 text-[#c8f560]" /> 1. Python Paketleri (0 TL)
               </span>
               <CopyButton text={VOICE_PY_CMD} />
             </div>
-            <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-[#e4e4e7]">
+            <pre className="max-w-full overflow-x-auto p-4 font-mono text-xs leading-relaxed text-[#e4e4e7]">
               <code>{VOICE_PY_CMD}</code>
             </pre>
             <div className="border-t border-white/10 px-4 py-3">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-bold text-zinc-300">2. Çekim Öncesi Yerel Kanca &amp; Süre Testi</span>
                 <CopyButton text={QA_COMMANDS} />
               </div>
-              <pre className="mt-2 overflow-x-auto font-mono text-xs leading-relaxed text-zinc-300">
+              <pre className="mt-2 max-w-full overflow-x-auto font-mono text-xs leading-relaxed text-zinc-300">
                 <code>{QA_COMMANDS}</code>
               </pre>
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border hairline bg-[#0d1118] text-zinc-100">
-            <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+          <div className="min-w-0 max-w-full overflow-hidden rounded-2xl border hairline bg-[#0d1118] text-zinc-100">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-3">
               <span className="text-xs font-bold text-zinc-300">6 Satırda Akıcı Türkçe Ajan Sesi (test_ses.py)</span>
               <CopyButton text={VOICE_SAMPLE_CODE} />
             </div>
-            <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-[#e4e4e7]">
+            <pre className="max-w-full overflow-x-auto p-4 font-mono text-xs leading-relaxed text-[#e4e4e7]">
               <code>{VOICE_SAMPLE_CODE}</code>
             </pre>
           </div>

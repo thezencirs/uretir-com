@@ -57,7 +57,22 @@ async def main():
 
 asyncio.run(main())`;
 
-const QA_COMMANDS = `python ~/.claude/skills/ig-reel/hookscore.py kancalar.txt
+const MASTER_AI_PROMPT = `Bu rehberdeki (@thezencirsai · 2 Gerçek Ajan + 29 Ücretsiz Skill) sistemi bana sıfırdan ve hatasız kur.
+
+ÖNCE KENDİ YETENEĞİNİ KONTROL ET VE BANA UYGUN YOLDAN İLERLE:
+1) Eğer bilgisayarımda terminal/dosya çalıştırma yetkin varsa (Antigravity, Claude Code, Cursor, Codex):
+   - Önce işletim sistemimi, git ve Python durumumu kontrol et.
+   - Rehberdeki 2 ücretsiz GitHub reposunu (Jakeschincariol/instagram-agent-skill ve Ootto-AI/claude-content-skills) indirip 29 skilli ~/.claude/skills/ altına kur.
+   - Benden 5 kısa soruyla kişisel marka sesimi alıp ~/.claude/instagram/voice.md dosyamı oluştur.
+   - KURGU-01 ve RADAR-02 ajanlarını tanımla; istersem Faster-Whisper + Edge-TTS + WebGL AI-Orb katmanlarını tek bir yerel web arayüzünde birleştirip canlı sesli test et.
+2) Eğer sadece tarayıcı sohbetiysen (ChatGPT, Gemini, Claude.ai) ve bilgisayarıma erişimin yoksa:
+   - Hiç kodla uğraştırmadan hemen bu sohbetin içinde 2 odaklanmış ajanım (KURGU-01 ve RADAR-02) gibi çalışmaya başla.
+   - İlk adım olarak bana voice.md için 5 kısa sorumu sor (mesleğim, hedef kitlem, doğal konuşma tonum, gerçek kanıtlarım, DM anahtar kelimem).
+   - Yanıtlarımdan sonra ilk 60-75 saniyelik, 3 saniye altı kancalı, parantezsiz teleprompter metnimi ve 5 hashtag'li Instagram açıklamamı üret.
+
+Kırmızı çizgiler: 0 TL açık kaynak kal, uydurma istatistik yazma, ben onaylamadan hiçbir paylaşım veya ücretli kurulum yapma. Şimdi 1. adımla başla.`;
+
+const QA_COMMANDS = `python ~/.claude/skills/ig-reel/hookscore.py --hook "İlk kanca cümleni buraya yaz."
 python ~/.claude/skills/ig-reel/beats.py senaryo.txt --target 60 --wpm 155
 python ~/.claude/skills/ig-caption/caption.py aciklama.txt`;
 
@@ -259,7 +274,7 @@ export function AjanGuideClient() {
             Ajan Ordusu Kurma: <span className="underline decoration-[#c8f560] decoration-4 underline-offset-4">2 Gerçek Ajan</span> + 29 Ücretsiz Skill
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-            Videoda gördüğün sıfır liralık sistemin tamamı burada. Tek tıkla 5 sayfalık Türkçe PDF rehberini indir, doğrulanmış açık kaynak GitHub repolarını kur ve kopyala-yapıştır promptlarla kendi iki ajanını 10 dakikada ayağa kaldır.
+            Videoda gördüğün sıfır liralık sistemin tamamı burada. Tek tıkla 6 sayfalık Türkçe PDF rehberini indir, aşağıdaki tek parça kurulum komutunu kullandığın yapay zekâya ver ve kendi iki ajanını 10 dakikada ayağa kaldır.
           </p>
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -269,7 +284,7 @@ export function AjanGuideClient() {
               className="inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-xl bg-[#c8f560] px-5 py-3.5 text-center text-sm font-extrabold text-[#12190c] shadow-sm transition hover:brightness-95 active:scale-[0.99] sm:w-auto sm:px-6"
             >
               <Download className="h-4 w-4 shrink-0" />
-              <span>5 Adımlı Türkçe PDF Rehberini İndir (Ücretsiz)</span>
+              <span>6 Sayfalık Türkçe PDF Rehberini İndir (Ücretsiz)</span>
             </a>
             <a
               href={PDF_URL}
@@ -322,6 +337,32 @@ export function AjanGuideClient() {
               </p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* STEP 0: ONE-SHOT MASTER AI SETUP PROMPT */}
+      <section id="tek-komut-prompt" className="min-w-0 space-y-5">
+        <div className="min-w-0">
+          <div className="eyebrow">ADIM 00 · EN HIZLI YOL (PDF + TEK MESAJ)</div>
+          <h2 className="font-display mt-2 text-3xl sm:text-4xl">Yapay Zekâya Verilecek Tek Parça Kurulum Promptu</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+            İndirdiğin PDF&apos;i kullandığın yapay zekâya yükle ve bu komutu tek tıkla kopyalayıp gönder.{" "}
+            <strong className="text-[var(--foreground)]">Antigravity, Claude Code veya Cursor</strong> kullanıyorsan bilgisayarına otomatik kurar;{" "}
+            <strong className="text-[var(--foreground)]">ChatGPT, Gemini veya Claude Web</strong> kullanıyorsan kodsuz şekilde sohbet içinde hemen iki ajanın gibi çalışmaya başlar.
+          </p>
+        </div>
+
+        <div className="min-w-0 max-w-full overflow-hidden rounded-2xl border-2 border-[#7d9f31]/60 bg-[#0d1118] text-zinc-100 shadow-lg">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-3 sm:px-5">
+            <div className="flex min-w-0 items-center gap-2 text-xs font-bold text-[#c8f560]">
+              <Sparkles className="h-4 w-4 shrink-0" />
+              <span className="truncate">ChatGPT · Gemini · Claude · Antigravity · Cursor Uyumlu</span>
+            </div>
+            <CopyButton text={MASTER_AI_PROMPT} label="Kurulum Promptunu Kopyala" />
+          </div>
+          <pre className="max-w-full whitespace-pre-wrap break-words px-4 py-4 font-mono text-xs leading-relaxed text-zinc-100 sm:px-5 sm:text-[13px]">
+            <code>{MASTER_AI_PROMPT}</code>
+          </pre>
         </div>
       </section>
 

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "2 Gerçek Ajan + 29 Ücretsiz Skill Kurulum Rehberi — Üretir",
     description:
-      "5 doğrulanmış açık kaynak GitHub deposu, tek tıkla kopyalanabilir Windows/Mac kurulum komutları, Türkçe ajan promptları ve ücretsiz 5 sayfalık PDF rehber.",
+      "5 doğrulanmış açık kaynak GitHub deposu, yapay zekâya tek mesajda kurduran hazır prompt, tek tıkla kopyalanabilir Windows/Mac komutları ve ücretsiz 6 sayfalık PDF rehber.",
     url: "/ajan",
     type: "article",
   },

@@ -176,7 +176,7 @@ export function DesktopSuiteHub({
         </div>
       </div>
 
-      {/* 6 Uygulama Kartı */}
+      {/* Uygulama Kartları (7 Üretir Masaüstü Ürünü) */}
       <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {filteredApps.map((app, index) => {
           const primaryUrl = app.fullDownloadUrl ?? app.downloadUrl;
@@ -323,7 +323,7 @@ export function DesktopSuiteHub({
           <p className="eyebrow">02 · Sıfır Telif Riski & Açık Lisans</p>
           <h3 className="font-display text-2xl">Tam lisans uyumu</h3>
           <p className="text-sm leading-6 text-muted">
-            UretirPin, UretirLine ve UretirRef %100 özgün MIT kodudur. Uretir Arşiv ve Uretir Studio yalnızca değiştirilmemiş{" "}
+            UretirPin, UretirLine, UretirRef ve Uretir Teleprompter %100 özgün MIT kodudur. Uretir Arşiv ve Uretir Studio yalnızca değiştirilmemiş{" "}
             <strong>LGPL</strong> / <strong>Apache 2.0</strong> açık kaynak motorlarını ve sıfırdan sentezlenmiş telifsiz
             ses efektlerini lisans bildirimleriyle birlikte paketler.
           </p>
@@ -333,8 +333,8 @@ export function DesktopSuiteHub({
           <p className="eyebrow">03 · .NET 10 Çalışma Zamanı</p>
           <h3 className="font-display text-2xl">Hafif ve temiz kurulum</h3>
           <p className="text-sm leading-6 text-muted">
-            İlk 4 uygulama Windows 10/11&apos;de hiçbir ek kurulum olmadan anında açılır. <strong>Uretir Oku</strong> ve{" "}
-            <strong>Uretir Studio</strong> için bilgisayarınızda yoksa tek seferlik{" "}
+            İlk 4 uygulama Windows 10/11&apos;de hiçbir ek kurulum olmadan anında açılır. <strong>Uretir Oku</strong>,{" "}
+            <strong>Uretir Studio</strong> ve <strong>Uretir Teleprompter</strong> için bilgisayarınızda yoksa tek seferlik{" "}
             <a
               href={manifest.runtimeUrl}
               target="_blank"

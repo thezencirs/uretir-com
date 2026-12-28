@@ -14,12 +14,12 @@ export const revalidate = 600;
 export const metadata: Metadata = {
   title: "UretirAI — Herkes İçin Yapay Zekâ Köprüsü, Öğrenme Merkezi ve Üretir Ürünleri",
   description:
-    "Yapay zekâ ile günlük hayatın köprüsü: teknik terim olmadan Türkçe görev dönüştürücü, AI sözlüğü, meslek rehberleri, 45 saniyelik test, canlı AI gündemi ve 6 ücretsiz Üretir ürünü.",
+    "Yapay zekâ ile günlük hayatın köprüsü: teknik terim olmadan Türkçe görev dönüştürücü, AI sözlüğü, meslek rehberleri, 45 saniyelik test, canlı AI gündemi ve 7 ücretsiz Üretir ürünü.",
   alternates: { canonical: "/uretir-ai" },
   openGraph: {
     title: "UretirAI — Herkes İçin Yapay Zekâ ve Üretir Ürünleri",
     description:
-      "Yapay zekâyı bilmeden ilk adımını at: Türkçe görev dönüştürücü, kişisel AI yol haritası, AI sözlüğü, meslek rehberleri ve 6 ücretsiz Üretir yazılımı tek merkezde.",
+      "Yapay zekâyı bilmeden ilk adımını at: Türkçe görev dönüştürücü, kişisel AI yol haritası, AI sözlüğü, meslek rehberleri ve 7 ücretsiz Üretir yazılımı tek merkezde.",
     url: "/uretir-ai",
     type: "website",
   },

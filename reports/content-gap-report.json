@@ -7,17 +7,17 @@
   },
   "documents": {
     "reviewed": 23,
-    "authorityReady": 0
+    "authorityReady": 23
   },
-  "opportunityCount": 112,
-  "missingEntityRequirementCount": 327,
+  "opportunityCount": 110,
+  "missingEntityRequirementCount": 336,
   "clusterOpportunityCounts": {
-    "company": 5,
+    "company": 0,
     "factory": 24,
     "product": 55,
     "technology": 0,
     "manufacturing": 0,
-    "investment": 0,
+    "investment": 3,
     "export": 2,
     "standard": 16,
     "artificial_intelligence": 5,
@@ -75,7 +75,7 @@
       "hubLabel": "Hammadde fiyatı nasıl karşılaştırılır?",
       "suggestedFamily": "guide",
       "title": "Hammadde fiyatı nasıl karşılaştırılır?: Tedarik zinciri kümesi kapsam tamamlama",
-      "priorityScore": 80,
+      "priorityScore": 75,
       "demandStatus": "not_validated",
       "evidence": [
         {
@@ -113,277 +113,9 @@
         {
           "kind": "missing_relationship_kind",
           "value": "produces"
-        },
-        {
-          "kind": "authority_blocker",
-          "value": "12 publication blockers remain across matching documents."
         }
       ],
       "rationale": "Repository grafiğinde bu küme için 6 varlık türü, 3 ilişki türü eksik. Bu bir gerçek dünya iddiası veya trafik tahmini değil, mevcut kayıtların kapsam analizidir.",
-      "nextAction": "Arama talebini doğrulayın, resmî/primary kaynak planını oluşturun ve eksik varlıkları yalnızca kanıtlandıktan sonra kaydedin."
-    },
-    {
-      "id": "gap:government_program:guide:tesvik-basvurusuna-hazirlik",
-      "clusterKind": "government_program",
-      "hubEntityId": "guide:tesvik-basvurusuna-hazirlik",
-      "hubLabel": "Teşvik başvurusuna nasıl hazırlanılır?",
-      "suggestedFamily": "guide",
-      "title": "Teşvik başvurusuna nasıl hazırlanılır?: Kamu programı kümesi kapsam tamamlama",
-      "priorityScore": 78,
-      "demandStatus": "not_validated",
-      "evidence": [
-        {
-          "kind": "missing_entity_kind",
-          "value": "investment_program"
-        },
-        {
-          "kind": "missing_entity_kind",
-          "value": "incentive"
-        },
-        {
-          "kind": "missing_entity_kind",
-          "value": "industry"
-        },
-        {
-          "kind": "missing_relationship_kind",
-          "value": "supports"
-        },
-        {
-          "kind": "missing_relationship_kind",
-          "value": "eligible_for"
-        },
-        {
-          "kind": "missing_relationship_kind",
-          "value": "explains"
-        },
-        {
-          "kind": "authority_blocker",
-          "value": "12 publication blockers remain across matching documents."
-        }
-      ],
-      "rationale": "Repository grafiğinde bu küme için 3 varlık türü, 3 ilişki türü eksik. Bu bir gerçek dünya iddiası veya trafik tahmini değil, mevcut kayıtların kapsam analizidir.",
-      "nextAction": "Arama talebini doğrulayın, resmî/primary kaynak planını oluşturun ve eksik varlıkları yalnızca kanıtlandıktan sonra kaydedin."
-    },
-    {
-      "id": "gap:government_program:guide:tesvik-uygunluk-kontrol-listesi",
-      "clusterKind": "government_program",
-      "hubEntityId": "guide:tesvik-uygunluk-kontrol-listesi",
-      "hubLabel": "Teşvik uygunluğu nasıl ön değerlendirilir?",
-      "suggestedFamily": "guide",
-      "title": "Teşvik uygunluğu nasıl ön değerlendirilir?: Kamu programı kümesi kapsam tamamlama",
-      "priorityScore": 78,
-      "demandStatus": "not_validated",
-      "evidence": [
-        {
-          "kind": "missing_entity_kind",
-          "value": "investment_program"
-        },
-        {
-          "kind": "missing_entity_kind",
-          "value": "incentive"
-        },
-        {
-          "kind": "missing_entity_kind",
-          "value": "industry"
-        },
-        {
-          "kind": "missing_relationship_kind",
-          "value": "supports"
-        },
-        {
-          "kind": "missing_relationship_kind",
-          "value": "eligible_for"
-        },
-        {
-          "kind": "missing_relationship_kind",
-          "value": "explains"
-        },
-        {
-          "kind": "authority_blocker",
-          "value": "12 publication blockers remain across matching documents."
-        }
-      ],
-      "rationale": "Repository grafiğinde bu küme için 3 varlık türü, 3 ilişki türü eksik. Bu bir gerçek dünya iddiası veya trafik tahmini değil, mevcut kayıtların kapsam analizidir.",
-      "nextAction": "Arama talebini doğrulayın, resmî/primary kaynak planını oluşturun ve eksik varlıkları yalnızca kanıtlandıktan sonra kaydedin."
-    },
-    {
-      "id": "gap:supply_chain:guide:fiyat-serisi-nasil-okunur",
-      "clusterKind": "supply_chain",
-      "hubEntityId": "guide:fiyat-serisi-nasil-okunur",
-      "hubLabel": "Bir fiyat serisi nasıl doğru okunur?",
-      "suggestedFamily": "guide",
-      "title": "Bir fiyat serisi nasıl doğru okunur?: Tedarik zinciri kümesi kapsam tamamlama",
-      "priorityScore": 78,
-      "demandStatus": "not_validated",
-      "evidence": [
-        {
-          "kind": "missing_entity_kind",
-          "value": "supply_chain"
-        },
-        {
-          "kind": "missing_entity_kind",
-          "value": "company"
-        },
-        {
-          "kind": "missing_entity_kind",
-          "value": "factory"
-        },
-        {
-          "kind": "missing_entity_kind",
-          "value": "product"
-        },
-        {
-          "kind": "missing_entity_kind",
-          "value": "raw_material"
-        },
-        {
-          "kind": "missing_entity_kind",
-          "value": "city"
-        },
-        {
-          "kind": "missing_relationship_kind",
-          "value": "part_of"
-        },
-        {
-          "kind": "missing_relationship_kind",
-          "value": "located_in"
-        },
-        {
-          "kind": "missing_relationship_kind",
-          "value": "produces"
-        },
-        {
-          "kind": "authority_blocker",
-          "value": "12 publication blockers remain across matching documents."
-        }
-      ],
-      "rationale": "Repository grafiğinde bu küme için 6 varlık türü, 3 ilişki türü eksik. Bu bir gerçek dünya iddiası veya trafik tahmini değil, mevcut kayıtların kapsam analizidir.",
-      "nextAction": "Arama talebini doğrulayın, resmî/primary kaynak planını oluşturun ve eksik varlıkları yalnızca kanıtlandıktan sonra kaydedin."
-    },
-    {
-      "id": "gap:export:guide:ihracata-hazirlik-kontrol-listesi",
-      "clusterKind": "export",
-      "hubEntityId": "guide:ihracata-hazirlik-kontrol-listesi",
-      "hubLabel": "İhracata hazırlık kontrol listesi nasıl oluşturulur?",
-      "suggestedFamily": "export_guide",
-      "title": "İhracata hazırlık kontrol listesi nasıl oluşturulur?: İhracat kümesi kapsam tamamlama",
-      "priorityScore": 76,
-      "demandStatus": "not_validated",
-      "evidence": [
-        {
-          "kind": "missing_entity_kind",
-          "value": "company"
-        },
-        {
-          "kind": "missing_entity_kind",
-          "value": "product"
-        },
-        {
-          "kind": "missing_entity_kind",
-          "value": "industry"
-        },
-        {
-          "kind": "missing_relationship_kind",
-          "value": "explains"
-        },
-        {
-          "kind": "missing_relationship_kind",
-          "value": "supports"
-        },
-        {
-          "kind": "missing_relationship_kind",
-          "value": "operates_in"
-        },
-        {
-          "kind": "authority_blocker",
-          "value": "12 publication blockers remain across matching documents."
-        }
-      ],
-      "rationale": "Repository grafiğinde bu küme için 3 varlık türü, 3 ilişki türü eksik. Bu bir gerçek dünya iddiası veya trafik tahmini değil, mevcut kayıtların kapsam analizidir.",
-      "nextAction": "Arama talebini doğrulayın, resmî/primary kaynak planını oluşturun ve eksik varlıkları yalnızca kanıtlandıktan sonra kaydedin."
-    },
-    {
-      "id": "gap:government_program:guide:tesvik-basvurusu-gerekli-belgeler",
-      "clusterKind": "government_program",
-      "hubEntityId": "guide:tesvik-basvurusu-gerekli-belgeler",
-      "hubLabel": "Teşvik başvuru belgeleri nasıl yönetilir?",
-      "suggestedFamily": "guide",
-      "title": "Teşvik başvuru belgeleri nasıl yönetilir?: Kamu programı kümesi kapsam tamamlama",
-      "priorityScore": 76,
-      "demandStatus": "not_validated",
-      "evidence": [
-        {
-          "kind": "missing_entity_kind",
-          "value": "investment_program"
-        },
-        {
-          "kind": "missing_entity_kind",
-          "value": "incentive"
-        },
-        {
-          "kind": "missing_entity_kind",
-          "value": "industry"
-        },
-        {
-          "kind": "missing_relationship_kind",
-          "value": "supports"
-        },
-        {
-          "kind": "missing_relationship_kind",
-          "value": "eligible_for"
-        },
-        {
-          "kind": "missing_relationship_kind",
-          "value": "explains"
-        },
-        {
-          "kind": "authority_blocker",
-          "value": "12 publication blockers remain across matching documents."
-        }
-      ],
-      "rationale": "Repository grafiğinde bu küme için 3 varlık türü, 3 ilişki türü eksik. Bu bir gerçek dünya iddiası veya trafik tahmini değil, mevcut kayıtların kapsam analizidir.",
-      "nextAction": "Arama talebini doğrulayın, resmî/primary kaynak planını oluşturun ve eksik varlıkları yalnızca kanıtlandıktan sonra kaydedin."
-    },
-    {
-      "id": "gap:export:guide:ihracat-destekleri-resmi-kaynaklar",
-      "clusterKind": "export",
-      "hubEntityId": "guide:ihracat-destekleri-resmi-kaynaklar",
-      "hubLabel": "İhracat destekleri hangi resmî kaynaklardan izlenir?",
-      "suggestedFamily": "export_guide",
-      "title": "İhracat destekleri hangi resmî kaynaklardan izlenir?: İhracat kümesi kapsam tamamlama",
-      "priorityScore": 74,
-      "demandStatus": "not_validated",
-      "evidence": [
-        {
-          "kind": "missing_entity_kind",
-          "value": "company"
-        },
-        {
-          "kind": "missing_entity_kind",
-          "value": "product"
-        },
-        {
-          "kind": "missing_entity_kind",
-          "value": "industry"
-        },
-        {
-          "kind": "missing_relationship_kind",
-          "value": "explains"
-        },
-        {
-          "kind": "missing_relationship_kind",
-          "value": "supports"
-        },
-        {
-          "kind": "missing_relationship_kind",
-          "value": "operates_in"
-        },
-        {
-          "kind": "authority_blocker",
-          "value": "12 publication blockers remain across matching documents."
-        }
-      ],
-      "rationale": "Repository grafiğinde bu küme için 3 varlık türü, 3 ilişki türü eksik. Bu bir gerçek dünya iddiası veya trafik tahmini değil, mevcut kayıtların kapsam analizidir.",
       "nextAction": "Arama talebini doğrulayın, resmî/primary kaynak planını oluşturun ve eksik varlıkları yalnızca kanıtlandıktan sonra kaydedin."
     },
     {
@@ -479,6 +211,132 @@
       "nextAction": "Arama talebini doğrulayın, resmî/primary kaynak planını oluşturun ve eksik varlıkları yalnızca kanıtlandıktan sonra kaydedin."
     },
     {
+      "id": "gap:government_program:guide:tesvik-basvurusuna-hazirlik",
+      "clusterKind": "government_program",
+      "hubEntityId": "guide:tesvik-basvurusuna-hazirlik",
+      "hubLabel": "Teşvik başvurusuna nasıl hazırlanılır?",
+      "suggestedFamily": "guide",
+      "title": "Teşvik başvurusuna nasıl hazırlanılır?: Kamu programı kümesi kapsam tamamlama",
+      "priorityScore": 73,
+      "demandStatus": "not_validated",
+      "evidence": [
+        {
+          "kind": "missing_entity_kind",
+          "value": "investment_program"
+        },
+        {
+          "kind": "missing_entity_kind",
+          "value": "incentive"
+        },
+        {
+          "kind": "missing_entity_kind",
+          "value": "industry"
+        },
+        {
+          "kind": "missing_relationship_kind",
+          "value": "supports"
+        },
+        {
+          "kind": "missing_relationship_kind",
+          "value": "eligible_for"
+        },
+        {
+          "kind": "missing_relationship_kind",
+          "value": "explains"
+        }
+      ],
+      "rationale": "Repository grafiğinde bu küme için 3 varlık türü, 3 ilişki türü eksik. Bu bir gerçek dünya iddiası veya trafik tahmini değil, mevcut kayıtların kapsam analizidir.",
+      "nextAction": "Arama talebini doğrulayın, resmî/primary kaynak planını oluşturun ve eksik varlıkları yalnızca kanıtlandıktan sonra kaydedin."
+    },
+    {
+      "id": "gap:government_program:guide:tesvik-uygunluk-kontrol-listesi",
+      "clusterKind": "government_program",
+      "hubEntityId": "guide:tesvik-uygunluk-kontrol-listesi",
+      "hubLabel": "Teşvik uygunluğu nasıl ön değerlendirilir?",
+      "suggestedFamily": "guide",
+      "title": "Teşvik uygunluğu nasıl ön değerlendirilir?: Kamu programı kümesi kapsam tamamlama",
+      "priorityScore": 73,
+      "demandStatus": "not_validated",
+      "evidence": [
+        {
+          "kind": "missing_entity_kind",
+          "value": "investment_program"
+        },
+        {
+          "kind": "missing_entity_kind",
+          "value": "incentive"
+        },
+        {
+          "kind": "missing_entity_kind",
+          "value": "industry"
+        },
+        {
+          "kind": "missing_relationship_kind",
+          "value": "supports"
+        },
+        {
+          "kind": "missing_relationship_kind",
+          "value": "eligible_for"
+        },
+        {
+          "kind": "missing_relationship_kind",
+          "value": "explains"
+        }
+      ],
+      "rationale": "Repository grafiğinde bu küme için 3 varlık türü, 3 ilişki türü eksik. Bu bir gerçek dünya iddiası veya trafik tahmini değil, mevcut kayıtların kapsam analizidir.",
+      "nextAction": "Arama talebini doğrulayın, resmî/primary kaynak planını oluşturun ve eksik varlıkları yalnızca kanıtlandıktan sonra kaydedin."
+    },
+    {
+      "id": "gap:supply_chain:guide:fiyat-serisi-nasil-okunur",
+      "clusterKind": "supply_chain",
+      "hubEntityId": "guide:fiyat-serisi-nasil-okunur",
+      "hubLabel": "Bir fiyat serisi nasıl doğru okunur?",
+      "suggestedFamily": "guide",
+      "title": "Bir fiyat serisi nasıl doğru okunur?: Tedarik zinciri kümesi kapsam tamamlama",
+      "priorityScore": 73,
+      "demandStatus": "not_validated",
+      "evidence": [
+        {
+          "kind": "missing_entity_kind",
+          "value": "supply_chain"
+        },
+        {
+          "kind": "missing_entity_kind",
+          "value": "company"
+        },
+        {
+          "kind": "missing_entity_kind",
+          "value": "factory"
+        },
+        {
+          "kind": "missing_entity_kind",
+          "value": "product"
+        },
+        {
+          "kind": "missing_entity_kind",
+          "value": "raw_material"
+        },
+        {
+          "kind": "missing_entity_kind",
+          "value": "city"
+        },
+        {
+          "kind": "missing_relationship_kind",
+          "value": "part_of"
+        },
+        {
+          "kind": "missing_relationship_kind",
+          "value": "located_in"
+        },
+        {
+          "kind": "missing_relationship_kind",
+          "value": "produces"
+        }
+      ],
+      "rationale": "Repository grafiğinde bu küme için 6 varlık türü, 3 ilişki türü eksik. Bu bir gerçek dünya iddiası veya trafik tahmini değil, mevcut kayıtların kapsam analizidir.",
+      "nextAction": "Arama talebini doğrulayın, resmî/primary kaynak planını oluşturun ve eksik varlıkları yalnızca kanıtlandıktan sonra kaydedin."
+    },
+    {
       "id": "gap:artificial_intelligence:ai-product:fiyat-ai",
       "clusterKind": "artificial_intelligence",
       "hubEntityId": "ai-product:fiyat-ai",
@@ -568,6 +426,234 @@
         }
       ],
       "rationale": "Repository grafiğinde bu küme için 3 varlık türü, 4 ilişki türü, canonical içerik kaydı eksik. Bu bir gerçek dünya iddiası veya trafik tahmini değil, mevcut kayıtların kapsam analizidir.",
+      "nextAction": "Arama talebini doğrulayın, resmî/primary kaynak planını oluşturun ve eksik varlıkları yalnızca kanıtlandıktan sonra kaydedin."
+    },
+    {
+      "id": "gap:export:guide:ihracata-hazirlik-kontrol-listesi",
+      "clusterKind": "export",
+      "hubEntityId": "guide:ihracata-hazirlik-kontrol-listesi",
+      "hubLabel": "İhracata hazırlık kontrol listesi nasıl oluşturulur?",
+      "suggestedFamily": "export_guide",
+      "title": "İhracata hazırlık kontrol listesi nasıl oluşturulur?: İhracat kümesi kapsam tamamlama",
+      "priorityScore": 71,
+      "demandStatus": "not_validated",
+      "evidence": [
+        {
+          "kind": "missing_entity_kind",
+          "value": "company"
+        },
+        {
+          "kind": "missing_entity_kind",
+          "value": "product"
+        },
+        {
+          "kind": "missing_entity_kind",
+          "value": "industry"
+        },
+        {
+          "kind": "missing_relationship_kind",
+          "value": "explains"
+        },
+        {
+          "kind": "missing_relationship_kind",
+          "value": "supports"
+        },
+        {
+          "kind": "missing_relationship_kind",
+          "value": "operates_in"
+        }
+      ],
+      "rationale": "Repository grafiğinde bu küme için 3 varlık türü, 3 ilişki türü eksik. Bu bir gerçek dünya iddiası veya trafik tahmini değil, mevcut kayıtların kapsam analizidir.",
+      "nextAction": "Arama talebini doğrulayın, resmî/primary kaynak planını oluşturun ve eksik varlıkları yalnızca kanıtlandıktan sonra kaydedin."
+    },
+    {
+      "id": "gap:government_program:guide:tesvik-basvurusu-gerekli-belgeler",
+      "clusterKind": "government_program",
+      "hubEntityId": "guide:tesvik-basvurusu-gerekli-belgeler",
+      "hubLabel": "Teşvik başvuru belgeleri nasıl yönetilir?",
+      "suggestedFamily": "guide",
+      "title": "Teşvik başvuru belgeleri nasıl yönetilir?: Kamu programı kümesi kapsam tamamlama",
+      "priorityScore": 71,
+      "demandStatus": "not_validated",
+      "evidence": [
+        {
+          "kind": "missing_entity_kind",
+          "value": "investment_program"
+        },
+        {
+          "kind": "missing_entity_kind",
+          "value": "incentive"
+        },
+        {
+          "kind": "missing_entity_kind",
+          "value": "industry"
+        },
+        {
+          "kind": "missing_relationship_kind",
+          "value": "supports"
+        },
+        {
+          "kind": "missing_relationship_kind",
+          "value": "eligible_for"
+        },
+        {
+          "kind": "missing_relationship_kind",
+          "value": "explains"
+        }
+      ],
+      "rationale": "Repository grafiğinde bu küme için 3 varlık türü, 3 ilişki türü eksik. Bu bir gerçek dünya iddiası veya trafik tahmini değil, mevcut kayıtların kapsam analizidir.",
+      "nextAction": "Arama talebini doğrulayın, resmî/primary kaynak planını oluşturun ve eksik varlıkları yalnızca kanıtlandıktan sonra kaydedin."
+    },
+    {
+      "id": "gap:export:guide:ihracat-destekleri-resmi-kaynaklar",
+      "clusterKind": "export",
+      "hubEntityId": "guide:ihracat-destekleri-resmi-kaynaklar",
+      "hubLabel": "İhracat destekleri hangi resmî kaynaklardan izlenir?",
+      "suggestedFamily": "export_guide",
+      "title": "İhracat destekleri hangi resmî kaynaklardan izlenir?: İhracat kümesi kapsam tamamlama",
+      "priorityScore": 69,
+      "demandStatus": "not_validated",
+      "evidence": [
+        {
+          "kind": "missing_entity_kind",
+          "value": "company"
+        },
+        {
+          "kind": "missing_entity_kind",
+          "value": "product"
+        },
+        {
+          "kind": "missing_entity_kind",
+          "value": "industry"
+        },
+        {
+          "kind": "missing_relationship_kind",
+          "value": "explains"
+        },
+        {
+          "kind": "missing_relationship_kind",
+          "value": "supports"
+        },
+        {
+          "kind": "missing_relationship_kind",
+          "value": "operates_in"
+        }
+      ],
+      "rationale": "Repository grafiğinde bu küme için 3 varlık türü, 3 ilişki türü eksik. Bu bir gerçek dünya iddiası veya trafik tahmini değil, mevcut kayıtların kapsam analizidir.",
+      "nextAction": "Arama talebini doğrulayın, resmî/primary kaynak planını oluşturun ve eksik varlıkları yalnızca kanıtlandıktan sonra kaydedin."
+    },
+    {
+      "id": "gap:investment:guide:kampanya-bilgisi-nasil-dogrulanir",
+      "clusterKind": "investment",
+      "hubEntityId": "guide:kampanya-bilgisi-nasil-dogrulanir",
+      "hubLabel": "Bir kart kampanyası nasıl doğrulanır?",
+      "suggestedFamily": "investment_guide",
+      "title": "Bir kart kampanyası nasıl doğrulanır?: Yatırım kümesi kapsam tamamlama",
+      "priorityScore": 69,
+      "demandStatus": "not_validated",
+      "evidence": [
+        {
+          "kind": "missing_entity_kind",
+          "value": "investment_program"
+        },
+        {
+          "kind": "missing_entity_kind",
+          "value": "industry"
+        },
+        {
+          "kind": "missing_entity_kind",
+          "value": "company"
+        },
+        {
+          "kind": "missing_relationship_kind",
+          "value": "eligible_for"
+        },
+        {
+          "kind": "missing_relationship_kind",
+          "value": "supports"
+        },
+        {
+          "kind": "missing_relationship_kind",
+          "value": "explains"
+        }
+      ],
+      "rationale": "Repository grafiğinde bu küme için 3 varlık türü, 3 ilişki türü eksik. Bu bir gerçek dünya iddiası veya trafik tahmini değil, mevcut kayıtların kapsam analizidir.",
+      "nextAction": "Arama talebini doğrulayın, resmî/primary kaynak planını oluşturun ve eksik varlıkları yalnızca kanıtlandıktan sonra kaydedin."
+    },
+    {
+      "id": "gap:investment:guide:taksit-ve-toplam-maliyet-rehberi",
+      "clusterKind": "investment",
+      "hubEntityId": "guide:taksit-ve-toplam-maliyet-rehberi",
+      "hubLabel": "Taksit ve toplam maliyet nasıl karşılaştırılır?",
+      "suggestedFamily": "investment_guide",
+      "title": "Taksit ve toplam maliyet nasıl karşılaştırılır?: Yatırım kümesi kapsam tamamlama",
+      "priorityScore": 69,
+      "demandStatus": "not_validated",
+      "evidence": [
+        {
+          "kind": "missing_entity_kind",
+          "value": "investment_program"
+        },
+        {
+          "kind": "missing_entity_kind",
+          "value": "industry"
+        },
+        {
+          "kind": "missing_entity_kind",
+          "value": "company"
+        },
+        {
+          "kind": "missing_relationship_kind",
+          "value": "eligible_for"
+        },
+        {
+          "kind": "missing_relationship_kind",
+          "value": "supports"
+        },
+        {
+          "kind": "missing_relationship_kind",
+          "value": "explains"
+        }
+      ],
+      "rationale": "Repository grafiğinde bu küme için 3 varlık türü, 3 ilişki türü eksik. Bu bir gerçek dünya iddiası veya trafik tahmini değil, mevcut kayıtların kapsam analizidir.",
+      "nextAction": "Arama talebini doğrulayın, resmî/primary kaynak planını oluşturun ve eksik varlıkları yalnızca kanıtlandıktan sonra kaydedin."
+    },
+    {
+      "id": "gap:investment:guide:online-alisveriste-kart-secimi",
+      "clusterKind": "investment",
+      "hubEntityId": "guide:online-alisveriste-kart-secimi",
+      "hubLabel": "Online alışverişte kart seçimi nasıl yapılır?",
+      "suggestedFamily": "investment_guide",
+      "title": "Online alışverişte kart seçimi nasıl yapılır?: Yatırım kümesi kapsam tamamlama",
+      "priorityScore": 67,
+      "demandStatus": "not_validated",
+      "evidence": [
+        {
+          "kind": "missing_entity_kind",
+          "value": "investment_program"
+        },
+        {
+          "kind": "missing_entity_kind",
+          "value": "industry"
+        },
+        {
+          "kind": "missing_entity_kind",
+          "value": "company"
+        },
+        {
+          "kind": "missing_relationship_kind",
+          "value": "eligible_for"
+        },
+        {
+          "kind": "missing_relationship_kind",
+          "value": "supports"
+        },
+        {
+          "kind": "missing_relationship_kind",
+          "value": "explains"
+        }
+      ],
+      "rationale": "Repository grafiğinde bu küme için 3 varlık türü, 3 ilişki türü eksik. Bu bir gerçek dünya iddiası veya trafik tahmini değil, mevcut kayıtların kapsam analizidir.",
       "nextAction": "Arama talebini doğrulayın, resmî/primary kaynak planını oluşturun ve eksik varlıkları yalnızca kanıtlandıktan sonra kaydedin."
     },
     {
@@ -4455,132 +4541,6 @@
       ],
       "rationale": "Repository grafiğinde bu küme için 3 varlık türü, 2 ilişki türü, canonical içerik kaydı eksik. Bu bir gerçek dünya iddiası veya trafik tahmini değil, mevcut kayıtların kapsam analizidir.",
       "nextAction": "Arama talebini doğrulayın, resmî/primary kaynak planını oluşturun ve eksik varlıkları yalnızca kanıtlandıktan sonra kaydedin."
-    },
-    {
-      "id": "gap:standard:standard:carbon-trust-standard",
-      "clusterKind": "standard",
-      "hubEntityId": "standard:carbon-trust-standard",
-      "hubLabel": "Carbon Trust Standard",
-      "suggestedFamily": "article",
-      "title": "Carbon Trust Standard: Standart kümesi kapsam tamamlama",
-      "priorityScore": 58,
-      "demandStatus": "not_validated",
-      "evidence": [
-        {
-          "kind": "missing_entity_kind",
-          "value": "industry"
-        },
-        {
-          "kind": "missing_entity_kind",
-          "value": "government_institution"
-        },
-        {
-          "kind": "missing_entity_kind",
-          "value": "guide"
-        },
-        {
-          "kind": "missing_relationship_kind",
-          "value": "explains"
-        },
-        {
-          "kind": "missing_relationship_kind",
-          "value": "governed_by"
-        },
-        {
-          "kind": "missing_document",
-          "value": "No ContentDocument currently owns this entity intent."
-        },
-        {
-          "kind": "missing_canonical",
-          "value": "The entity has no approved canonical public path."
-        }
-      ],
-      "rationale": "Repository grafiğinde bu küme için 3 varlık türü, 2 ilişki türü, canonical içerik kaydı eksik. Bu bir gerçek dünya iddiası veya trafik tahmini değil, mevcut kayıtların kapsam analizidir.",
-      "nextAction": "Arama talebini doğrulayın, resmî/primary kaynak planını oluşturun ve eksik varlıkları yalnızca kanıtlandıktan sonra kaydedin."
-    },
-    {
-      "id": "gap:standard:standard:cmm-seviye-3",
-      "clusterKind": "standard",
-      "hubEntityId": "standard:cmm-seviye-3",
-      "hubLabel": "CMMI Seviye 3",
-      "suggestedFamily": "article",
-      "title": "CMMI Seviye 3: Standart kümesi kapsam tamamlama",
-      "priorityScore": 58,
-      "demandStatus": "not_validated",
-      "evidence": [
-        {
-          "kind": "missing_entity_kind",
-          "value": "industry"
-        },
-        {
-          "kind": "missing_entity_kind",
-          "value": "government_institution"
-        },
-        {
-          "kind": "missing_entity_kind",
-          "value": "guide"
-        },
-        {
-          "kind": "missing_relationship_kind",
-          "value": "explains"
-        },
-        {
-          "kind": "missing_relationship_kind",
-          "value": "governed_by"
-        },
-        {
-          "kind": "missing_document",
-          "value": "No ContentDocument currently owns this entity intent."
-        },
-        {
-          "kind": "missing_canonical",
-          "value": "The entity has no approved canonical public path."
-        }
-      ],
-      "rationale": "Repository grafiğinde bu küme için 3 varlık türü, 2 ilişki türü, canonical içerik kaydı eksik. Bu bir gerçek dünya iddiası veya trafik tahmini değil, mevcut kayıtların kapsam analizidir.",
-      "nextAction": "Arama talebini doğrulayın, resmî/primary kaynak planını oluşturun ve eksik varlıkları yalnızca kanıtlandıktan sonra kaydedin."
-    },
-    {
-      "id": "gap:standard:standard:gots-global-organic-textile-standard",
-      "clusterKind": "standard",
-      "hubEntityId": "standard:gots-global-organic-textile-standard",
-      "hubLabel": "GOTS (Global Organic Textile Standard)",
-      "suggestedFamily": "article",
-      "title": "GOTS (Global Organic Textile Standard): Standart kümesi kapsam tamamlama",
-      "priorityScore": 58,
-      "demandStatus": "not_validated",
-      "evidence": [
-        {
-          "kind": "missing_entity_kind",
-          "value": "industry"
-        },
-        {
-          "kind": "missing_entity_kind",
-          "value": "government_institution"
-        },
-        {
-          "kind": "missing_entity_kind",
-          "value": "guide"
-        },
-        {
-          "kind": "missing_relationship_kind",
-          "value": "explains"
-        },
-        {
-          "kind": "missing_relationship_kind",
-          "value": "governed_by"
-        },
-        {
-          "kind": "missing_document",
-          "value": "No ContentDocument currently owns this entity intent."
-        },
-        {
-          "kind": "missing_canonical",
-          "value": "The entity has no approved canonical public path."
-        }
-      ],
-      "rationale": "Repository grafiğinde bu küme için 3 varlık türü, 2 ilişki türü, canonical içerik kaydı eksik. Bu bir gerçek dünya iddiası veya trafik tahmini değil, mevcut kayıtların kapsam analizidir.",
-      "nextAction": "Arama talebini doğrulayın, resmî/primary kaynak planını oluşturun ve eksik varlıkları yalnızca kanıtlandıktan sonra kaydedin."
     }
   ],
   "topMissingEntities": [
@@ -4620,7 +4580,7 @@
       "hubEntityId": "guide:hammadde-fiyati-nasil-karsilastirilir",
       "hubLabel": "Hammadde fiyatı nasıl karşılaştırılır?",
       "requiredKind": "city",
-      "priorityScore": 80,
+      "priorityScore": 75,
       "status": "coverage_requirement",
       "rationale": "Hammadde fiyatı nasıl karşılaştırılır? çevresindeki repository grafiğinde Tedarik zinciri blueprint'inin gerektirdiği city türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
     },
@@ -4630,7 +4590,7 @@
       "hubEntityId": "guide:hammadde-fiyati-nasil-karsilastirilir",
       "hubLabel": "Hammadde fiyatı nasıl karşılaştırılır?",
       "requiredKind": "company",
-      "priorityScore": 80,
+      "priorityScore": 75,
       "status": "coverage_requirement",
       "rationale": "Hammadde fiyatı nasıl karşılaştırılır? çevresindeki repository grafiğinde Tedarik zinciri blueprint'inin gerektirdiği company türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
     },
@@ -4640,7 +4600,7 @@
       "hubEntityId": "guide:hammadde-fiyati-nasil-karsilastirilir",
       "hubLabel": "Hammadde fiyatı nasıl karşılaştırılır?",
       "requiredKind": "factory",
-      "priorityScore": 80,
+      "priorityScore": 75,
       "status": "coverage_requirement",
       "rationale": "Hammadde fiyatı nasıl karşılaştırılır? çevresindeki repository grafiğinde Tedarik zinciri blueprint'inin gerektirdiği factory türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
     },
@@ -4650,7 +4610,7 @@
       "hubEntityId": "guide:hammadde-fiyati-nasil-karsilastirilir",
       "hubLabel": "Hammadde fiyatı nasıl karşılaştırılır?",
       "requiredKind": "product",
-      "priorityScore": 80,
+      "priorityScore": 75,
       "status": "coverage_requirement",
       "rationale": "Hammadde fiyatı nasıl karşılaştırılır? çevresindeki repository grafiğinde Tedarik zinciri blueprint'inin gerektirdiği product türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
     },
@@ -4660,7 +4620,7 @@
       "hubEntityId": "guide:hammadde-fiyati-nasil-karsilastirilir",
       "hubLabel": "Hammadde fiyatı nasıl karşılaştırılır?",
       "requiredKind": "raw_material",
-      "priorityScore": 80,
+      "priorityScore": 75,
       "status": "coverage_requirement",
       "rationale": "Hammadde fiyatı nasıl karşılaştırılır? çevresindeki repository grafiğinde Tedarik zinciri blueprint'inin gerektirdiği raw_material türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
     },
@@ -4670,219 +4630,9 @@
       "hubEntityId": "guide:hammadde-fiyati-nasil-karsilastirilir",
       "hubLabel": "Hammadde fiyatı nasıl karşılaştırılır?",
       "requiredKind": "supply_chain",
-      "priorityScore": 80,
+      "priorityScore": 75,
       "status": "coverage_requirement",
       "rationale": "Hammadde fiyatı nasıl karşılaştırılır? çevresindeki repository grafiğinde Tedarik zinciri blueprint'inin gerektirdiği supply_chain türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
-    },
-    {
-      "id": "gap:entity:government_program:guide:tesvik-basvurusuna-hazirlik:incentive",
-      "clusterKind": "government_program",
-      "hubEntityId": "guide:tesvik-basvurusuna-hazirlik",
-      "hubLabel": "Teşvik başvurusuna nasıl hazırlanılır?",
-      "requiredKind": "incentive",
-      "priorityScore": 78,
-      "status": "coverage_requirement",
-      "rationale": "Teşvik başvurusuna nasıl hazırlanılır? çevresindeki repository grafiğinde Kamu programı blueprint'inin gerektirdiği incentive türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
-    },
-    {
-      "id": "gap:entity:government_program:guide:tesvik-basvurusuna-hazirlik:industry",
-      "clusterKind": "government_program",
-      "hubEntityId": "guide:tesvik-basvurusuna-hazirlik",
-      "hubLabel": "Teşvik başvurusuna nasıl hazırlanılır?",
-      "requiredKind": "industry",
-      "priorityScore": 78,
-      "status": "coverage_requirement",
-      "rationale": "Teşvik başvurusuna nasıl hazırlanılır? çevresindeki repository grafiğinde Kamu programı blueprint'inin gerektirdiği industry türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
-    },
-    {
-      "id": "gap:entity:government_program:guide:tesvik-basvurusuna-hazirlik:investment_program",
-      "clusterKind": "government_program",
-      "hubEntityId": "guide:tesvik-basvurusuna-hazirlik",
-      "hubLabel": "Teşvik başvurusuna nasıl hazırlanılır?",
-      "requiredKind": "investment_program",
-      "priorityScore": 78,
-      "status": "coverage_requirement",
-      "rationale": "Teşvik başvurusuna nasıl hazırlanılır? çevresindeki repository grafiğinde Kamu programı blueprint'inin gerektirdiği investment_program türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
-    },
-    {
-      "id": "gap:entity:government_program:guide:tesvik-uygunluk-kontrol-listesi:incentive",
-      "clusterKind": "government_program",
-      "hubEntityId": "guide:tesvik-uygunluk-kontrol-listesi",
-      "hubLabel": "Teşvik uygunluğu nasıl ön değerlendirilir?",
-      "requiredKind": "incentive",
-      "priorityScore": 78,
-      "status": "coverage_requirement",
-      "rationale": "Teşvik uygunluğu nasıl ön değerlendirilir? çevresindeki repository grafiğinde Kamu programı blueprint'inin gerektirdiği incentive türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
-    },
-    {
-      "id": "gap:entity:government_program:guide:tesvik-uygunluk-kontrol-listesi:industry",
-      "clusterKind": "government_program",
-      "hubEntityId": "guide:tesvik-uygunluk-kontrol-listesi",
-      "hubLabel": "Teşvik uygunluğu nasıl ön değerlendirilir?",
-      "requiredKind": "industry",
-      "priorityScore": 78,
-      "status": "coverage_requirement",
-      "rationale": "Teşvik uygunluğu nasıl ön değerlendirilir? çevresindeki repository grafiğinde Kamu programı blueprint'inin gerektirdiği industry türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
-    },
-    {
-      "id": "gap:entity:government_program:guide:tesvik-uygunluk-kontrol-listesi:investment_program",
-      "clusterKind": "government_program",
-      "hubEntityId": "guide:tesvik-uygunluk-kontrol-listesi",
-      "hubLabel": "Teşvik uygunluğu nasıl ön değerlendirilir?",
-      "requiredKind": "investment_program",
-      "priorityScore": 78,
-      "status": "coverage_requirement",
-      "rationale": "Teşvik uygunluğu nasıl ön değerlendirilir? çevresindeki repository grafiğinde Kamu programı blueprint'inin gerektirdiği investment_program türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
-    },
-    {
-      "id": "gap:entity:supply_chain:guide:fiyat-serisi-nasil-okunur:city",
-      "clusterKind": "supply_chain",
-      "hubEntityId": "guide:fiyat-serisi-nasil-okunur",
-      "hubLabel": "Bir fiyat serisi nasıl doğru okunur?",
-      "requiredKind": "city",
-      "priorityScore": 78,
-      "status": "coverage_requirement",
-      "rationale": "Bir fiyat serisi nasıl doğru okunur? çevresindeki repository grafiğinde Tedarik zinciri blueprint'inin gerektirdiği city türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
-    },
-    {
-      "id": "gap:entity:supply_chain:guide:fiyat-serisi-nasil-okunur:company",
-      "clusterKind": "supply_chain",
-      "hubEntityId": "guide:fiyat-serisi-nasil-okunur",
-      "hubLabel": "Bir fiyat serisi nasıl doğru okunur?",
-      "requiredKind": "company",
-      "priorityScore": 78,
-      "status": "coverage_requirement",
-      "rationale": "Bir fiyat serisi nasıl doğru okunur? çevresindeki repository grafiğinde Tedarik zinciri blueprint'inin gerektirdiği company türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
-    },
-    {
-      "id": "gap:entity:supply_chain:guide:fiyat-serisi-nasil-okunur:factory",
-      "clusterKind": "supply_chain",
-      "hubEntityId": "guide:fiyat-serisi-nasil-okunur",
-      "hubLabel": "Bir fiyat serisi nasıl doğru okunur?",
-      "requiredKind": "factory",
-      "priorityScore": 78,
-      "status": "coverage_requirement",
-      "rationale": "Bir fiyat serisi nasıl doğru okunur? çevresindeki repository grafiğinde Tedarik zinciri blueprint'inin gerektirdiği factory türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
-    },
-    {
-      "id": "gap:entity:supply_chain:guide:fiyat-serisi-nasil-okunur:product",
-      "clusterKind": "supply_chain",
-      "hubEntityId": "guide:fiyat-serisi-nasil-okunur",
-      "hubLabel": "Bir fiyat serisi nasıl doğru okunur?",
-      "requiredKind": "product",
-      "priorityScore": 78,
-      "status": "coverage_requirement",
-      "rationale": "Bir fiyat serisi nasıl doğru okunur? çevresindeki repository grafiğinde Tedarik zinciri blueprint'inin gerektirdiği product türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
-    },
-    {
-      "id": "gap:entity:supply_chain:guide:fiyat-serisi-nasil-okunur:raw_material",
-      "clusterKind": "supply_chain",
-      "hubEntityId": "guide:fiyat-serisi-nasil-okunur",
-      "hubLabel": "Bir fiyat serisi nasıl doğru okunur?",
-      "requiredKind": "raw_material",
-      "priorityScore": 78,
-      "status": "coverage_requirement",
-      "rationale": "Bir fiyat serisi nasıl doğru okunur? çevresindeki repository grafiğinde Tedarik zinciri blueprint'inin gerektirdiği raw_material türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
-    },
-    {
-      "id": "gap:entity:supply_chain:guide:fiyat-serisi-nasil-okunur:supply_chain",
-      "clusterKind": "supply_chain",
-      "hubEntityId": "guide:fiyat-serisi-nasil-okunur",
-      "hubLabel": "Bir fiyat serisi nasıl doğru okunur?",
-      "requiredKind": "supply_chain",
-      "priorityScore": 78,
-      "status": "coverage_requirement",
-      "rationale": "Bir fiyat serisi nasıl doğru okunur? çevresindeki repository grafiğinde Tedarik zinciri blueprint'inin gerektirdiği supply_chain türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
-    },
-    {
-      "id": "gap:entity:export:guide:ihracata-hazirlik-kontrol-listesi:company",
-      "clusterKind": "export",
-      "hubEntityId": "guide:ihracata-hazirlik-kontrol-listesi",
-      "hubLabel": "İhracata hazırlık kontrol listesi nasıl oluşturulur?",
-      "requiredKind": "company",
-      "priorityScore": 76,
-      "status": "coverage_requirement",
-      "rationale": "İhracata hazırlık kontrol listesi nasıl oluşturulur? çevresindeki repository grafiğinde İhracat blueprint'inin gerektirdiği company türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
-    },
-    {
-      "id": "gap:entity:export:guide:ihracata-hazirlik-kontrol-listesi:industry",
-      "clusterKind": "export",
-      "hubEntityId": "guide:ihracata-hazirlik-kontrol-listesi",
-      "hubLabel": "İhracata hazırlık kontrol listesi nasıl oluşturulur?",
-      "requiredKind": "industry",
-      "priorityScore": 76,
-      "status": "coverage_requirement",
-      "rationale": "İhracata hazırlık kontrol listesi nasıl oluşturulur? çevresindeki repository grafiğinde İhracat blueprint'inin gerektirdiği industry türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
-    },
-    {
-      "id": "gap:entity:export:guide:ihracata-hazirlik-kontrol-listesi:product",
-      "clusterKind": "export",
-      "hubEntityId": "guide:ihracata-hazirlik-kontrol-listesi",
-      "hubLabel": "İhracata hazırlık kontrol listesi nasıl oluşturulur?",
-      "requiredKind": "product",
-      "priorityScore": 76,
-      "status": "coverage_requirement",
-      "rationale": "İhracata hazırlık kontrol listesi nasıl oluşturulur? çevresindeki repository grafiğinde İhracat blueprint'inin gerektirdiği product türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
-    },
-    {
-      "id": "gap:entity:government_program:guide:tesvik-basvurusu-gerekli-belgeler:incentive",
-      "clusterKind": "government_program",
-      "hubEntityId": "guide:tesvik-basvurusu-gerekli-belgeler",
-      "hubLabel": "Teşvik başvuru belgeleri nasıl yönetilir?",
-      "requiredKind": "incentive",
-      "priorityScore": 76,
-      "status": "coverage_requirement",
-      "rationale": "Teşvik başvuru belgeleri nasıl yönetilir? çevresindeki repository grafiğinde Kamu programı blueprint'inin gerektirdiği incentive türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
-    },
-    {
-      "id": "gap:entity:government_program:guide:tesvik-basvurusu-gerekli-belgeler:industry",
-      "clusterKind": "government_program",
-      "hubEntityId": "guide:tesvik-basvurusu-gerekli-belgeler",
-      "hubLabel": "Teşvik başvuru belgeleri nasıl yönetilir?",
-      "requiredKind": "industry",
-      "priorityScore": 76,
-      "status": "coverage_requirement",
-      "rationale": "Teşvik başvuru belgeleri nasıl yönetilir? çevresindeki repository grafiğinde Kamu programı blueprint'inin gerektirdiği industry türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
-    },
-    {
-      "id": "gap:entity:government_program:guide:tesvik-basvurusu-gerekli-belgeler:investment_program",
-      "clusterKind": "government_program",
-      "hubEntityId": "guide:tesvik-basvurusu-gerekli-belgeler",
-      "hubLabel": "Teşvik başvuru belgeleri nasıl yönetilir?",
-      "requiredKind": "investment_program",
-      "priorityScore": 76,
-      "status": "coverage_requirement",
-      "rationale": "Teşvik başvuru belgeleri nasıl yönetilir? çevresindeki repository grafiğinde Kamu programı blueprint'inin gerektirdiği investment_program türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
-    },
-    {
-      "id": "gap:entity:export:guide:ihracat-destekleri-resmi-kaynaklar:company",
-      "clusterKind": "export",
-      "hubEntityId": "guide:ihracat-destekleri-resmi-kaynaklar",
-      "hubLabel": "İhracat destekleri hangi resmî kaynaklardan izlenir?",
-      "requiredKind": "company",
-      "priorityScore": 74,
-      "status": "coverage_requirement",
-      "rationale": "İhracat destekleri hangi resmî kaynaklardan izlenir? çevresindeki repository grafiğinde İhracat blueprint'inin gerektirdiği company türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
-    },
-    {
-      "id": "gap:entity:export:guide:ihracat-destekleri-resmi-kaynaklar:industry",
-      "clusterKind": "export",
-      "hubEntityId": "guide:ihracat-destekleri-resmi-kaynaklar",
-      "hubLabel": "İhracat destekleri hangi resmî kaynaklardan izlenir?",
-      "requiredKind": "industry",
-      "priorityScore": 74,
-      "status": "coverage_requirement",
-      "rationale": "İhracat destekleri hangi resmî kaynaklardan izlenir? çevresindeki repository grafiğinde İhracat blueprint'inin gerektirdiği industry türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
-    },
-    {
-      "id": "gap:entity:export:guide:ihracat-destekleri-resmi-kaynaklar:product",
-      "clusterKind": "export",
-      "hubEntityId": "guide:ihracat-destekleri-resmi-kaynaklar",
-      "hubLabel": "İhracat destekleri hangi resmî kaynaklardan izlenir?",
-      "requiredKind": "product",
-      "priorityScore": 74,
-      "status": "coverage_requirement",
-      "rationale": "İhracat destekleri hangi resmî kaynaklardan izlenir? çevresindeki repository grafiğinde İhracat blueprint'inin gerektirdiği product türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
     },
     {
       "id": "gap:entity:artificial_intelligence:ai-product:puan-ai:ai_tool",
@@ -4945,6 +4695,126 @@
       "rationale": "TesvikAI çevresindeki repository grafiğinde Yapay zekâ blueprint'inin gerektirdiği technology türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
     },
     {
+      "id": "gap:entity:government_program:guide:tesvik-basvurusuna-hazirlik:incentive",
+      "clusterKind": "government_program",
+      "hubEntityId": "guide:tesvik-basvurusuna-hazirlik",
+      "hubLabel": "Teşvik başvurusuna nasıl hazırlanılır?",
+      "requiredKind": "incentive",
+      "priorityScore": 73,
+      "status": "coverage_requirement",
+      "rationale": "Teşvik başvurusuna nasıl hazırlanılır? çevresindeki repository grafiğinde Kamu programı blueprint'inin gerektirdiği incentive türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
+    },
+    {
+      "id": "gap:entity:government_program:guide:tesvik-basvurusuna-hazirlik:industry",
+      "clusterKind": "government_program",
+      "hubEntityId": "guide:tesvik-basvurusuna-hazirlik",
+      "hubLabel": "Teşvik başvurusuna nasıl hazırlanılır?",
+      "requiredKind": "industry",
+      "priorityScore": 73,
+      "status": "coverage_requirement",
+      "rationale": "Teşvik başvurusuna nasıl hazırlanılır? çevresindeki repository grafiğinde Kamu programı blueprint'inin gerektirdiği industry türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
+    },
+    {
+      "id": "gap:entity:government_program:guide:tesvik-basvurusuna-hazirlik:investment_program",
+      "clusterKind": "government_program",
+      "hubEntityId": "guide:tesvik-basvurusuna-hazirlik",
+      "hubLabel": "Teşvik başvurusuna nasıl hazırlanılır?",
+      "requiredKind": "investment_program",
+      "priorityScore": 73,
+      "status": "coverage_requirement",
+      "rationale": "Teşvik başvurusuna nasıl hazırlanılır? çevresindeki repository grafiğinde Kamu programı blueprint'inin gerektirdiği investment_program türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
+    },
+    {
+      "id": "gap:entity:government_program:guide:tesvik-uygunluk-kontrol-listesi:incentive",
+      "clusterKind": "government_program",
+      "hubEntityId": "guide:tesvik-uygunluk-kontrol-listesi",
+      "hubLabel": "Teşvik uygunluğu nasıl ön değerlendirilir?",
+      "requiredKind": "incentive",
+      "priorityScore": 73,
+      "status": "coverage_requirement",
+      "rationale": "Teşvik uygunluğu nasıl ön değerlendirilir? çevresindeki repository grafiğinde Kamu programı blueprint'inin gerektirdiği incentive türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
+    },
+    {
+      "id": "gap:entity:government_program:guide:tesvik-uygunluk-kontrol-listesi:industry",
+      "clusterKind": "government_program",
+      "hubEntityId": "guide:tesvik-uygunluk-kontrol-listesi",
+      "hubLabel": "Teşvik uygunluğu nasıl ön değerlendirilir?",
+      "requiredKind": "industry",
+      "priorityScore": 73,
+      "status": "coverage_requirement",
+      "rationale": "Teşvik uygunluğu nasıl ön değerlendirilir? çevresindeki repository grafiğinde Kamu programı blueprint'inin gerektirdiği industry türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
+    },
+    {
+      "id": "gap:entity:government_program:guide:tesvik-uygunluk-kontrol-listesi:investment_program",
+      "clusterKind": "government_program",
+      "hubEntityId": "guide:tesvik-uygunluk-kontrol-listesi",
+      "hubLabel": "Teşvik uygunluğu nasıl ön değerlendirilir?",
+      "requiredKind": "investment_program",
+      "priorityScore": 73,
+      "status": "coverage_requirement",
+      "rationale": "Teşvik uygunluğu nasıl ön değerlendirilir? çevresindeki repository grafiğinde Kamu programı blueprint'inin gerektirdiği investment_program türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
+    },
+    {
+      "id": "gap:entity:supply_chain:guide:fiyat-serisi-nasil-okunur:city",
+      "clusterKind": "supply_chain",
+      "hubEntityId": "guide:fiyat-serisi-nasil-okunur",
+      "hubLabel": "Bir fiyat serisi nasıl doğru okunur?",
+      "requiredKind": "city",
+      "priorityScore": 73,
+      "status": "coverage_requirement",
+      "rationale": "Bir fiyat serisi nasıl doğru okunur? çevresindeki repository grafiğinde Tedarik zinciri blueprint'inin gerektirdiği city türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
+    },
+    {
+      "id": "gap:entity:supply_chain:guide:fiyat-serisi-nasil-okunur:company",
+      "clusterKind": "supply_chain",
+      "hubEntityId": "guide:fiyat-serisi-nasil-okunur",
+      "hubLabel": "Bir fiyat serisi nasıl doğru okunur?",
+      "requiredKind": "company",
+      "priorityScore": 73,
+      "status": "coverage_requirement",
+      "rationale": "Bir fiyat serisi nasıl doğru okunur? çevresindeki repository grafiğinde Tedarik zinciri blueprint'inin gerektirdiği company türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
+    },
+    {
+      "id": "gap:entity:supply_chain:guide:fiyat-serisi-nasil-okunur:factory",
+      "clusterKind": "supply_chain",
+      "hubEntityId": "guide:fiyat-serisi-nasil-okunur",
+      "hubLabel": "Bir fiyat serisi nasıl doğru okunur?",
+      "requiredKind": "factory",
+      "priorityScore": 73,
+      "status": "coverage_requirement",
+      "rationale": "Bir fiyat serisi nasıl doğru okunur? çevresindeki repository grafiğinde Tedarik zinciri blueprint'inin gerektirdiği factory türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
+    },
+    {
+      "id": "gap:entity:supply_chain:guide:fiyat-serisi-nasil-okunur:product",
+      "clusterKind": "supply_chain",
+      "hubEntityId": "guide:fiyat-serisi-nasil-okunur",
+      "hubLabel": "Bir fiyat serisi nasıl doğru okunur?",
+      "requiredKind": "product",
+      "priorityScore": 73,
+      "status": "coverage_requirement",
+      "rationale": "Bir fiyat serisi nasıl doğru okunur? çevresindeki repository grafiğinde Tedarik zinciri blueprint'inin gerektirdiği product türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
+    },
+    {
+      "id": "gap:entity:supply_chain:guide:fiyat-serisi-nasil-okunur:raw_material",
+      "clusterKind": "supply_chain",
+      "hubEntityId": "guide:fiyat-serisi-nasil-okunur",
+      "hubLabel": "Bir fiyat serisi nasıl doğru okunur?",
+      "requiredKind": "raw_material",
+      "priorityScore": 73,
+      "status": "coverage_requirement",
+      "rationale": "Bir fiyat serisi nasıl doğru okunur? çevresindeki repository grafiğinde Tedarik zinciri blueprint'inin gerektirdiği raw_material türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
+    },
+    {
+      "id": "gap:entity:supply_chain:guide:fiyat-serisi-nasil-okunur:supply_chain",
+      "clusterKind": "supply_chain",
+      "hubEntityId": "guide:fiyat-serisi-nasil-okunur",
+      "hubLabel": "Bir fiyat serisi nasıl doğru okunur?",
+      "requiredKind": "supply_chain",
+      "priorityScore": 73,
+      "status": "coverage_requirement",
+      "rationale": "Bir fiyat serisi nasıl doğru okunur? çevresindeki repository grafiğinde Tedarik zinciri blueprint'inin gerektirdiği supply_chain türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
+    },
+    {
       "id": "gap:entity:artificial_intelligence:ai-product:fiyat-ai:ai_tool",
       "clusterKind": "artificial_intelligence",
       "hubEntityId": "ai-product:fiyat-ai",
@@ -5003,6 +4873,186 @@
       "priorityScore": 71,
       "status": "coverage_requirement",
       "rationale": "IhracatAI çevresindeki repository grafiğinde Yapay zekâ blueprint'inin gerektirdiği technology türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
+    },
+    {
+      "id": "gap:entity:export:guide:ihracata-hazirlik-kontrol-listesi:company",
+      "clusterKind": "export",
+      "hubEntityId": "guide:ihracata-hazirlik-kontrol-listesi",
+      "hubLabel": "İhracata hazırlık kontrol listesi nasıl oluşturulur?",
+      "requiredKind": "company",
+      "priorityScore": 71,
+      "status": "coverage_requirement",
+      "rationale": "İhracata hazırlık kontrol listesi nasıl oluşturulur? çevresindeki repository grafiğinde İhracat blueprint'inin gerektirdiği company türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
+    },
+    {
+      "id": "gap:entity:export:guide:ihracata-hazirlik-kontrol-listesi:industry",
+      "clusterKind": "export",
+      "hubEntityId": "guide:ihracata-hazirlik-kontrol-listesi",
+      "hubLabel": "İhracata hazırlık kontrol listesi nasıl oluşturulur?",
+      "requiredKind": "industry",
+      "priorityScore": 71,
+      "status": "coverage_requirement",
+      "rationale": "İhracata hazırlık kontrol listesi nasıl oluşturulur? çevresindeki repository grafiğinde İhracat blueprint'inin gerektirdiği industry türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
+    },
+    {
+      "id": "gap:entity:export:guide:ihracata-hazirlik-kontrol-listesi:product",
+      "clusterKind": "export",
+      "hubEntityId": "guide:ihracata-hazirlik-kontrol-listesi",
+      "hubLabel": "İhracata hazırlık kontrol listesi nasıl oluşturulur?",
+      "requiredKind": "product",
+      "priorityScore": 71,
+      "status": "coverage_requirement",
+      "rationale": "İhracata hazırlık kontrol listesi nasıl oluşturulur? çevresindeki repository grafiğinde İhracat blueprint'inin gerektirdiği product türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
+    },
+    {
+      "id": "gap:entity:government_program:guide:tesvik-basvurusu-gerekli-belgeler:incentive",
+      "clusterKind": "government_program",
+      "hubEntityId": "guide:tesvik-basvurusu-gerekli-belgeler",
+      "hubLabel": "Teşvik başvuru belgeleri nasıl yönetilir?",
+      "requiredKind": "incentive",
+      "priorityScore": 71,
+      "status": "coverage_requirement",
+      "rationale": "Teşvik başvuru belgeleri nasıl yönetilir? çevresindeki repository grafiğinde Kamu programı blueprint'inin gerektirdiği incentive türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
+    },
+    {
+      "id": "gap:entity:government_program:guide:tesvik-basvurusu-gerekli-belgeler:industry",
+      "clusterKind": "government_program",
+      "hubEntityId": "guide:tesvik-basvurusu-gerekli-belgeler",
+      "hubLabel": "Teşvik başvuru belgeleri nasıl yönetilir?",
+      "requiredKind": "industry",
+      "priorityScore": 71,
+      "status": "coverage_requirement",
+      "rationale": "Teşvik başvuru belgeleri nasıl yönetilir? çevresindeki repository grafiğinde Kamu programı blueprint'inin gerektirdiği industry türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
+    },
+    {
+      "id": "gap:entity:government_program:guide:tesvik-basvurusu-gerekli-belgeler:investment_program",
+      "clusterKind": "government_program",
+      "hubEntityId": "guide:tesvik-basvurusu-gerekli-belgeler",
+      "hubLabel": "Teşvik başvuru belgeleri nasıl yönetilir?",
+      "requiredKind": "investment_program",
+      "priorityScore": 71,
+      "status": "coverage_requirement",
+      "rationale": "Teşvik başvuru belgeleri nasıl yönetilir? çevresindeki repository grafiğinde Kamu programı blueprint'inin gerektirdiği investment_program türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
+    },
+    {
+      "id": "gap:entity:export:guide:ihracat-destekleri-resmi-kaynaklar:company",
+      "clusterKind": "export",
+      "hubEntityId": "guide:ihracat-destekleri-resmi-kaynaklar",
+      "hubLabel": "İhracat destekleri hangi resmî kaynaklardan izlenir?",
+      "requiredKind": "company",
+      "priorityScore": 69,
+      "status": "coverage_requirement",
+      "rationale": "İhracat destekleri hangi resmî kaynaklardan izlenir? çevresindeki repository grafiğinde İhracat blueprint'inin gerektirdiği company türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
+    },
+    {
+      "id": "gap:entity:export:guide:ihracat-destekleri-resmi-kaynaklar:industry",
+      "clusterKind": "export",
+      "hubEntityId": "guide:ihracat-destekleri-resmi-kaynaklar",
+      "hubLabel": "İhracat destekleri hangi resmî kaynaklardan izlenir?",
+      "requiredKind": "industry",
+      "priorityScore": 69,
+      "status": "coverage_requirement",
+      "rationale": "İhracat destekleri hangi resmî kaynaklardan izlenir? çevresindeki repository grafiğinde İhracat blueprint'inin gerektirdiği industry türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
+    },
+    {
+      "id": "gap:entity:export:guide:ihracat-destekleri-resmi-kaynaklar:product",
+      "clusterKind": "export",
+      "hubEntityId": "guide:ihracat-destekleri-resmi-kaynaklar",
+      "hubLabel": "İhracat destekleri hangi resmî kaynaklardan izlenir?",
+      "requiredKind": "product",
+      "priorityScore": 69,
+      "status": "coverage_requirement",
+      "rationale": "İhracat destekleri hangi resmî kaynaklardan izlenir? çevresindeki repository grafiğinde İhracat blueprint'inin gerektirdiği product türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
+    },
+    {
+      "id": "gap:entity:investment:guide:kampanya-bilgisi-nasil-dogrulanir:company",
+      "clusterKind": "investment",
+      "hubEntityId": "guide:kampanya-bilgisi-nasil-dogrulanir",
+      "hubLabel": "Bir kart kampanyası nasıl doğrulanır?",
+      "requiredKind": "company",
+      "priorityScore": 69,
+      "status": "coverage_requirement",
+      "rationale": "Bir kart kampanyası nasıl doğrulanır? çevresindeki repository grafiğinde Yatırım blueprint'inin gerektirdiği company türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
+    },
+    {
+      "id": "gap:entity:investment:guide:kampanya-bilgisi-nasil-dogrulanir:industry",
+      "clusterKind": "investment",
+      "hubEntityId": "guide:kampanya-bilgisi-nasil-dogrulanir",
+      "hubLabel": "Bir kart kampanyası nasıl doğrulanır?",
+      "requiredKind": "industry",
+      "priorityScore": 69,
+      "status": "coverage_requirement",
+      "rationale": "Bir kart kampanyası nasıl doğrulanır? çevresindeki repository grafiğinde Yatırım blueprint'inin gerektirdiği industry türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
+    },
+    {
+      "id": "gap:entity:investment:guide:kampanya-bilgisi-nasil-dogrulanir:investment_program",
+      "clusterKind": "investment",
+      "hubEntityId": "guide:kampanya-bilgisi-nasil-dogrulanir",
+      "hubLabel": "Bir kart kampanyası nasıl doğrulanır?",
+      "requiredKind": "investment_program",
+      "priorityScore": 69,
+      "status": "coverage_requirement",
+      "rationale": "Bir kart kampanyası nasıl doğrulanır? çevresindeki repository grafiğinde Yatırım blueprint'inin gerektirdiği investment_program türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
+    },
+    {
+      "id": "gap:entity:investment:guide:taksit-ve-toplam-maliyet-rehberi:company",
+      "clusterKind": "investment",
+      "hubEntityId": "guide:taksit-ve-toplam-maliyet-rehberi",
+      "hubLabel": "Taksit ve toplam maliyet nasıl karşılaştırılır?",
+      "requiredKind": "company",
+      "priorityScore": 69,
+      "status": "coverage_requirement",
+      "rationale": "Taksit ve toplam maliyet nasıl karşılaştırılır? çevresindeki repository grafiğinde Yatırım blueprint'inin gerektirdiği company türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
+    },
+    {
+      "id": "gap:entity:investment:guide:taksit-ve-toplam-maliyet-rehberi:industry",
+      "clusterKind": "investment",
+      "hubEntityId": "guide:taksit-ve-toplam-maliyet-rehberi",
+      "hubLabel": "Taksit ve toplam maliyet nasıl karşılaştırılır?",
+      "requiredKind": "industry",
+      "priorityScore": 69,
+      "status": "coverage_requirement",
+      "rationale": "Taksit ve toplam maliyet nasıl karşılaştırılır? çevresindeki repository grafiğinde Yatırım blueprint'inin gerektirdiği industry türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
+    },
+    {
+      "id": "gap:entity:investment:guide:taksit-ve-toplam-maliyet-rehberi:investment_program",
+      "clusterKind": "investment",
+      "hubEntityId": "guide:taksit-ve-toplam-maliyet-rehberi",
+      "hubLabel": "Taksit ve toplam maliyet nasıl karşılaştırılır?",
+      "requiredKind": "investment_program",
+      "priorityScore": 69,
+      "status": "coverage_requirement",
+      "rationale": "Taksit ve toplam maliyet nasıl karşılaştırılır? çevresindeki repository grafiğinde Yatırım blueprint'inin gerektirdiği investment_program türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
+    },
+    {
+      "id": "gap:entity:investment:guide:online-alisveriste-kart-secimi:company",
+      "clusterKind": "investment",
+      "hubEntityId": "guide:online-alisveriste-kart-secimi",
+      "hubLabel": "Online alışverişte kart seçimi nasıl yapılır?",
+      "requiredKind": "company",
+      "priorityScore": 67,
+      "status": "coverage_requirement",
+      "rationale": "Online alışverişte kart seçimi nasıl yapılır? çevresindeki repository grafiğinde Yatırım blueprint'inin gerektirdiği company türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
+    },
+    {
+      "id": "gap:entity:investment:guide:online-alisveriste-kart-secimi:industry",
+      "clusterKind": "investment",
+      "hubEntityId": "guide:online-alisveriste-kart-secimi",
+      "hubLabel": "Online alışverişte kart seçimi nasıl yapılır?",
+      "requiredKind": "industry",
+      "priorityScore": 67,
+      "status": "coverage_requirement",
+      "rationale": "Online alışverişte kart seçimi nasıl yapılır? çevresindeki repository grafiğinde Yatırım blueprint'inin gerektirdiği industry türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
+    },
+    {
+      "id": "gap:entity:investment:guide:online-alisveriste-kart-secimi:investment_program",
+      "clusterKind": "investment",
+      "hubEntityId": "guide:online-alisveriste-kart-secimi",
+      "hubLabel": "Online alışverişte kart seçimi nasıl yapılır?",
+      "requiredKind": "investment_program",
+      "priorityScore": 67,
+      "status": "coverage_requirement",
+      "rationale": "Online alışverişte kart seçimi nasıl yapılır? çevresindeki repository grafiğinde Yatırım blueprint'inin gerektirdiği investment_program türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
     },
     {
       "id": "gap:entity:standard:standard:so-9001:government_institution",
@@ -5493,96 +5543,6 @@
       "priorityScore": 62,
       "status": "coverage_requirement",
       "rationale": "İzmit Rafinerisi (Kocaeli) çevresindeki repository grafiğinde Fabrika blueprint'inin gerektirdiği city türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
-    },
-    {
-      "id": "gap:entity:factory:factory:tupras:izmit-rafinerisi-kocaeli:machine",
-      "clusterKind": "factory",
-      "hubEntityId": "factory:tupras:izmit-rafinerisi-kocaeli",
-      "hubLabel": "İzmit Rafinerisi (Kocaeli)",
-      "requiredKind": "machine",
-      "priorityScore": 62,
-      "status": "coverage_requirement",
-      "rationale": "İzmit Rafinerisi (Kocaeli) çevresindeki repository grafiğinde Fabrika blueprint'inin gerektirdiği machine türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
-    },
-    {
-      "id": "gap:entity:factory:factory:tupras:izmit-rafinerisi-kocaeli:product",
-      "clusterKind": "factory",
-      "hubEntityId": "factory:tupras:izmit-rafinerisi-kocaeli",
-      "hubLabel": "İzmit Rafinerisi (Kocaeli)",
-      "requiredKind": "product",
-      "priorityScore": 62,
-      "status": "coverage_requirement",
-      "rationale": "İzmit Rafinerisi (Kocaeli) çevresindeki repository grafiğinde Fabrika blueprint'inin gerektirdiği product türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
-    },
-    {
-      "id": "gap:entity:factory:factory:kipas-holding:kahramanmaras-enerji-santralleri:city",
-      "clusterKind": "factory",
-      "hubEntityId": "factory:kipas-holding:kahramanmaras-enerji-santralleri",
-      "hubLabel": "Kahramanmaraş Enerji Santralleri",
-      "requiredKind": "city",
-      "priorityScore": 62,
-      "status": "coverage_requirement",
-      "rationale": "Kahramanmaraş Enerji Santralleri çevresindeki repository grafiğinde Fabrika blueprint'inin gerektirdiği city türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
-    },
-    {
-      "id": "gap:entity:factory:factory:kipas-holding:kahramanmaras-enerji-santralleri:machine",
-      "clusterKind": "factory",
-      "hubEntityId": "factory:kipas-holding:kahramanmaras-enerji-santralleri",
-      "hubLabel": "Kahramanmaraş Enerji Santralleri",
-      "requiredKind": "machine",
-      "priorityScore": 62,
-      "status": "coverage_requirement",
-      "rationale": "Kahramanmaraş Enerji Santralleri çevresindeki repository grafiğinde Fabrika blueprint'inin gerektirdiği machine türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
-    },
-    {
-      "id": "gap:entity:factory:factory:kipas-holding:kahramanmaras-enerji-santralleri:product",
-      "clusterKind": "factory",
-      "hubEntityId": "factory:kipas-holding:kahramanmaras-enerji-santralleri",
-      "hubLabel": "Kahramanmaraş Enerji Santralleri",
-      "requiredKind": "product",
-      "priorityScore": 62,
-      "status": "coverage_requirement",
-      "rationale": "Kahramanmaraş Enerji Santralleri çevresindeki repository grafiğinde Fabrika blueprint'inin gerektirdiği product türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
-    },
-    {
-      "id": "gap:entity:factory:factory:kipas-holding:kahramanmaras-entegre-tekstil-tesisi:city",
-      "clusterKind": "factory",
-      "hubEntityId": "factory:kipas-holding:kahramanmaras-entegre-tekstil-tesisi",
-      "hubLabel": "Kahramanmaraş Entegre Tekstil Tesisi",
-      "requiredKind": "city",
-      "priorityScore": 62,
-      "status": "coverage_requirement",
-      "rationale": "Kahramanmaraş Entegre Tekstil Tesisi çevresindeki repository grafiğinde Fabrika blueprint'inin gerektirdiği city türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
-    },
-    {
-      "id": "gap:entity:factory:factory:kipas-holding:kahramanmaras-entegre-tekstil-tesisi:machine",
-      "clusterKind": "factory",
-      "hubEntityId": "factory:kipas-holding:kahramanmaras-entegre-tekstil-tesisi",
-      "hubLabel": "Kahramanmaraş Entegre Tekstil Tesisi",
-      "requiredKind": "machine",
-      "priorityScore": 62,
-      "status": "coverage_requirement",
-      "rationale": "Kahramanmaraş Entegre Tekstil Tesisi çevresindeki repository grafiğinde Fabrika blueprint'inin gerektirdiği machine türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
-    },
-    {
-      "id": "gap:entity:factory:factory:kipas-holding:kahramanmaras-entegre-tekstil-tesisi:product",
-      "clusterKind": "factory",
-      "hubEntityId": "factory:kipas-holding:kahramanmaras-entegre-tekstil-tesisi",
-      "hubLabel": "Kahramanmaraş Entegre Tekstil Tesisi",
-      "requiredKind": "product",
-      "priorityScore": 62,
-      "status": "coverage_requirement",
-      "rationale": "Kahramanmaraş Entegre Tekstil Tesisi çevresindeki repository grafiğinde Fabrika blueprint'inin gerektirdiği product türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
-    },
-    {
-      "id": "gap:entity:factory:factory:tupras:k-r-kkale-rafinerisi:city",
-      "clusterKind": "factory",
-      "hubEntityId": "factory:tupras:k-r-kkale-rafinerisi",
-      "hubLabel": "Kırıkkale Rafinerisi",
-      "requiredKind": "city",
-      "priorityScore": 62,
-      "status": "coverage_requirement",
-      "rationale": "Kırıkkale Rafinerisi çevresindeki repository grafiğinde Fabrika blueprint'inin gerektirdiği city türü henüz kayıtlı değil. Bu kayıt, böyle bir gerçek dünya varlığının bulunmadığını söylemez."
     }
   ],
   "highestPriorityAuthorityCluster": {

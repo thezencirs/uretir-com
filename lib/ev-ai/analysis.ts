@@ -44,8 +44,11 @@ const KNOWN_CITIES = [
 
 function inferFromTitle(title: string) {
   let city: string | null = null;
+  const lower = title.toLocaleLowerCase("tr-TR");
   for (const candidate of KNOWN_CITIES) {
-    if (title.toLocaleLowerCase("tr-TR").includes(candidate.toLocaleLowerCase("tr-TR"))) {
+    const c = candidate.toLocaleLowerCase("tr-TR");
+    const re = new RegExp(`(^|[^\\p{L}])${c}(?=$|[^\\p{L}]|['’])`, "iu");
+    if (re.test(lower)) {
       city = candidate;
       break;
     }

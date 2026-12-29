@@ -200,15 +200,6 @@ const VEHICLE_HUB_CITIES:Array<{city:string;district:string}>=[
  {city:"Konya",district:"Selçuklu"}
 ];
 
-const PROPERTY_FALLBACK_PHOTOS=[
- "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=80",
- "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80",
- "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80",
- "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
- "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=900&q=80",
- "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=900&q=80"
-];
-
 const VEHICLE_FALLBACK_PHOTOS=[
  "https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=900&q=80",
  "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80",
@@ -223,7 +214,8 @@ export async function marketplaceDashboard(kind:MarketplaceKind):Promise<Marketp
  if(kind==="property"){
   const sourced=await getEvAIReport().catch(()=>null);
   const sourceListings=(sourced?.items??[]).map((item)=>{
-   const resolvedCity=item.city||detectCityFromText(item.title,item.sourceUrl)||"Türkiye Geneli";
+   const detectedCity=detectCityFromText(item.title,item.sourceUrl);
+   const resolvedCity=detectedCity||item.city||"Türkiye Geneli";
    const cleanedTitle=cleanPublicListingTitle(item.title,item.sourceUrl,resolvedCity==="Türkiye Geneli"?null:resolvedCity);
    const c=cityCenters[resolvedCity]||cityCenters["Ankara"];
    const [lat,lng]=jitterCoords(c,item.listingKey||cleanedTitle);

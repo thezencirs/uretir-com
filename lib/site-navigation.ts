@@ -32,6 +32,7 @@ export const siteNavigation = [
     description: "Üretir tarafından geliştirilen AI kanalları ve UretirAI ürünleri.",
     items: [
       { label: "UretirAI", href: "/uretir-ai" },
+      { label: "Uretir Çeviri", href: "/ceviri" },
       { label: "AI Profilleri (8)", href: "/kanallar" },
       { label: "HukukAI", href: "/hukuk-ai" },
       { label: "SağlıkAI", href: "/saglik-ai" },

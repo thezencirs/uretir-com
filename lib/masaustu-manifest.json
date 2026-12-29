@@ -1,5 +1,5 @@
 {
-    "updatedAt":  "2026-12-28T08:28:32.4214382Z",
+    "updatedAt":  "2026-12-29T18:00:48.3023816Z",
     "releaseTag":  "v2.1.0",
     "runtimeUrl":  "https://dotnet.microsoft.com/en-us/download/dotnet/10.0",
     "apps":  [
@@ -135,8 +135,8 @@
                                     ],
                      "notes":  "Uretir Masaüstü Paketi v2.1.0 — uretir.com tek tık güncelleme, açık kaynak lisans uyumu ve hata bildirim sistemi.",
                      "zipName":  "UretirStudio-v2.1.0-win.zip",
-                     "sizeBytes":  340597,
-                     "sha256":  "b4b22bf5f541dbbc167253a79365bcfbb2f8e6cb04a71fdd380325b750ad77ee",
+                     "sizeBytes":  342295,
+                     "sha256":  "0c1f2665c7dcb487a36a3985a01eccfe15bd8412201120fb8b98863425664bc2",
                      "downloadUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.1.0/UretirStudio-v2.1.0-win.zip",
                      "sumsUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.1.0/SHA256SUMS.txt",
                      "pageUrl":  "https://www.uretir.com/uretir-ai#uretir-studio",
@@ -167,6 +167,29 @@
                      "downloadUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.1.0/UretirTeleprompter-v2.1.0-win.zip",
                      "sumsUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.1.0/SHA256SUMS.txt",
                      "pageUrl":  "https://www.uretir.com/uretir-ai#uretir-teleprompter"
+                 },
+                 {
+                     "slug":  "uretir-ceviri",
+                     "name":  "Uretir Çeviri",
+                     "exeName":  "UretirCeviri.exe",
+                     "version":  "2.1.0",
+                     "tag":  "v2.1.0",
+                     "category":  "Dil \u0026 Yapay Zeka",
+                     "runtime":  "Windows 10/11 (.NET 10 Desktop)",
+                     "license":  "MIT (%100 Özgün Kod)",
+                     "summary":  "Her uygulamada çift Ctrl+C, ekran bölgesi OCR ve akıllı yüzen kartla anlık Türkçe çeviri + aralıklı tekrarlı (SM-2) kelime öğrenme stüdyosu.",
+                     "highlights":  [
+                                        "Çift Ctrl+C, Ctrl+Alt+C ve Kopyalayınca Oto-Çevir yüzen kartı (0% boşta CPU)",
+                                        "Ctrl+Alt+S yerel Windows OCR ile seçilemeyen görsel/uygulama metinlerini anında çevir",
+                                        "IPA telaffuz, CEFR kelimeler, SM-2 bilgi kartları, 4 şıklı quiz ve uretir.com/ceviri JSON eşitleme"
+                                    ],
+                     "notes":  "Uretir Masaüstü Paketi v2.1.0 — uretir.com tek tık güncelleme, açık kaynak lisans uyumu ve hata bildirim sistemi.",
+                     "zipName":  "UretirCeviri-v2.1.0-win.zip",
+                     "sizeBytes":  163175,
+                     "sha256":  "34b5f92ca7b0ec313a6670966070830c69fa186c571889e80c74b8643cdd7a84",
+                     "downloadUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.1.0/UretirCeviri-v2.1.0-win.zip",
+                     "sumsUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.1.0/SHA256SUMS.txt",
+                     "pageUrl":  "https://www.uretir.com/uretir-ai#uretir-ceviri"
                  }
              ]
 }

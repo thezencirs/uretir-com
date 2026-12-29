@@ -176,7 +176,7 @@ export function DesktopSuiteHub({
         </div>
       </div>
 
-      {/* Uygulama Kartları (7 Üretir Masaüstü Ürünü) */}
+      {/* Uygulama Kartları (8 Üretir Masaüstü Ürünü) */}
       <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {filteredApps.map((app, index) => {
           const primaryUrl = app.fullDownloadUrl ?? app.downloadUrl;
@@ -240,6 +240,16 @@ export function DesktopSuiteHub({
                     <Download size={14} />
                     {primaryLabel} ({app.tag})
                   </a>
+
+                  {app.slug === "uretir-ceviri" && (
+                    <a
+                      href="/ceviri"
+                      className="inline-flex min-h-9 w-full items-center justify-center gap-1.5 border border-[#769d32]/40 bg-[#c8f560]/15 px-3 text-[11px] font-bold text-[color:var(--foreground)] transition hover:border-[#769d32]"
+                    >
+                      <ArrowUpRight size={13} />
+                      Tarayıcıda Hemen Kullan (uretir.com/ceviri)
+                    </a>
+                  )}
 
                   {app.fullDownloadUrl && (
                     <a
@@ -323,7 +333,7 @@ export function DesktopSuiteHub({
           <p className="eyebrow">02 · Sıfır Telif Riski & Açık Lisans</p>
           <h3 className="font-display text-2xl">Tam lisans uyumu</h3>
           <p className="text-sm leading-6 text-muted">
-            UretirPin, UretirLine, UretirRef ve Uretir Teleprompter %100 özgün MIT kodudur. Uretir Arşiv ve Uretir Studio yalnızca değiştirilmemiş{" "}
+            UretirPin, UretirLine, UretirRef, Uretir Teleprompter ve Uretir Çeviri %100 özgün MIT kodudur. Uretir Arşiv ve Uretir Studio yalnızca değiştirilmemiş{" "}
             <strong>LGPL</strong> / <strong>Apache 2.0</strong> açık kaynak motorlarını ve sıfırdan sentezlenmiş telifsiz
             ses efektlerini lisans bildirimleriyle birlikte paketler.
           </p>
@@ -334,7 +344,7 @@ export function DesktopSuiteHub({
           <h3 className="font-display text-2xl">Hafif ve temiz kurulum</h3>
           <p className="text-sm leading-6 text-muted">
             İlk 4 uygulama Windows 10/11&apos;de hiçbir ek kurulum olmadan anında açılır. <strong>Uretir Oku</strong>,{" "}
-            <strong>Uretir Studio</strong> ve <strong>Uretir Teleprompter</strong> için bilgisayarınızda yoksa tek seferlik{" "}
+            <strong>Uretir Studio</strong>, <strong>Uretir Teleprompter</strong> ve <strong>Uretir Çeviri</strong> için bilgisayarınızda yoksa tek seferlik{" "}
             <a
               href={manifest.runtimeUrl}
               target="_blank"

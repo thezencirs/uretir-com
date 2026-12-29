@@ -14,12 +14,12 @@ export const revalidate = 600;
 export const metadata: Metadata = {
   title: "UretirAI — Herkes İçin Yapay Zekâ Köprüsü, Öğrenme Merkezi ve Üretir Ürünleri",
   description:
-    "Yapay zekâ ile günlük hayatın köprüsü: teknik terim olmadan Türkçe görev dönüştürücü, AI sözlüğü, meslek rehberleri, 45 saniyelik test, canlı AI gündemi ve 7 ücretsiz Üretir ürünü.",
+    "Yapay zekâ ile günlük hayatın köprüsü: teknik terim olmadan Türkçe görev dönüştürücü, AI sözlüğü, meslek rehberleri, 45 saniyelik test, canlı AI gündemi ve 8 ücretsiz Üretir ürünü.",
   alternates: { canonical: "/uretir-ai" },
   openGraph: {
     title: "UretirAI — Herkes İçin Yapay Zekâ ve Üretir Ürünleri",
     description:
-      "Yapay zekâyı bilmeden ilk adımını at: Türkçe görev dönüştürücü, kişisel AI yol haritası, AI sözlüğü, meslek rehberleri ve 7 ücretsiz Üretir yazılımı tek merkezde.",
+      "Yapay zekâyı bilmeden ilk adımını at: Türkçe görev dönüştürücü, kişisel AI yol haritası, AI sözlüğü, meslek rehberleri ve 8 ücretsiz Üretir yazılımı tek merkezde.",
     url: "/uretir-ai",
     type: "website",
   },
@@ -113,6 +113,12 @@ export default async function UretirAIPage() {
                 className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-5 text-xs font-bold text-[var(--foreground)] transition hover:border-[#c8f560]"
               >
                 Üretir Map (81 İl)
+              </Link>
+              <Link
+                href="/ceviri"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-5 text-xs font-bold text-[var(--foreground)] transition hover:border-[#c8f560]"
+              >
+                Uretir Çeviri (Web + OCR)
               </Link>
               <a
                 href="#urunler"

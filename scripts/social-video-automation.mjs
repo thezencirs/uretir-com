@@ -237,10 +237,7 @@ async function gatherLiveSlotData(slot) {
 
   // Load deduplication ledger so we only select fresh unpublished products and clean photos
   const dedupFile = path.resolve("reports", "social-media", "published-hashes.json");
-  const usedProductsSet = new Set([
-    "dyson 360 combi hepa+k-karbon hava temizleyici filtre",
-    "dyson combi360 2 al 1 öde ve 360 gün fiyat geçmişi radarı",
-  ]);
+  const usedProductsSet = new Set();
   const usedImagesSet = new Set();
   try {
     if (existsSync(dedupFile)) {
@@ -2929,80 +2926,48 @@ async function runSeparateCategoryPosts(targetCategory = null) {
 }
 
 /**
- * Dyson 360° Combi HEPA+K-Karbon Filter (COMBI360 2 Al 1 Öde) + HaberAI + Piyasa Hook & Fon Publisher
+ * İndirimAI + HaberAI + Piyasa Hook & Fon Publisher (telifsiz genel tanıtım şablonu)
  * Uses short headline voiceover + 2.2s musical fon interludes ("İndirimAI okudun fon -> HaberAI okudun fon")
  */
 async function runDysonCampaignSpecial(customPhotoPath = null) {
-  const uploadedScreenshot =
-    customPhotoPath ||
-    "C:\\Users\\zenci\\.gemini\\antigravity\\brain\\971abc53-8c08-48ce-98a0-2f2020bebe3a\\.user_uploaded\\media_1792238808334_66bedba6.png";
-  const publicDealImgPath = path.resolve("public", "images", "deals", "dyson-combi360.jpg");
-  await fs.mkdir(path.dirname(publicDealImgPath), { recursive: true });
-
-  if (existsSync(uploadedScreenshot)) {
-    try {
-      const meta = await sharp(uploadedScreenshot).metadata();
-      if (meta.width && meta.height) {
-        const isChatScreenshot = meta.height / meta.width > 1.8 && !customPhotoPath;
-        const extractBox = isChatScreenshot
-          ? {
-              left: Math.round(meta.width * 0.58),
-              top: Math.round(meta.height * 0.45),
-              width: Math.round(meta.width * 0.39),
-              height: Math.round(meta.height * 0.39),
-            }
-          : {
-              left: 0,
-              top: 0,
-              width: meta.width,
-              height: meta.height,
-            };
-        await sharp(uploadedScreenshot)
-          .extract(extractBox)
-          .resize(920, 600, { fit: "contain", background: { r: 255, g: 255, b: 255, alpha: 1 } })
-          .jpeg({ quality: 92 })
-          .toFile(publicDealImgPath);
-      }
-    } catch (cropErr) {
-      console.warn("Dyson ürün fotoğrafı kırpma uyarısı:", cropErr?.message || cropErr);
-    }
-  }
+  const customImg = customPhotoPath && existsSync(customPhotoPath) ? customPhotoPath : undefined;
 
   const dysonSlotData = {
-    slot: "dyson-combi360",
-    label: "GÜNÜN KANCASI · İNDİRİMAI DYSON & HABERAI 81 İL HARİTASI",
+    slot: "indirim-haber-ozet",
+    label: "GÜNÜN ÖZETİ · İNDİRİMAI FİYAT GEÇMİŞİ & HABERAI 81 İL HARİTASI",
     targetUrl: "https://www.uretir.com/indirim-ai",
     whatsappTargetKey: "indirimai",
     voice: "tr-TR-AhmetNeural",
     customCaption: [
-      `🔥 Bu Fırsatı Kaçıran Üzülür! Dyson'da 2 Al 1 Öde + 81 İl Gündem Haritası`,
+      `📊 Üretir Günlük Özet: 360 Günlük Fiyat Geçmişi + 81 İl Gündem Haritası`,
       ``,
-      `📌 İndirimAI: Dyson 360° Combi HEPA + K-Karbon Filtre · COMBI360 Koduyla Adet 1.949,50 TL (-%50)`,
-      `🗺️ HaberAI: 81 İl İnteraktif Türkiye Haritasında Sıcak Gündem`,
-      `📊 FinansAI & PuanAI: Canlı Piyasa ve 10.000 TL'ye Varan Kart Kampanyaları`,
+      `📌 İndirimAI: 30 / 90 / 360 Günlük Şeffaf Fiyat Geçmişi ve Sepet Karşılaştırma (#işbirliği)`,
+      `🗺️ HaberAI: 81 İl İnteraktif Türkiye Haritasında Kaynaklı Gündem`,
+      `📈 FinansAI & PuanAI: Resmî TCMB Kurları ve Banka Kampanyaları`,
       ``,
-      `🌐 Doğrulanmış veriler ve haritalar: www.uretir.com (Profildeki bağlantıda)`,
+      `🌐 Doğrulanmış veriler ve haritalar: www.uretir.com`,
       ``,
-      `#Dyson #İndirimAI #HaberAI #Kampanya #COMBI360 #Fırsat #TürkiyeHaritası #Üretir #Keşfet`,
+      `#İndirimAI #HaberAI #FinansAI #PuanAI #TürkiyeHaritası #Üretir #Keşfet`,
     ].join("\n"),
     scenes: [
       {
-        kicker: "GÜNÜN KANCASI · İNDİRİMAI FIRSATI",
-        title: "Dyson 360° Combi HEPA+K-Karbon Filtrede 2 Al 1 Öde Fırsatı",
-        sub: "Sepette COMBI360 Kupon Koduyla Adet Başına 1.949,50 TL (-%50)",
-        highlight: "ADET: 1.949,50 TL (-%50)",
-        statLeft: "Kupon Kodu: COMBI360",
-        statRight: "Liste: 3.899,00 TL",
+        kicker: "FİYAT GEÇMİŞİ · İNDİRİMAI ANALİZİ",
+        title: "30 / 90 / 360 Günlük Fiyat Geçmişiyle Gerçek Fırsatları Ayırt Edin",
+        sub: "Kargo Dahil Sepet Karşılaştırma ve Şeffaf Fiyat Takip Rehberi",
+        highlight: "URETIR.COM/INDIRIM-AI",
+        statLeft: "30 · 90 · 360 Gün",
+        statRight: "Şeffaf Analiz",
         accent: "#f6ad55",
         bg1: "#26170b",
         bg2: "#0f0904",
-        localPhotoPath: existsSync(publicDealImgPath) ? publicDealImgPath : uploadedScreenshot,
-        photoTag: "İNDİRİMAI · GERÇEK ÜRÜN GÖRSELİ",
-        graphLabel: "DYSON FİLTRE BİRİM FİYAT DÜŞÜŞ GRAFİĞİ (TL)",
-        graphStartLabel: "Tekli Liste: 3.899 TL",
-        graphEndLabel: "COMBI360: 1.949,50 TL",
+        localPhotoPath: customImg,
+        photoUrl: "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=1200&q=85",
+        photoTag: "İNDİRİMAI · FİYAT GEÇMİŞİ RADARI",
+        graphLabel: "360 GÜNLÜK FİYAT GEÇMİŞİ KIYASLAMASI",
+        graphStartLabel: "Dönem Tavanı",
+        graphEndLabel: "Gerçek Dip",
         graphTrend: "down",
-        speech: "Bu fiyatı kaçıran üzülür! İndirim A İ'de Dyson filtrede iki al bir öde fırsatı!",
+        speech: "İndirim A İ ile üç yüz altmış günlük fiyat geçmişini saniyeler içinde karşılaştırın.",
       },
       {
         kicker: "81 İL HARİTASI · HABERAI GÜNDEM",
@@ -3025,18 +2990,19 @@ async function runDysonCampaignSpecial(customPhotoPath = null) {
       {
         kicker: "CANLI VERİ MERKEZİ · URETIR.COM",
         title: "İndirim, Haber Haritası, Finans, Araç ve Konut Tek Ekranda",
-        sub: "COMBI360 Kupon Kodu ve 81 İl Haritası İçin Hemen Ziyaret Edin",
+        sub: "81 İl Haritası ve Resmî Veri Araçları İçin Hemen Ziyaret Edin",
         highlight: "WWW.URETIR.COM",
         statLeft: "Instagram: @uretirai",
-        statRight: "WhatsApp: 6 Kanal",
+        statRight: "7 Ücretsiz Araç",
         accent: "#4fd1c5",
         bg1: "#0c2224",
         bg2: "#050f10",
-        localPhotoPath: existsSync(publicDealImgPath) ? publicDealImgPath : uploadedScreenshot,
+        localPhotoPath: customImg,
+        photoUrl: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=85",
         photoTag: "DOĞRULANMIŞ VERİ MERKEZİ · URETIR.COM",
-        graphLabel: "NET KULLANICI TASARRUF VE VERİ AKIŞI",
-        graphStartLabel: "Standart Sepet",
-        graphEndLabel: "%50 Net Avantaj",
+        graphLabel: "DOĞRULANMIŞ VERİ VE ANALİZ AKIŞI",
+        graphStartLabel: "Resmî Kaynak",
+        graphEndLabel: "Şeffaf Özet",
         graphTrend: "up",
         speech: "Kupon kodları ve seksen bir il haritası için adres: üretir nokta com.",
       },
@@ -3240,7 +3206,7 @@ async function pollTelegramBotInteractive(state) {
 }
 
 async function runEightCategoriesFonShowcase() {
-  const publicDealImgPath = path.resolve("public", "images", "deals", "dyson-combi360.jpg");
+  const publicDealImgPath = "";
   const eightCatSlotData = {
     slot: "8kategori-fon",
     label: "8 BAĞIMSIZ KATEGORİ · HABERAI, PUANAI, İNDİRİMAI, FİNANSAI, SPORAI, OYUNAI, ARABAAI, EVAI",
@@ -3252,12 +3218,12 @@ async function runEightCategoriesFonShowcase() {
       ``,
       `🗺️ 1) HaberAI: 81 İl İnteraktif Türkiye Gündem Haritası (uretir.com/haber-ai)`,
       `💳 2) PuanAI: Bankaların Resmî Kredi Kartı Puan & Taksit Karşılaştırması (uretir.com/puan-ai)`,
-      `🔥 3) İndirimAI: 30/90/360 Gün Fiyat Geçmişi & Dyson 2 Al 1 Öde Fırsatı (uretir.com/indirim-ai)`,
-      `📈 4) FinansAI: Canlı Dolar, Euro, Gram Altın, BIST 100 & Kripto (uretir.com/finans-ai)`,
+      `🔥 3) İndirimAI: 30/90/360 Gün Gerçek Fiyat Geçmişi & Sepet Karşılaştırma (uretir.com/indirim-ai)`,
+      `📈 4) FinansAI: Resmî TCMB Dolar, Euro, Gram Altın, Gümüş & Mevduat Ekranı (uretir.com/finans-ai)`,
       `🏆 5) SporAI: Süper Lig xG Analizi, UEFA Ülke Puanı & Spor Ekonomisi (uretir.com/spor-ai)`,
       `🎮 6) OyunAI: Steam MENA-USD, Epic İndirimleri, Türk Stüdyoları & Hafıza Oyunu (uretir.com/oyun-ai)`,
-      `🚗 7) ArabaAI: Sahibinden, Arabam.com, Letgo & Sıfır Araç Liste Kıyaslama (uretir.com/araba-ai)`,
-      `🏠 8) EvAI: Sahibinden, Emlakjet, Hepsiemlak, Letgo & Kamu İhale Konut Vitrini (uretir.com/ev-ai)`,
+      `🚗 7) ArabaAI: Resmî Sıfır Araç Fiyat Listeleri & Üretir Topluluk Kıyaslama (uretir.com/araba-ai)`,
+      `🏠 8) EvAI: Resmî Kamu İhale (ilan.gov.tr · UYAP · Milli Emlak) & Haritalı Konut Analizi (uretir.com/ev-ai)`,
       ``,
       `🌐 Tüm fotoğraflı önizlemeler ve canlı veriler: www.uretir.com`,
       ``,
@@ -3302,22 +3268,22 @@ async function runEightCategoriesFonShowcase() {
       },
       {
         kicker: "03 / 08 · İNDİRİMAI · GERÇEK DİP FİYAT RADARI",
-        title: "30 / 90 / 360 Gün Fiyat Geçmişi ve Dyson COMBI360 2 Al 1 Öde",
-        sub: "Sahte İndirimleri Eleyen Mağaza Fiyat Gözlemleri ve Kupon Kodları",
+        title: "30 / 90 / 360 Gün Fiyat Geçmişi ve Kargo Dahil Sepet Karşılaştırma",
+        sub: "Sahte İndirimleri Eleyen Şeffaf Fiyat Analizi ve #işbirliği Rehberi",
         highlight: "URETIR.COM/INDIRIM-AI",
-        statLeft: "Kupon: COMBI360",
-        statRight: "Adet: 1.949,50 TL",
+        statLeft: "30 · 90 · 360 Gün",
+        statRight: "Şeffaf Kıyas",
         accent: "#f6ad55",
         bg1: "#26170b",
         bg2: "#0f0904",
         localPhotoPath: existsSync(publicDealImgPath) ? publicDealImgPath : undefined,
         photoUrl: "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=1200&q=85",
-        photoTag: "İNDİRİMAI · DÖNEM DİBİ FIRSAT",
-        graphLabel: "360 GÜNLÜK FİYAT GEÇMİŞİ VE DİP NOKTASI",
-        graphStartLabel: "Liste: 3.899 TL",
-        graphEndLabel: "Dip: 1.949,50 TL",
+        photoTag: "İNDİRİMAI · FİYAT GEÇMİŞİ RADARI",
+        graphLabel: "360 GÜNLÜK FİYAT GEÇMİŞİ ANALİZİ",
+        graphStartLabel: "Dönem Tavanı",
+        graphEndLabel: "Gerçek Dip",
         graphTrend: "down",
-        speech: "İndirimAI gerçek dönem dibi fırsatları.",
+        speech: "İndirimAI gerçek dönem dibi fiyat analizi.",
       },
       {
         kicker: "04 / 08 · FİNANSAI · CANLI PİYASA MASASI",
@@ -3374,30 +3340,30 @@ async function runEightCategoriesFonShowcase() {
         speech: "OyunAI oyun indirimleri ve hafıza oyunu.",
       },
       {
-        kicker: "07 / 08 · ARABAAI · SAHİBİNDEN, ARABAM, LETGO & SIFIR",
-        title: "Çoklu Platform 2. El Araç Referansı ve Resmî Sıfır Liste Kıyaslama",
-        sub: "Sahibinden, Arabam.com, Letgo ve Resmî Marka Fiyatları Fotoğraflı Vitrinde",
+        kicker: "07 / 08 · ARABAAI · RESMÎ FİYAT LİSTELERİ & TOPLULUK",
+        title: "Resmî Marka Sıfır Liste Fiyatları ve Üretir Topluluk İlan Kıyaslama",
+        sub: "Kamuya Açık Resmî Sıfır Liste Fiyatları ve Haritalı Araç Analizi",
         highlight: "URETIR.COM/ARABA-AI",
-        statLeft: "Sahibinden · Arabam",
-        statRight: "Letgo · Resmî Marka",
+        statLeft: "Resmî Marka Listesi",
+        statRight: "Üretir Topluluk",
         accent: "#63b3ed",
         bg1: "#0e1f33",
         bg2: "#060e17",
         photoUrl: "https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1200&q=85",
-        photoTag: "ARABAAI · FOTOĞRAFLI ARAÇ VİTRİNİ",
-        graphLabel: "SIFIR LİSTE FİYATI VE 2. EL PİYASA KIYASLAMASI",
+        photoTag: "ARABAAI · RESMÎ ARAÇ REFERANSI",
+        graphLabel: "SIFIR LİSTE FİYATI VE PİYASA KIYASLAMASI",
         graphStartLabel: "Sıfır Liste Fiyatı",
-        graphEndLabel: "Çoklu Platform Kıyas",
+        graphEndLabel: "Şeffaf Kıyas",
         graphTrend: "down",
-        speech: "ArabaAI çoklu platform araç karşılaştırması.",
+        speech: "ArabaAI resmî araç fiyat karşılaştırması.",
       },
       {
-        kicker: "08 / 08 · EVAI · SAHİBİNDEN, EMLAKJET, LETGO & KAMU",
-        title: "Çoklu Platform Konut Vitrini, Bölge m² Medyanı ve Kamu İhale Kayıtları",
-        sub: "Sahibinden, Emlakjet, Hepsiemlak, Letgo ve TOKİ/İhale Fotoğraflı Önizleme",
+        kicker: "08 / 08 · EVAI · KAMU İHALE & HARİTALI KONUT ANALİZİ",
+        title: "Resmî Kamu İhale Taşınmazları, Bölge m² Medyanı ve Haritalı Konut",
+        sub: "ilan.gov.tr, UYAP e-Satış, Milli Emlak ve Üretir Topluluk Vitrini",
         highlight: "URETIR.COM/EV-AI",
-        statLeft: "Sahibinden · Emlakjet",
-        statRight: "Letgo · Kamu İhale",
+        statLeft: "ilan.gov.tr · UYAP",
+        statRight: "Milli Emlak · Harita",
         accent: "#f687b3",
         bg1: "#2b1422",
         bg2: "#13080e",

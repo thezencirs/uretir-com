@@ -18,7 +18,7 @@ export const HUKUK_AND_SAGLIK_CHANNELS: SocialAiChannel[] = [
     legalShield: {
       badge: "Hukuki Tavsiye Değildir",
       shortBanner:
-        "HukukAI bir avukat veya hukuk bürosu değildir; içerikler genel ön bilgilendirmedir. Somut olay ve hak düşürücü süreler için mutlaka baroya kayıtlı bir avukata veya il barosu Adli Yardım Bürosuna başvurun.",
+        "1136 sayılı Avukatlık Kanunu m. 35 uyarınca HukukAI bir avukat veya hukuk bürosu değildir; içerikler genel ön bilgilendirmedir. Somut olay ve hak düşürücü süreler için mutlaka baroya kayıtlı bir avukata veya il barosu Adli Yardım Bürosuna başvurun.",
       fullNotice:
         "1136 sayılı Avukatlık Kanunu m. 35 uyarınca hukuki danışmanlık ve dava vekilliği yalnızca baroya kayıtlı avukatlar tarafından yürütülür. HukukAI üzerinden sunulan dikey kartlar, kısa videolar ve araştırma yanıtları hukuki mütalaa, dilekçe veya dava tavsiyesi yerine geçmez. Hak kaybı yaşamamak için mutlaka yetkili bir avukata, maddi imkânınız kısıtlıysa bulunduğunuz ilin Baro Adli Yardım Bürosuna başvurun.",
       consentLabel:

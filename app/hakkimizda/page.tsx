@@ -30,8 +30,8 @@ const PILLARS = [
   {
     icon: Radar,
     step: "02 · Canlı Veri & Sade Araçlar",
-    title: "20+ Doğrulanmış Günlük Kanal & 6 Ücretsiz Ürün",
-    body: "81 il haber haritası (HaberAI), canlı piyasalar (FinansAI), banka kartı kampanyaları (PuanAI), 360 gün dip fiyat radarı (İndirimAI), konut ve araç kıyaslama (EvAI, ArabaAI), teşvik/memur/emlak/inşaat robotları ve 6 reklamsız Üretir yazılımı tek çatı altında.",
+    title: "20+ Doğrulanmış Günlük Kanal & 7 Ücretsiz Ürün",
+    body: "81 il haber haritası (HaberAI), canlı piyasalar (FinansAI), banka kartı kampanyaları (PuanAI), 360 gün dip fiyat radarı (İndirimAI), konut ve araç kıyaslama (EvAI, ArabaAI), teşvik/memur/emlak/inşaat robotları ve 7 reklamsız Üretir yazılımı tek çatı altında.",
     href: "/uretir-ai",
     cta: "UretirAI Merkezini Aç",
   },
@@ -173,6 +173,33 @@ export default function AboutPage() {
           </p>
         </div>
       </div>
+
+      {/* Editorial Independence & Legal Transparency */}
+      <section className="mt-16 rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-7 md:p-9">
+        <p className="font-mono text-[10px] font-bold uppercase tracking-[.14em] text-[#769d32]">
+          YAYIN İLKELERİ, KVKK &amp; HUKUKİ ŞEFFAFLIK
+        </p>
+        <h2 className="mt-2 font-display text-2xl font-bold md:text-3xl">
+          %100 Özgün Türkçe Editöryal Sentez ve 24–48 Saat Uyar-Kaldır Güvencesi
+        </h2>
+        <p className="mt-3 max-w-3xl text-xs leading-6 text-muted">
+          Üretir (<strong>www.uretir.com</strong>); resmî kurum verileri (TCMB, ilan.gov.tr, resmî banka/marka listeleri) ve
+          açık kaynaklı rehberlerle çalışan bağımsız bir teknoloji ve bilgi platformudur. Telifli görsel veya haber metni
+          kopyalanmaz; kişisel veriler 6698 sayılı KVKK ve Google Consent Mode v2 ile korunur; 5651 / 5846 FSEK kapsamındaki
+          tüm bildirimler 24–48 saat içinde sonuçlandırılır.
+        </p>
+        <div className="mt-5 flex flex-wrap items-center gap-4 text-xs font-bold">
+          <Link href="/gizlilik-politikasi" className="underline underline-offset-4 hover:text-[#769d32]">
+            6698 KVKK &amp; Gizlilik Politikası
+          </Link>
+          <Link href="/kullanim-kosullari#uyar-kaldir" className="underline underline-offset-4 hover:text-[#769d32]">
+            Kullanım Koşulları &amp; 5651 Uyar-Kaldır
+          </Link>
+          <a href="mailto:merhaba@uretir.com" className="underline underline-offset-4 hover:text-[#769d32]">
+            merhaba@uretir.com
+          </a>
+        </div>
+      </section>
     </div>
   );
 }

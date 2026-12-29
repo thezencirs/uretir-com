@@ -207,7 +207,7 @@ export function getWhatsAppGrowthPlaybook(): WhatsAppGrowthPlaybook {
         id: "funnel-exclusive-alert",
         title: "4. 'Önce WhatsApp'ta' Erken Erişim Kancası (Kupon & İhale Bildirimi)",
         mechanism:
-          "Stoklarla sınırlı indirim kuponları (COMBI360 vb.) ve emsal altı kamu ihale taşınmazları sosyal medyadan 30 dakika önce WhatsApp kanalına düşer.",
+          "Doğrulanmış mağaza fırsatları ve resmî kamu ihale taşınmaz duyuruları şeffaf kaynak bağlantısıyla paylaşılır.",
         expectedConversion: "Takipçilerde bildirim açma ve kanalda kalma oranını %85+ seviyesinde tutar.",
         status: "DEVREDE",
       },

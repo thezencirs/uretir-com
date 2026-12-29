@@ -39,20 +39,24 @@ export function splitDealTitleAndNote(item:PriceLowItem,label:string):{cleanTitl
   return {cleanTitle:raw,couponNote};
 }
 
-export function buildIndirimVisualUrl(item:{productName:string;merchantName:string;currentPrice:number;currency?:string;dropFromHighPct?:number;windowDays?:number}){
+export function buildIndirimVisualUrl(item:{productName:string;merchantName:string;currentPrice:number;currency?:string;dropFromHighPct?:number;windowDays?:number;isSample?:boolean}){
   const priceText=new Intl.NumberFormat("tr-TR",{maximumFractionDigits:0}).format(item.currentPrice)+" "+(item.currency||"TL");
-  const drop=item.dropFromHighPct?`-%${item.dropFromHighPct.toFixed(1)} Dönem Dibi`:`${item.windowDays||30} Gün Gözlem`;
+  const drop=item.isSample
+    ? "Temsili Fiyat Rehberi"
+    : item.dropFromHighPct&&item.dropFromHighPct>0
+      ? `-%${item.dropFromHighPct.toFixed(1)} Dönem Dibi`
+      : `${item.windowDays||30} Gün Gözlem`;
   const params=new URLSearchParams({
     tool:"indirim-ai",
     title:item.productName.slice(0,80),
-    subtitle:`${item.merchantName} · Doğrulanmış Fiyat Geçmişi Analizi`,
+    subtitle:item.isSample?`${item.merchantName} · Güncel Fiyatı Mağazadan Doğrulayın`:`${item.merchantName} · Doğrulanmış Fiyat Geçmişi Analizi`,
     price:priceText,
     badge:`İNDİRİMAI · ${drop}`,
     s1l:"Mağaza",
     s1v:item.merchantName,
-    s2l:"Fiyat Avantajı",
-    s2v:drop,
-    meta:`${item.windowDays||30} günlük fiyat geçmişi · uretir.com/indirim-ai`
+    s2l:item.isSample?"Durum":"Fiyat Avantajı",
+    s2v:item.isSample?"Temsili Referans":drop,
+    meta:item.isSample?"Temsili referans rehberi · uretir.com/indirim-ai":`${item.windowDays||30} günlük fiyat geçmişi · uretir.com/indirim-ai`
   });
   return `https://www.uretir.com/api/visual-card?${params.toString()}`;
 }
@@ -294,20 +298,19 @@ function buildFallbackReport(now=new Date()):PriceLowReport{
   const lows:Record<string,PriceLowItem[]>={"30":[], "90":[], "360":[]};
   const provisional:Array<PriceLowItem&{eligibleWindowDays:number}>=[];
   for(const seed of CURATED_INDIRIM_SEEDS){
-    const dropFromHighPct=seed.windowHigh>0?Math.max(0,(seed.windowHigh-seed.currentPrice)/seed.windowHigh*100):0;
     const item:PriceLowItem={
       productKey:seed.productKey,
       productName:seed.productName,
       merchantName:`${seed.merchantName} · Temsili Referans`,
       sourceUrl:seed.sourceUrl,
-      imageUrl:seed.imageUrl||buildIndirimVisualUrl({productName:seed.productName,merchantName:seed.merchantName,currentPrice:seed.currentPrice,currency:"TRY",dropFromHighPct,windowDays:seed.windowDays}),
+      imageUrl:seed.imageUrl||buildIndirimVisualUrl({productName:seed.productName,merchantName:seed.merchantName,currentPrice:seed.currentPrice,currency:"TRY",dropFromHighPct:0,windowDays:seed.windowDays,isSample:true}),
       currentPrice:seed.currentPrice,
       currency:"TRY",
       windowDays:seed.windowDays,
-      windowLow:seed.windowLow,
-      windowHigh:seed.windowHigh,
-      median:seed.median,
-      dropFromHighPct,
+      windowLow:seed.currentPrice,
+      windowHigh:seed.currentPrice,
+      median:seed.currentPrice,
+      dropFromHighPct:0,
       observedDays:0,
       coverageDays:0,
       fetchedAt:SAMPLE_REFERENCE_DATE

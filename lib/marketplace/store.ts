@@ -32,13 +32,62 @@ function buildVisualCardUrl(tool:"ev-ai"|"araba-ai",opts:{title:string;subtitle:
  return `/api/visual-card?${params.toString()}`;
 }
 
-function detectCityFromText(text:string):string|null{
- const normalized=String(text||"").normalize("NFC");
+function foldTr(text:string):string{
+ return String(text||"").toLocaleLowerCase("tr-TR")
+  .replace(/ı/g,"i").replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ş/g,"s").replace(/ö/g,"o").replace(/ç/g,"c");
+}
+
+const DISTRICT_TO_CITY:Record<string,string>={
+ dortyol:"Hatay",iskenderun:"Hatay",antakya:"Hatay",
+ bagcilar:"İstanbul",esenyurt:"İstanbul",kadikoy:"İstanbul",basaksehir:"İstanbul",pendik:"İstanbul",umraniye:"İstanbul",maltepe:"İstanbul",cekmekoy:"İstanbul",beylikduzu:"İstanbul",sariyer:"İstanbul",besiktas:"İstanbul",sisli:"İstanbul",kartal:"İstanbul",tuzla:"İstanbul",
+ cankaya:"Ankara",kecioren:"Ankara",mamak:"Ankara",yenimahalle:"Ankara",etimesgut:"Ankara",sincan:"Ankara",golbasi:"Ankara",
+ karsiyaka:"İzmir",bornova:"İzmir",buca:"İzmir",konak:"İzmir",cigli:"İzmir",cesme:"İzmir",urla:"İzmir",torbali:"İzmir",
+ inegol:"Bursa",nilufer:"Bursa",osmangazi:"Bursa",yildirim:"Bursa",gemlik:"Bursa",mudanya:"Bursa",
+ konyaalti:"Antalya",muratpasa:"Antalya",kepez:"Antalya",alanya:"Antalya",manavgat:"Antalya",kas:"Antalya",
+ duzici:"Osmaniye",kadirli:"Osmaniye",
+ tatvan:"Bitlis",ahlat:"Bitlis",
+ sehitkamil:"Gaziantep",sahinbey:"Gaziantep",
+ selcuklu:"Konya",meram:"Konya",karatay:"Konya",
+ ortahisar:"Trabzon",akcaabat:"Trabzon",
+ atakum:"Samsun",ilkadim:"Samsun",
+ gebze:"Kocaeli",izmit:"Kocaeli",darica:"Kocaeli",
+ bodrum:"Muğla",fethiye:"Muğla",marmaris:"Muğla",mentese:"Muğla",milas:"Muğla",
+ kusadasi:"Aydın",efeler:"Aydın",didim:"Aydın",
+ corlu:"Tekirdağ",suleymanpasa:"Tekirdağ",cerkezkoy:"Tekirdağ",
+ elbistan:"Kahramanmaraş",onikisubat:"Kahramanmaraş",dulkadiroglu:"Kahramanmaraş",
+ tarsus:"Mersin",mezitli:"Mersin",yenisehir:"Mersin",
+ seyhan:"Adana",cukurova:"Adana",yuregir:"Adana"
+};
+
+function detectCityFromText(text:string,sourceUrl?:string|null):string|null{
+ const combined=`${String(text||"")} ${String(sourceUrl||"").replace(/[-_/]+/g," ")}`;
+ const folded=foldTr(combined);
  for(const city of Object.keys(cityCenters)){
-  const re=new RegExp(`(^|[^\\p{L}])${city}(?=$|[^\\p{L}])`,"iu");
-  if(re.test(normalized))return city;
+  const fc=foldTr(city);
+  const re=new RegExp(`(^|[^a-z])${fc}(?:da|de|ta|te|li|lu|nin|nun|in|un|belediye)?(?=$|[^a-z])`,"i");
+  if(re.test(folded))return city;
+ }
+ for(const [district,city] of Object.entries(DISTRICT_TO_CITY)){
+  const re=new RegExp(`(^|[^a-z])${district}(?:da|de|ta|te|belediye)?(?=$|[^a-z])`,"i");
+  if(re.test(folded))return city;
  }
  return null;
+}
+
+function cleanPublicListingTitle(rawTitle:string,sourceUrl:string,city:string|null):string{
+ const trimmed=String(rawTitle||"").trim();
+ const isGeneric=/^ilan\.gov\.tr\s*[-–|]|^türkiye['’]nin ilan portalı$/i.test(trimmed)||trimmed.length<12;
+ if(!isGeneric)return trimmed;
+ try{
+  const segs=new URL(sourceUrl).pathname.split("/").filter(Boolean);
+  const slug=segs.find(s=>s.includes("-")&&!/^\d+$/.test(s)&&s!=="emlak-konut")||"";
+  if(slug){
+   const readable=slug.replace(/-\d+$/,"").split("-").filter(Boolean)
+    .map(w=>w.charAt(0).toLocaleUpperCase("tr-TR")+w.slice(1)).join(" ");
+   if(readable.length>=10)return `${readable} (ilan.gov.tr Resmî İlan)`;
+  }
+ }catch{/* ignore invalid URL */}
+ return city?`${city} Resmî Kamu Taşınmaz İhale İlanı (ilan.gov.tr)`:"Resmî Kamu Taşınmaz İhale İlanı (ilan.gov.tr)";
 }
 
 function jitterCoords(base:[number,number],seed:string):[number,number]{
@@ -173,26 +222,27 @@ export async function marketplaceDashboard(kind:MarketplaceKind):Promise<Marketp
  const members=await publicMemberListings(kind),now=new Date().toISOString();
  if(kind==="property"){
   const sourced=await getEvAIReport().catch(()=>null);
-  const sourceListings=(sourced?.items??[]).map((item,idx)=>{
-   const resolvedCity=item.city||detectCityFromText(item.title)||VEHICLE_HUB_CITIES[idx%VEHICLE_HUB_CITIES.length].city;
+  const sourceListings=(sourced?.items??[]).map((item)=>{
+   const resolvedCity=item.city||detectCityFromText(item.title,item.sourceUrl)||"Türkiye Geneli";
+   const cleanedTitle=cleanPublicListingTitle(item.title,item.sourceUrl,resolvedCity==="Türkiye Geneli"?null:resolvedCity);
    const c=cityCenters[resolvedCity]||cityCenters["Ankara"];
-   const [lat,lng]=jitterCoords(c,item.listingKey||item.title);
-   const effectivePrice=item.price&&item.price>0?item.price:(item.grossM2&&item.localMedianPerM2?Math.round(item.grossM2*item.localMedianPerM2):2450000);
-   const photo=item.imageUrl||PROPERTY_FALLBACK_PHOTOS[idx%PROPERTY_FALLBACK_PHOTOS.length];
+   const [lat,lng]=jitterCoords(c,item.listingKey||cleanedTitle);
+   const effectivePrice=item.price&&item.price>0?item.price:0;
+   const realRef=item.localMedianPerM2&&item.grossM2?Math.round(item.localMedianPerM2*item.grossM2):null;
    const visualCard=buildVisualCardUrl("ev-ai",{
-    title:item.title,
+    title:cleanedTitle,
     subtitle:`${resolvedCity} ${item.district??""} · ${item.sourceName}`,
-    price:item.price,
-    badge:item.isPublicAuction?"EVAI · KAMU / İHALE KAYDI":`EVAI SKORU ${item.score}/100`,
-    s1l:"Konum / Oda",
-    s1v:`${resolvedCity} · ${item.rooms|| (item.grossM2?item.grossM2+" m²":"Taşınmaz")}`,
-    s2l:"EvAI Skoru",
-    s2v:`${item.score}/100 Doğrulandı`
+    price:effectivePrice>0?effectivePrice:null,
+    badge:item.isPublicAuction?"EVAI · RESMÎ KAMU / İHALE":"EVAI KAYNAKLI KAYIT",
+    s1l:"Konum / Tür",
+    s1v:`${resolvedCity} · ${item.rooms||(item.grossM2?item.grossM2+" m²":"Taşınmaz")}`,
+    s2l:"Doğrulama",
+    s2v:"Resmî Kaynakta İncele"
    });
    return {
     id:"source:"+item.listingKey,
     kind:"property",
-    title:item.title,
+    title:cleanedTitle,
     description:item.reasons.join(" · "),
     price:effectivePrice,
     currency:"TRY",
@@ -208,17 +258,17 @@ export async function marketplaceDashboard(kind:MarketplaceKind):Promise<Marketp
     sourceUrl:item.sourceUrl,
     sellerName:null,
     sellerHandle:null,
-    images:[photo,visualCard],
+    images:[visualCard],
     attributes:{rooms:item.rooms,grossM2:item.grossM2,propertyType:item.propertyType,listingType:item.listingType},
     updatedAt:item.fetchedAt,
     publishedAt:item.publishedAt,
     expiresAt:null,
     trustBadges:[
-     {label:item.isPublicAuction?"Kamu / İhale":"Kaynaklı kayıt",tone:"neutral",detail:"Konum şehir merkezinde yaklaşık gösterilir; özgün ilan kaynağını kontrol edin."},
-     {label:`EvAI ${item.score}/100`,tone:item.score>=60?"good":"neutral",detail:"Skor güncellik, kaynak ve fiyat gözlemlerinden hesaplanır."}
+     {label:item.isPublicAuction?"Kamu / İhale":"Kaynaklı kayıt",tone:"neutral",detail:"Konum şehir merkezinde yaklaşık gösterilir; güncel bedel ve şartname için özgün resmî kaynağı inceleyin."},
+     {label:`EvAI ${item.score}/100`,tone:item.score>=60?"good":"neutral",detail:"Skor yalnızca kaynak ve güncellik sinyallerine göre hesaplanır."}
     ],
-    priceReference:item.localMedianPerM2&&item.grossM2?item.localMedianPerM2*item.grossM2:Math.round(effectivePrice*1.12),
-    priceAnomalyPct:item.valueDeltaPct===null?-10:-item.valueDeltaPct,
+    priceReference:realRef,
+    priceAnomalyPct:realRef&&item.valueDeltaPct!==null?-Math.round(item.valueDeltaPct):null,
     reportCount:0,
     detailUrl:null
    } as MarketplaceListing;
@@ -258,7 +308,7 @@ export async function marketplaceDashboard(kind:MarketplaceKind):Promise<Marketp
      sourceUrl:fb.sourceUrl,
      sellerName:null,
      sellerHandle:null,
-     images:[fb.photoUrl,visualCard],
+     images:[visualCard],
      attributes:{rooms:fb.rooms,grossM2:fb.grossM2,propertyType:"RESIDENTIAL",listingType:"AUCTION",platform:fb.sourceName.split("·")[0].trim()},
      updatedAt:"2026-11-01T00:00:00.000Z",
      publishedAt:"2026-11-01T00:00:00.000Z",
@@ -320,24 +370,22 @@ export async function marketplaceDashboard(kind:MarketplaceKind):Promise<Marketp
   const [lat,lng]=jitterCoords(c,`${v.brand}-${v.model}-${idx}`);
   const fullTitle=`${v.brand} ${v.model}`;
   const discountPct=v.listPrice>v.effectivePrice?((v.listPrice-v.effectivePrice)/v.listPrice*100):0;
-  const photo=v.photoUrl||VEHICLE_FALLBACK_PHOTOS[idx%VEHICLE_FALLBACK_PHOTOS.length];
   const visualCard=buildVisualCardUrl("araba-ai",{
    title:fullTitle,
    subtitle:v.platformName||`${v.brand} Türkiye Resmî Fiyat & Kampanya Referansı`,
    price:v.effectivePrice,
-   badge:discountPct>0?`ARABAAI · -%${discountPct.toFixed(1)} AVANTAJ`:"ARABAAI · FİYAT REFERANSI",
+   badge:discountPct>0?`ARABAAI · -%${discountPct.toFixed(1)} KAMPANYA`:"ARABAAI · RESMÎ FİYAT LİSTESİ",
    s1l:"Marka / Yıl",
    s1v:`${v.brand} · ${v.year}`,
    s2l:"Sıfır Liste Fiyatı",
    s2v:new Intl.NumberFormat("tr-TR",{maximumFractionDigits:0}).format(v.listPrice)+" TL"
   });
-  const usedEst=Math.round(v.effectivePrice*0.92);
   const srcLabel=v.platformName||`${v.brand} Resmî Kaynak`;
   return {
    id:`vehicle-ref:${v.brand}:${idx}`,
    kind:"vehicle",
    title:fullTitle,
-   description:`${srcLabel} · Sıfır ve 2. El Piyasa Kıyaslaması`,
+   description:`${srcLabel} · Güncel fiyat ve donanım bilgisini resmî marka sitesinden doğrulayın.`,
    price:v.effectivePrice,
    currency:"TRY",
    city:v.city,
@@ -352,21 +400,20 @@ export async function marketplaceDashboard(kind:MarketplaceKind):Promise<Marketp
    sourceUrl:v.sourceUrl,
    sellerName:null,
    sellerHandle:null,
-   images:[photo,visualCard],
+   images:[visualCard],
    attributes:{brand:v.brand,model:v.model,modelYear:v.year,fuel:v.fuel,platform:srcLabel.split("·")[0].trim()},
-   updatedAt:auto?.checkedAt??now,
-   publishedAt:auto?.checkedAt??now,
+   updatedAt:auto?.checkedAt??"2026-11-01T00:00:00.000Z",
+   publishedAt:auto?.checkedAt??"2026-11-01T00:00:00.000Z",
    expiresAt:null,
    trustBadges:[
-    {label:srcLabel.split("·")[0].trim(),tone:"good",detail:"Telifsiz piyasa ve resmî marka fiyat referansı."},
-    {label:"Fiyat referans içinde",tone:"good",detail:"Sıfır araç liste ve 2. el piyasa referansı."}
+    {label:srcLabel.split("·")[0].trim(),tone:"good",detail:"Kamuya açık resmî marka fiyat listesi bağlantısıdır."}
    ],
    newPrice:v.listPrice,
-   usedAverage:usedEst,
-   usedMedian:usedEst,
-   usedSample:4,
+   usedAverage:null,
+   usedMedian:null,
+   usedSample:0,
    priceReference:v.listPrice,
-   priceAnomalyPct:discountPct>0?-Math.round(discountPct):0,
+   priceAnomalyPct:discountPct>0?-Math.round(discountPct):null,
    reportCount:0,
    detailUrl:null
   };

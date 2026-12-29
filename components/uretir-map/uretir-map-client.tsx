@@ -689,7 +689,7 @@ export function UretirMapClient({ initialStartups, initialCity = "" }: Props) {
                 href="/uretir-ai"
                 className="flex items-center justify-between rounded-xl border border-[var(--line)] bg-[var(--background)] px-3.5 py-2.5 font-bold hover:border-[#c8f560]"
               >
-                <span>UretirAI · AI Köprüsü &amp; 6 Ürün</span>
+                <span>UretirAI · AI Köprüsü &amp; 7 Ürün</span>
                 <ArrowUpRight size={13} />
               </Link>
               <Link

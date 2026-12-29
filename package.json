@@ -18,6 +18,7 @@
     "db:verify": "tsx scripts/verify-puan-ai-database.ts",
     "postinstall": "prisma generate",
     "audit:prod": "pnpm audit --prod --audit-level critical --ignore GHSA-ghv9-86vm-4v8m",
+    "audit:live": "node scripts/daily-site-audit.mjs",
     "report:gaps": "tsx scripts/report-content-gaps.ts --write",
     "report:gaps:check": "tsx scripts/report-content-gaps.ts --check",
     "report:ecosystem": "tsx scripts/report-ecosystem.ts --write",

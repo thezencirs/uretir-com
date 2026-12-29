@@ -62,7 +62,7 @@ const siteNavigationSchema = {
   "@id": `${SITE_URL}/#navigation`,
   name: "Üretir Yapay Zekâ Öğrenme Merkezi, Hesaplama ve Canlı Veri Araçları",
   itemListElement: [
-    { "@type": "SiteNavigationElement", position: 1, name: "UretirAI · Herkes İçin Yapay Zekâ Köprüsü ve 6 Üretir Ürünü", url: `${SITE_URL}/uretir-ai` },
+    { "@type": "SiteNavigationElement", position: 1, name: "UretirAI · Herkes İçin Yapay Zekâ Köprüsü ve 7 Üretir Ürünü", url: `${SITE_URL}/uretir-ai` },
     { "@type": "SiteNavigationElement", position: 2, name: "Teknik Terimsiz AI Sözlüğü · 36 Temel Yapay Zekâ Kavramı", url: `${SITE_URL}/ai-sozlugu` },
     { "@type": "SiteNavigationElement", position: 3, name: "Mesleklere Göre Yapay Zekâ Başlangıç Rehberi · 20 Meslek", url: `${SITE_URL}/meslekler` },
     { "@type": "SiteNavigationElement", position: 4, name: "45 Saniyede AI Okuryazarlık Testi ve Güvenlik Kalkanı", url: `${SITE_URL}/ai-testi` },

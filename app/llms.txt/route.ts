@@ -3,12 +3,12 @@ export const revalidate = 300;
 export async function GET() {
   const body = `# Üretir (uretir.com)
 
-> Türkiye merkezli "Yapay Zekâyı Anlama, Günlük AI Araçları ve Canlı Veri Merkezi". Teknik terimsiz Türkçe yapay zekâ okuryazarlığı, 20+ doğrulanmış günlük hesaplama ve canlı veri aracı ile 6 ücretsiz açık lisanslı Üretir yazılımı.
+> Türkiye merkezli "Yapay Zekâyı Anlama, Günlük AI Araçları ve Canlı Veri Merkezi". Teknik terimsiz Türkçe yapay zekâ okuryazarlığı, 20+ doğrulanmış günlük hesaplama ve canlı veri aracı ile 7 ücretsiz açık lisanslı Üretir yazılımı.
 
 Canonical site: https://www.uretir.com/
 
 ## Yapay Zekâyı Anlama ve Öğrenme Merkezi (Herkes İçin AI)
-- https://www.uretir.com/uretir-ai — UretirAI Merkezi: Türkçe görev dönüştürücü, kişisel AI başlangıç yol haritası, canlı AI gündemi ve 6 ücretsiz Üretir ürünü (UretirPin, UretirLine, UretirRef, Uretir Arşiv, Uretir Oku, Uretir Studio)
+- https://www.uretir.com/uretir-ai — UretirAI Merkezi: Türkçe görev dönüştürücü, kişisel AI başlangıç yol haritası, canlı AI gündemi ve 7 ücretsiz Üretir ürünü (UretirPin, UretirLine, UretirRef, Uretir Arşiv, Uretir Oku, Uretir Studio, Uretir Teleprompter)
 - https://www.uretir.com/ai-sozlugu — Teknik Terimsiz AI Sözlüğü (36 temel kavram, 1 cümlelik anlam, günlük hayat benzetmesi ve hazır örnekler)
 - https://www.uretir.com/meslekler — Mesleklere Göre Yapay Zekâ Başlangıç Rehberi (20 meslek için 5'er kopyalanabilir günlük Türkçe görev)
 - https://www.uretir.com/ai-testi — 45 Saniyede AI Okuryazarlık & Başlangıç Rotası Testi

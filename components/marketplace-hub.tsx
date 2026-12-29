@@ -8,8 +8,8 @@ import { FavoriteButton } from "./favorite-button";
 import type { MarketplaceDashboard, MarketplaceListing } from "@/lib/marketplace/types";
 
 const money = (n: number | null) =>
-  n === null
-    ? "—"
+  n === null || n <= 0
+    ? "Resmî kaynakta"
     : new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", maximumFractionDigits: 0 }).format(n);
 
 const PROPERTY_PLATFORMS = [
@@ -491,7 +491,7 @@ function MarketRow({ item }: { item: MarketplaceListing }) {
           ))}
         </div>
       </td>
-      <td>{new Date(item.updatedAt).toLocaleDateString("tr-TR")}</td>
+      <td>{new Date(item.updatedAt).toLocaleDateString("tr-TR", { timeZone: "Europe/Istanbul" })}</td>
       <td>
         <FavoriteButton item={item} />
       </td>

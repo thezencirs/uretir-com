@@ -1,0 +1,97 @@
+name: Daily live compliance & uptime audit
+
+on:
+  schedule:
+    # Her gün 08:30 Türkiye saati (UTC+3) = 05:30 UTC · Sıfır AI kotası, 7/24 bulut denetimi
+    - cron: "30 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: daily-site-audit
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run daily live legal, trademark, AdSense & API audit
+        id: run_audit
+        continue-on-error: true
+        env:
+          SITE_URL: https://www.uretir.com
+          AUDIT_REPORT_FILE: /tmp/uretir-daily-audit.md
+        run: node scripts/daily-site-audit.mjs
+
+      - name: Alert via GitHub Issue on failure (or auto-close resolved alert)
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("node:fs");
+            const failed = "${{ steps.run_audit.outcome }}" !== "success";
+            const report = fs.existsSync("/tmp/uretir-daily-audit.md")
+              ? fs.readFileSync("/tmp/uretir-daily-audit.md", "utf8")
+              : "Denetim raporu oluşturulamadı.";
+            const label = "daily-audit-alert";
+
+            // Ensure label exists
+            try {
+              await github.rest.issues.getLabel({ ...context.repo, name: label });
+            } catch {
+              await github.rest.issues.createLabel({
+                ...context.repo,
+                name: label,
+                color: "d93f0b",
+                description: "uretir.com günlük canlı hukuki uyum ve erişim denetimi uyarısı",
+              });
+            }
+
+            const existing = await github.rest.issues.listForRepo({
+              ...context.repo,
+              state: "open",
+              labels: label,
+              per_page: 5,
+            });
+
+            if (failed) {
+              if (existing.data.length > 0) {
+                await github.rest.issues.createComment({
+                  ...context.repo,
+                  issue_number: existing.data[0].number,
+                  body: `⚠️ **Günlük Denetim Hatası Devam Ediyor**\n\n${report}`,
+                });
+              } else {
+                await github.rest.issues.create({
+                  ...context.repo,
+                  title: "🚨 uretir.com Günlük Hukuki Uyum / Erişim Denetimi Uyarısı",
+                  labels: [label],
+                  body: `${report}\n\n---\nÇalıştırma: https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
+                });
+              }
+              core.setFailed("Günlük canlı denetim başarısız oldu; GitHub Issue uyarısı açıldı.");
+            } else if (existing.data.length > 0) {
+              for (const issue of existing.data) {
+                await github.rest.issues.createComment({
+                  ...context.repo,
+                  issue_number: issue.number,
+                  body: `✅ **Tüm günlük canlı kontroller yeniden yeşile döndü.**\n\n${report}`,
+                });
+                await github.rest.issues.update({
+                  ...context.repo,
+                  issue_number: issue.number,
+                  state: "closed",
+                });
+              }
+            }

@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Gizlilik Politikası ve Çerez Aydınlatma Metni",
+  title: "Gizlilik Politikası ve KVKK Aydınlatma Metni",
   description:
-    "Üretir gizlilik politikası, KVKK aydınlatma metni, çerez kullanımı ve Google AdSense / üçüncü taraf reklam çerezleri hakkında bilgiler.",
+    "Üretir 6698 sayılı KVKK aydınlatma metni, çerez tercihleri (Google Consent Mode v2), tarayıcı içi sıfır-veri araçları ve Google AdSense / GA4 bilgilendirmesi.",
   alternates: { canonical: "/gizlilik-politikasi" },
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Gizlilik Politikası ve Çerez Aydınlatma Metni — Üretir",
+    title: "Gizlilik Politikası ve KVKK Aydınlatma Metni — Üretir",
     description:
-      "Üretir gizlilik politikası, KVKK aydınlatma metni, çerez kullanımı ve Google AdSense / üçüncü taraf reklam çerezleri hakkında bilgiler.",
+      "Üretir 6698 sayılı KVKK aydınlatma metni, çerez tercihleri, tarayıcı içi sıfır-veri araçları ve haklarınız.",
     url: "/gizlilik-politikasi",
     type: "website",
     images: [DEFAULT_OG_IMAGE],
@@ -20,45 +20,84 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <div className="page-reveal section-wrap max-w-5xl py-14 md:py-24">
-      <p className="rule-label">Üretir / Yasal &amp; KVKK</p>
+      <p className="rule-label">Üretir / 6698 Sayılı KVKK &amp; Çerez Aydınlatma Metni</p>
       <h1 className="mt-7 display-lg">
-        Gizlilik
-        <br />
-        <span className="italic text-[#769d32]">politikası.</span>
+        Gizlilik &amp;{" "}
+        <span className="italic text-[#769d32]">KVKK.</span>
       </h1>
-      <div className="mt-14 grid gap-10 border-t hairline pt-8 md:grid-cols-[.45fr_1fr]">
+      <div className="mt-14 grid gap-10 border-t hairline pt-8 md:grid-cols-[.42fr_1fr]">
         <div>
           <p className="eyebrow">Kısa, şeffaf ve açık</p>
           <p className="mt-5 text-xs leading-5 text-muted">
             Son güncelleme
-            <br />23 Aralık 2026
+            <br />29 Aralık 2026
           </p>
+          <div className="mt-6 rounded-xl border hairline bg-surface p-4 text-xs leading-5 text-muted">
+            <p className="font-bold text-[color:var(--foreground)]">Veri Sorumlusu</p>
+            <p className="mt-1">Üretir (uretir.com) · Bağımsız Yayın ve Teknoloji Platformu</p>
+            <p className="mt-1">
+              İletişim:{" "}
+              <a href="mailto:merhaba@uretir.com" className="underline">
+                merhaba@uretir.com
+              </a>
+            </p>
+          </div>
         </div>
         <div className="grid gap-10 text-[16px] leading-8 text-muted">
           <section>
-            <h2 className="font-display text-3xl text-[color:var(--foreground)]">Verileriniz ve Kart Güvenliği</h2>
+            <h2 className="font-display text-3xl text-[color:var(--foreground)]">
+              1. Veri Sorumlusu ve Sıfır-Veri İlkesi (KVKK m. 10)
+            </h2>
             <p className="mt-4">
-              Üretir, bülten veya iletişim formları üzerinden hassas kişisel veri kaydetmez. PuanAI sohbetleri, geçmişi
-              aynı tarayıcıya sunabilmek için rastgele üretilmiş anonim bir oturum anahtarıyla PostgreSQL veritabanında
-              saklanır. <strong>Kesinlikle kredi kartı numarası, CVV, banka parolası, T.C. kimlik numarası veya hesap
-              ekstresi istenmez ve toplanmaz</strong>; PuanAI yalnızca resmî banka kampanya koşullarını açıklar.
+              6698 sayılı Kişisel Verilerin Korunması Kanunu (&ldquo;KVKK&rdquo;) kapsamında veri sorumlusu sıfatıyla{" "}
+              <strong>Üretir (uretir.com)</strong>, ziyaretçilerinden zorunlu üyelik, ad-soyad, telefon, T.C. kimlik
+              numarası veya sağlık/finansal özel nitelikli veri talep etmez. Bülten ve iletişim sayfaları veritabanına
+              e-posta veya form kaydı yapmaz.
+            </p>
+            <p className="mt-4">
+              <strong>Tarayıcı İçi Prompt ve Hesaplama Araçları (Örn. /profil, /ajan, /tasarla, /hesapla):</strong>{" "}
+              Bu sayfalarda yazdığınız kilo, boy, hedef, sağlık/hassasiyet notu veya prompt parametreleri{" "}
+              <strong>yalnızca kendi tarayıcınızın belleğinde (client-side)</strong> işlenir; sunucularımıza
+              gönderilmez, kaydedilmez ve üçüncü taraflarla paylaşılmaz.
             </p>
           </section>
 
           <section>
             <h2 className="font-display text-3xl text-[color:var(--foreground)]">
-              Google AdSense ve Üçüncü Taraf Reklam Çerezleri
+              2. İşlenen Sınırlı Teknik Veriler ve Hukuki Sebepler (KVKK m. 5/2)
+            </h2>
+            <ul className="mt-4 list-disc space-y-2 pl-5">
+              <li>
+                <strong>Anonim Trafik Sayacı:</strong> Sayfa görüntüleme istatistiği için açık IP adresi saklanmaz;
+                IP ve tarayıcı bilgisi günlük tuzla tek yönlü <strong>SHA-256 hash</strong> özetine dönüştürülerek
+                anonimleştirilir (KVKK m. 5/2-f meşru menfaat).
+              </li>
+              <li>
+                <strong>Zorunlu Teknik Çerezler / Yerel Depolama:</strong> Tema tercihi (koyu/açık mod), çerez onay
+                tercihiniz ve PuanAI anonim sohbet oturum anahtarı (<code className="text-sm">SameSite=Strict</code>)
+                yalnızca hizmetin teknik olarak çalışması için kullanılır.
+              </li>
+              <li>
+                <strong>İsteğe Bağlı Topluluk Alanı (Üretir ID):</strong> Kullanılması hâlinde yalnızca seçilen rumuz ve
+                tek yönlü özetlenmiş şifre saklanır; e-posta istenmez ve kullanıcı hesabını dilediği an silebilir.
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 className="font-display text-3xl text-[color:var(--foreground)]">
+              3. Çerez Tercihleri, GA4, Google AdSense ve Yurt Dışı Aktarım (KVKK m. 9)
             </h2>
             <p className="mt-4">
-              Bu web sitesinde sunulan ücretsiz yapay zekâ ve veri araştırma araçlarının sürdürülebilirliğini sağlamak
-              amacıyla <strong>Google AdSense</strong> reklam servisleri kullanılabilir. Google dahil üçüncü taraf
-              tedarikçiler, kullanıcıların bu web sitesine veya internetteki diğer web sitelerine yaptıkları önceki
-              ziyaretlere dayalı olarak reklam yayınlamak için çerezleri (örneğin <strong>DoubleClick DART çerezi</strong>)
-              kullanır.
+              Zorunlu teknik çerezler dışındaki performans (Google Analytics 4) ve reklam (Google AdSense) çerezleri{" "}
+              <strong>Google Consent Mode v2</strong> ile varsayılan olarak kapalı (<code>denied</code>) başlar;
+              yalnızca çerez penceresinde <strong>&ldquo;Tümünü Kabul Et&rdquo;</strong> seçeneğini onaylamanız
+              hâlinde (açık rıza) etkinleşir. <strong>&ldquo;Yalnızca Zorunlu&rdquo;</strong> seçeneğini tıklayarak
+              analiz/reklam çerezlerini tek tıkla reddedebilirsiniz.
             </p>
             <p className="mt-4">
-              Google&apos;ın reklam çerezlerini kullanması, Google ve iş ortaklarının sitemizi ve/veya internetteki diğer
-              siteleri ziyaretlerinize dayalı olarak size uygun reklamlar sunmasına olanak tanır. Kullanıcılar,{" "}
+              Altyapı barındırma (Vercel) ve onay vermeniz hâlinde Google servisleri (GA4 / AdSense) yurt dışı merkezli
+              bulut sunucuları kullanabilir. Kişiselleştirilmiş reklamları dilediğiniz an{" "}
               <a
                 href="https://adssettings.google.com"
                 target="_blank"
@@ -67,83 +106,35 @@ export default function PrivacyPage() {
               >
                 Google Reklam Ayarları (adssettings.google.com)
               </a>{" "}
-              sayfasını ziyaret ederek kişiselleştirilmiş reklamcılığı istedikleri zaman devre dışı bırakabilir. Ayrıca{" "}
-              <a
-                href="https://www.aboutads.info/choices/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[color:var(--foreground)] underline underline-offset-4"
-              >
-                aboutads.info
-              </a>{" "}
-              adresini ziyaret ederek üçüncü taraf tedarikçilerin kişiselleştirilmiş reklamcılık için çerez
-              kullanımını kapatabilirsiniz.
+              üzerinden kapatabilirsiniz.
             </p>
           </section>
 
           <section>
-            <h2 className="font-display text-3xl text-[color:var(--foreground)]">Üretir ID ve Topluluk</h2>
+            <h2 className="font-display text-3xl text-[color:var(--foreground)]">
+              4. KVKK Madde 11 Kapsamındaki Haklarınız ve Başvuru
+            </h2>
             <p className="mt-4">
-              Üretir ID kullanıcı adı, görünen ad, tek yönlü türetilmiş şifre ve kurtarma kodu özetini saklar; üyelikte
-              e-posta adresi istenmez. Şifre ve kurtarma kodunun açık hali veritabanına kaydedilmez. Girişim
-              bilgileriniz, yazılarınız ve yorumlarınız PostgreSQL veritabanında tutulur. Taslak ve incelemedeki
-              içerikleri yalnızca siz ve yöneticiler görebilir. Yayın onayı verilen içerik ve görünen adınız internette
-              herkese açık olur.
+              KVKK&apos;nın 11. maddesi uyarınca kişisel verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme,
+              işlenme amacını öğrenme, yurt içi/yurt dışı aktarılan üçüncü kişileri bilme, eksik/yanlış işlenmişse
+              düzeltilmesini ve silinmesini/yok edilmesini isteme haklarına sahipsiniz.
             </p>
             <p className="mt-4">
-              Üretir ID oturumu, yalnızca sunucunun okuyabildiği teknik çerezle 7 gün sürer. Hesap kurtarma bütün
-              oturumları kapatır. Hesabım alanından içeriğinizi veya şifrenizle hesabınızı silebilirsiniz; hesaba bağlı
-              girişim, yazı ve yorum kayıtları kaldırılır.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-display text-3xl text-[color:var(--foreground)]">Çerezler ve Analitik</h2>
-            <p className="mt-4">
-              PuanAI anonim sohbet geçmişini ayırt etmek için yalnızca sunucunun okuyabildiği, SameSite=Strict teknik
-              çerez kullanır. Tema tercihiniz tarayıcınızda yerel olarak saklanır. Site trafiğini ve sayfa performansını
-              anonim olarak ölçümlemek amacıyla Google Analytics 4 (GA4) ve Google Search Console doğrulama araçları
-              kullanılabilir.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-display text-3xl text-[color:var(--foreground)]">Yapay Zekâ ve Otomatik Araç İşleme</h2>
-            <p className="mt-4">
-              PuanAI ve dikey araştırma ajanları, yanıt açıklamasını üretmek için yalnızca doğrulanan resmî kural
-              motoru özetlerini işler; kart numarası, T.C. kimlik numarası veya banka şifresi istemez. Yapılandırıldığı
-              ortamlarda anonimleştirilmiş soru metni yalnızca özetleme amacıyla yetkili dil modeli servislerine
-              iletilebilir.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-display text-3xl text-[color:var(--foreground)]">Satış Ortaklığı (Affiliate) ve Hak İhlali Bildirimi</h2>
-            <p className="mt-4">
-              Üretir üzerindeki bazı dış mağaza bağlantıları satış ortaklığı (#işbirliği) parametresi içerebilir; bu yönlendirmeler
-              ürün fiyatını artırmaz. Telif, marka veya 5651 sayılı Kanun kapsamındaki <strong>Uyar-Kaldır</strong> taleplerinizi{" "}
+              Tüm KVKK başvurularınızı, veri silme veya 5651/FSEK{" "}
               <a
                 href="/kullanim-kosullari#uyar-kaldir"
                 className="text-[color:var(--foreground)] underline underline-offset-4"
               >
-                Kullanım Koşulları &amp; Uyar-Kaldır
+                Uyar-Kaldır
               </a>{" "}
-              sayfamızdaki prosedürle iletebilirsiniz; geçerli başvurular 24–48 saat içinde sonuçlandırılır.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-display text-3xl text-[color:var(--foreground)]">Haklarınız ve İletişim</h2>
-            <p className="mt-4">
-              6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamındaki haklarınız, sorularınız veya veri silme
-              talepleriniz için{" "}
+              taleplerinizi{" "}
               <a
                 href="mailto:merhaba@uretir.com"
                 className="text-[color:var(--foreground)] underline underline-offset-4"
               >
                 merhaba@uretir.com
               </a>{" "}
-              adresinden bize ulaşabilirsiniz.
+              adresine iletebilirsiniz; başvurular en geç 30 gün (uyar-kaldır talepleri 24–48 saat) içinde yanıtlanır.
             </p>
           </section>
         </div>

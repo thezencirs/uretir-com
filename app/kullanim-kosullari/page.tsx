@@ -25,7 +25,7 @@ export default function TermsPage() {
           <h1 className="mt-3 font-display text-4xl font-bold tracking-tight md:text-5xl">
             Kullanım Koşulları, Yasal Uyarı ve Künye
           </h1>
-          <p className="mt-3 text-sm text-muted">Son güncelleme: 23 Aralık 2026 · Yürürlük alanı: www.uretir.com</p>
+          <p className="mt-3 text-sm text-muted">Son güncelleme: 29 Aralık 2026 · Yürürlük alanı: www.uretir.com</p>
         </header>
 
         <section className="space-y-3">
@@ -90,7 +90,7 @@ export default function TermsPage() {
           <h2 className="font-display text-2xl font-bold">3. Yatırım, Kredi ve Finansal Tavsiye İçermeme Beyanı (SPK &amp; BDDK Uyarısı)</h2>
           <p className="text-sm leading-relaxed text-muted">
             Bu sitede yer alan döviz kurları, altın fiyatları, Borsa İstanbul verileri, mevduat faizi hesaplamaları, kredi kartı kampanya
-            karşılaştırmaları, kira çarpanı analizleri ve 2. el araç değerlemeleri <strong>yalnızca genel bilgilendirme ve hesaplama simülasyonu</strong>
+            karşılaştırmaları, kira çarpanı analizleri ve 2. el araç değerlemeleri <strong>yalnızca genel bilgilendirme ve hesaplama simülasyonu</strong>{" "}
             niteliğindedir. Sermaye Piyasası Kurulu (SPK) veya Bankacılık Düzenleme ve Denetleme Kurumu (BDDK) kapsamında
             <strong> yatırım danışmanlığı, kredi aracılığı veya finansal tavsiye değildir.</strong> Kullanıcılar işlem yapmadan önce ilgili
             bankanın, kurumun veya satıcının resmî sayfasındaki güncel şartları doğrulamakla yükümlüdür.
@@ -146,6 +146,7 @@ export default function TermsPage() {
           <ul className="mt-3 space-y-2 text-sm text-muted">
             <li><strong>Yayın Adı:</strong> Üretir — Otonom Veri ve Araştırma Platformu (www.uretir.com)</li>
             <li><strong>E-posta &amp; Hukuki Bildirim:</strong> <a href="mailto:merhaba@uretir.com" className="underline">merhaba@uretir.com</a></li>
+            <li><strong>KVKK &amp; Çerez Aydınlatması:</strong> <Link href="/gizlilik-politikasi" className="underline">uretir.com/gizlilik-politikasi</Link> (6698 Sayılı KVKK)</li>
             <li><strong>İletişim &amp; Reklam Masası:</strong> <Link href="/iletisim" className="underline">uretir.com/iletisim</Link></li>
           </ul>
         </section>

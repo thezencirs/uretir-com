@@ -31,14 +31,14 @@ export type GalaxyPlanet = {
 /**
  * 5 Ana Galaksi Gezegeni — Yapay zekâ ile günlük hayatın köprüsü.
  * Her gezegene tıklandığında kamera o gezegene odaklanır ve grubun AI kanalları açılır.
- * 6 ücretsiz Üretir ürünü ayrı bir masaüstü gezegeni yerine doğrudan UretirAI merkezinde yer alır.
+ * 7 ücretsiz Üretir ürünü ayrı bir masaüstü gezegeni yerine doğrudan UretirAI merkezinde yer alır.
  */
 export const galaxyPlanets: GalaxyPlanet[] = [
   {
     id: "gundem",
     title: "Gündem & Bilgi",
     tagline: "7 AI Kanalı & Harita",
-    description: "UretirAI merkezi (AI köprüsü + 6 Üretir ürünü), Üretir Map (81 il girişim haritası), HaberAI, EğitimAI, AileAI ve kültür akışı.",
+    description: "UretirAI merkezi (AI köprüsü + 7 Üretir ürünü), Üretir Map (81 il girişim haritası), HaberAI, EğitimAI, AileAI ve kültür akışı.",
     href: "/uretir-ai",
     kind: "terra",
     ring: 2,
@@ -50,11 +50,11 @@ export const galaxyPlanets: GalaxyPlanet[] = [
       {
         id: "uretir-ai",
         name: "UretirAI",
-        tagline: "AI köprüsü & 6 ürün",
-        description: "Türkçe görev dönüştürücü, kişisel AI başlangıç haritası ve 6 ücretsiz Üretir ürünü (Studio, Oku, Arşiv, Pin, Line, Ref).",
+        tagline: "AI köprüsü & 7 ürün",
+        description: "Türkçe görev dönüştürücü, kişisel AI başlangıç haritası ve 7 ücretsiz Üretir ürünü (Studio, Teleprompter, Oku, Arşiv, Pin, Line, Ref).",
         href: "/uretir-ai",
         accent: "#c8f560",
-        badge: "6 Ürün + AI",
+        badge: "7 Ürün + AI",
       },
       {
         id: "uretir-map",

@@ -96,10 +96,10 @@ export function getProvinceName(code: string): string {
 export const URETIR_MAP_STARTUPS: MapStartupItem[] = [
   {
     id: "uretir-platform",
-    name: "Üretir · AI Köprüsü & 6 Ücretsiz Ürün",
+    name: "Üretir · AI Köprüsü & 7 Ücretsiz Ürün",
     tagline: "Yapay zekâ ile günlük hayatın köprüsü, 8 dikey AI profili ve ücretsiz araçlar",
     description:
-      "Kahramanmaraş çıkışlı bağımsız teknoloji platformu: Türkçe görev dönüştürücü, 8 sosyal AI profili (HukukAI, SağlıkAI vb.), 20+ canlı veri kanalı ve 6 ücretsiz Üretir yazılımı.",
+      "Kahramanmaraş çıkışlı bağımsız teknoloji platformu: Türkçe görev dönüştürücü, 8 sosyal AI profili (HukukAI, SağlıkAI vb.), 20+ canlı veri kanalı ve 7 ücretsiz Üretir yazılımı.",
     cityCode: "46",
     category: "Yapay Zekâ",
     stage: "Canlı Ürün",

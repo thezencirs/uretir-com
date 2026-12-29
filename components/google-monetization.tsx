@@ -24,18 +24,42 @@ export function GoogleMonetization() {
   );
 }
 
+/**
+ * KVKK & Google Consent Mode v2 uyumlu GA4 başlatıcı:
+ * Kullanıcı açıkça "Tümünü Kabul Et" seçeneğini onaylayana kadar
+ * ad_storage / analytics_storage / ad_user_data / ad_personalization varsayılan "denied" başlar.
+ */
 export function GoogleAnalytics() {
-  if (!gaMeasurementId) return null;
+  if (!gaMeasurementId && !clientId) return null;
   return (
     <>
-      <Script
-        async
-        src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaMeasurementId)}`}
-        strategy="afterInteractive"
-      />
-      <Script id="ga4-init" strategy="afterInteractive">
-        {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} window.gtag = gtag; gtag('js', new Date()); gtag('config', '${gaMeasurementId}', { anonymize_ip: true });`}
+      <Script id="google-consent-default" strategy="beforeInteractive">
+        {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+window.gtag = gtag;
+var __uretirSaved = "";
+try { __uretirSaved = localStorage.getItem("uretir-cookie-notice-v2") || ""; } catch (e) {}
+var __uretirGranted = __uretirSaved.indexOf("accepted:") === 0;
+gtag("consent", "default", {
+  ad_storage: __uretirGranted ? "granted" : "denied",
+  analytics_storage: __uretirGranted ? "granted" : "denied",
+  ad_user_data: __uretirGranted ? "granted" : "denied",
+  ad_personalization: __uretirGranted ? "granted" : "denied",
+  wait_for_update: 500
+});`}
       </Script>
+      {gaMeasurementId && (
+        <>
+          <Script
+            async
+            src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaMeasurementId)}`}
+            strategy="afterInteractive"
+          />
+          <Script id="ga4-init" strategy="afterInteractive">
+            {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} window.gtag = gtag; gtag('js', new Date()); gtag('config', '${gaMeasurementId}', { anonymize_ip: true });`}
+          </Script>
+        </>
+      )}
     </>
   );
 }

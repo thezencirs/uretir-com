@@ -1,0 +1,78 @@
+====================================================================
+GEMINI SPOR KOÇU — TEK SOHBET REHBERİ & GERÇEK 1. GÜN SOHBET ÖRNEĞİ
+Kaynak: https://www.uretir.com/spor-kocu  |  @thezencirs × @thezencirsai
+====================================================================
+
+KURAL: Gemini'de SADECE 1 SOHBET aç, adını "Spor Koçum" yapıp sabitle.
+Yeni sohbet açmadan tüm fotoğraf, makine, set ve kilo kayıtlarını hep
+aynı sohbete yaz.
+
+--------------------------------------------------------------------
+BÖLÜM 1 — KOPYALA-YAPIŞTIR 5 ADIM PROMPT ŞABLONU
+(Köşeli parantezleri kendi kilonla değiştirip sırayla aynı sohbete at)
+--------------------------------------------------------------------
+
+[ADIM 0A · BAŞLANGIÇ FOTOĞRAFIYLA İLK MESAJ]
+Bu sohbeti önümüzdeki [8] ay boyunca yalnızca kişisel spor koçum ve takip defterim olarak ayırıyorum. Yeni sohbet açmayacağım; her şeyi buradan takip edeceğiz.
+- Mevcut kilo: [110] kg | Hedef kilo: [90] kg | Boy: [180] cm
+- Günlük süre sınırım: [60] dakika | Haftalık sıklık: [4] gün
+- Geçmişim: 2 haftadır tüm vücut (full-body) çalıştım, bugün itibarıyla bölgesel (split) programa geçiyorum.
+- Beslenme ve kan/vücut ölçümlerimi de buradan paylaşacağım.
+Ekteki başlangıç fotoğrafımı hafızana al, gerçekçi yol haritamı çıkar ve sıradaki adımı bekle.
+
+[ADIM 0B · HEDEF KİLO (90 KG) İDEAL GÖRÜNTÜSÜ — AYNI SOHBETTE]
+Az önce yüklediğim başlangıç fotoğrafımdaki yüzümü, ten rengimi ve vücut yapımı %100 koruyarak [90] kiloya ulaştığımdaki doğal, gerçekçi, abartısız atletik formumu görselleştir.
+
+[ADIM 1A · SALON MAKİNELERİ 1. PAKET (İLK 10 FOTOĞRAF)]
+Salondaki makinelerin adını bilmiyorum. Sana 10'arlı paketler halinde atıyorum. Bu 1. paket (1–10). Şimdilik program yazma; her makineyi fotoğraftaki fiziksel konumuyla (duvar rengi, pencere, çöp kutusu yanı gibi) numaralandırıp hangi kası çalıştırdığını yaz ve "2. paketi bekliyorum" de.
+
+[ADIM 1B · SONRAKİ 10'LU PAKETLER]
+Bu sıradaki 10'lu paket, kaldığın numaradan listeye ekle.
+(Son pakette ekle: "Tüm makineler bitti, envanter tamamlandı.")
+
+[ADIM 2 · BÖLGESEL (SPLIT) PROGRAMA GEÇİŞ]
+Envanter tamamlandı. 2 haftadır tüm vücut çalıştım, bugün itibarıyla bölgesel programa geçiyorum.
+Kurallar:
+1) Toplam süre [60] dk'yı geçmesin.
+2) Her hareketi benim fotoğraflarımdaki fiziksel konumla tarif et ve hangi kası çalıştırdığını 1 cümlede özetle.
+3) Günlük bilimsel üst sınırı (16–18 çalışma seti) aşma; fazlasını istersem beni durdur.
+4) Set arası en az 60–90 sn dinlenme şartı koy; kısa tutarsam beni uyar.
+Haftalık programı çıkar ve 1. Gün · 1. hareketle beni başlat.
+
+[ADIM 3A · SALONDA CANLI SET RAPORU]
+Biten hareket: [1. hareket] · [3x12 · 40 kg] · Dinlenme: [60 sn] · Zorluk: [7/10]. Kaydet, düzeltmem gereken bir şey varsa uyar ve sıradaki makineyi (konumu + başlangıç kilosuyla) yaz.
+
+[ADIM 3B · KOŞU BANDI / KARDİYO EKRAN FOTOĞRAFI]
+Kardiyo bitti, ekran fotoğrafını attım. Mevcut kiloma ([110] kg), eğime ve süreye göre gerçek tahmini kalori yakımımı düzelt ve bugünün tam antrenman karnesini kaydet.
+
+[ADIM 4 · HAFTALIK KONTROL]
+Haftalık kilom: [___ kg] · Tamamlanan gün: [___/4]. Başlangıç fotoğrafım ve geçen haftaki ağırlıklarımla kıyasla; gelecek hafta hangi harekette kaç kg artırayım?
+
+--------------------------------------------------------------------
+BÖLÜM 2 — GERÇEK 1. GÜN GEMINI SOHBET ÖZETİ (@thezencirs · 110→90 kg)
+--------------------------------------------------------------------
+
+• İlk Mesaj (Gerçek): "Vücut gelişimim için 110 kiloyum hedefim 90 kilo...
+  Bu sohbetten her şeyi takip et. Spor aletlerini salondan paylaşırım,
+  artık tüm vücut çalışmam 2 hafta oldu tamamladım, bölgesel programa girelim."
+• Salon Envanteri: 27 makine 10'arlı fotoğraflar halinde aynı sohbete atıldı.
+• Gemini 3. Hareket Tarifi (Gerçek): "Salondaki Makine: Yeşil duvarın önünde,
+  çöp kutularının hemen yanındaki iki uzun kollu siyah pinli makine.
+  Set x Tekrar: 3 x 12 | 90 sn dinlenme | 50 kg."
+• Dinlenme Uyarısı (Gerçek): "Set aralarını 15–20 sn değil, en az 60 saniye
+  tut. 15–20 saniyede kas toparlanmadığı için nefes çalışmasına döner."
+• 18 Set Sınırı (Gerçek): "Toplam 18 çalışma seti (9 göğüs + 9 arka kol)
+  bilimsel olarak tam üst sınırdır; üstüne eklemek kortizolü artırır."
+• 1. Gün Karnesi (60 dk):
+  - Isınma: Koşu Bandı 05:30 (%3 eğim · 4,5 km/s)
+  - 1) Plakalı Decline Chest Press: 3 x 12 · 40 kg
+  - 2) Plakalı Flat Chest Press: 3 x 12 · 40 kg
+  - 3) Pec Deck Fly: 3 x 12 · 50 kg
+  - 4) Seated Dip: 3 x 12 · 40 kg
+  - 5) Cable Rope Triceps Pushdown: 3 x 12 · 35 kg
+  - 6) Cable Overhead Triceps Extension: 2x12 + 1x12 · 20 -> 25 kg
+  - Kardiyo: 14:02 (%9 eğim · 4,5 km/s) -> Ekran 34,6 kcal -> 110 kg
+    gerçek yakım ~180–200 kcal olarak düzeltildi.
+
+NOT: Bu dosya kişisel bir yapay zekâ deneyiminin özetidir; tıbbi tanı
+veya profesyonel antrenör/diyetisyen tavsiyesi yerine geçmez.

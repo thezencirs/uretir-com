@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 const FAQ_ITEMS = [
   {
     q: "Uretir Çeviri sağ tıkta 'Çevir' olmayan masaüstü uygulamalarında nasıl çalışır?",
-    a: "Windows için Uretir Çeviri masaüstü uygulamasını açtığınızda herhangi bir PDF, geliştirme aracı, sohbet veya tasarım programında metni seçip hızlıca iki kez Ctrl+C (veya tek sefer Ctrl+Alt+C) yaptığınızda çeviri imlecinizin hemen yanında yüzen kart olarak açılır.",
+    a: "Windows için Uretir Çeviri (v2.2.0) masaüstü uygulamasını açtığınızda herhangi bir PDF, tarayıcı, geliştirme aracı, sohbet veya tasarım programında sağ tıkladığınız anda imlecinizin hemen yanında Uretir Çevir çubuğu açılır; tek tıkla (veya uygulamanın kendi menüsünden Kopyala dediğinizde otomatik olarak) Türkçe anlamını görürsünüz. Seçilemeyen yazılarda akıllı yerel OCR otomatik devreye girer.",
   },
   {
     q: "Seçilemeyen resim, video veya hata penceresindeki yazıları çevirebilir miyim?",

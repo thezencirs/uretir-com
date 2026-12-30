@@ -1504,30 +1504,33 @@ export function CeviriStudio({ desktopInfo }: { desktopInfo: DesktopInfoProp }) 
 
               <ul className="mt-5 space-y-2.5 border-t hairline pt-4 text-xs leading-5">
                 <li className="flex items-start gap-2.5">
-                  <Keyboard size={15} className="mt-0.5 shrink-0 text-[#769d32]" />
+                  <Zap size={15} className="mt-0.5 shrink-0 text-[#769d32]" />
                   <span>
-                    <strong>Çift Ctrl+C</strong> veya <strong>Ctrl+Alt+C</strong>: Herhangi bir uygulamada seçili metni
-                    imlecinizin hemen yanında yüzen kartta çevirir (%0 boşta CPU).
+                    <strong>Her Uygulamada Sağ Tık → Uretir Çevir Çubuğu</strong>: Metni seçip sağ tıkladığınız anda
+                    imleç yanında açılan çubuktan tek tıkla (veya menüden <strong>Kopyala</strong> deyince otomatik)
+                    Türkçe anlamını görün; 3B/CAD programlarına müdahale etmez.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Zap size={15} className="mt-0.5 shrink-0 text-[#769d32]" />
+                  <Keyboard size={15} className="mt-0.5 shrink-0 text-[#769d32]" />
                   <span>
-                    <strong>Kopyalayınca Oto-Çevir Modu</strong>: Sağ tık → Kopyala yaptığınız her metni anında çevirir.
+                    <strong>Çift Ctrl+C</strong> veya <strong>Ctrl+Alt+C</strong>: Klavye sevenler için anında imleç
+                    yanında yüzen çeviri kartı (%0 boşta CPU).
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <ScanText size={15} className="mt-0.5 shrink-0 text-[#769d32]" />
                   <span>
-                    <strong>Ctrl+Alt+S Ekran Bölgesi OCR</strong>: Seçilemeyen resim, video veya hata penceresinden
-                    yerel Windows OCR ile metin okuyup çevirir.
+                    <strong>Ctrl+Alt+S &amp; Akıllı İmleç OCR</strong>: Seçilemeyen resim, video veya hata penceresindeki
+                    yazıları yerel Windows OCR ile okuyup anında çevirir.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <GraduationCap size={15} className="mt-0.5 shrink-0 text-[#769d32]" />
                   <span>
-                    <strong>Web ile %100 JSON Eşitleme</strong>: Masaüstü ve web kelime defteriniz aynı SM-2 JSON
-                    formatını paylaşır.
+                    <strong>Web ile %100 JSON Eşitleme + Dosya Gezgini Sağ Tık</strong>: Kelime defteriniz web ile
+                    birebir uyumludur; <code className="font-mono">.txt/.srt/.md</code> dosyalarına sağ tıklayıp doğrudan
+                    çevirebilirsiniz.
                   </span>
                 </li>
               </ul>

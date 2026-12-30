@@ -1,5 +1,5 @@
 {
-    "updatedAt":  "2026-12-30T06:51:42.3389136Z",
+    "updatedAt":  "2026-12-30T06:57:35.2532808Z",
     "releaseTag":  "v2.1.0",
     "runtimeUrl":  "https://dotnet.microsoft.com/en-us/download/dotnet/10.0",
     "apps":  [
@@ -172,8 +172,8 @@
                      "slug":  "uretir-ceviri",
                      "name":  "Uretir Çeviri",
                      "exeName":  "UretirCeviri.exe",
-                     "version":  "2.2.0",
-                     "tag":  "v2.2.0",
+                     "version":  "2.2.1",
+                     "tag":  "v2.2.1",
                      "category":  "Dil \u0026 Yapay Zeka",
                      "runtime":  "Windows 10/11 (.NET 10 Desktop)",
                      "license":  "MIT (%100 Özgün Kod)",
@@ -183,11 +183,11 @@
                                         "Çift Ctrl+C, Ctrl+Alt+C ve Ctrl+Alt+S yerel Windows OCR (seçilemeyen yazılar dahil)",
                                         "IPA telaffuz, CEFR kelimeler, SM-2 bilgi kartları, 4 şıklı quiz ve uretir.com/ceviri JSON eşitleme"
                                     ],
-                     "notes":  "Uretir Masaüstü Paketi v2.2.0 — uretir.com tek tık güncelleme, açık kaynak lisans uyumu ve hata bildirim sistemi.",
-                     "zipName":  "UretirCeviri-v2.2.0-win.zip",
-                     "sizeBytes":  180727,
-                     "sha256":  "d8fa7471b790a59cbe43185d0623f1187093ce2d4b8160b679f9651606c5320e",
-                     "downloadUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.1.0/UretirCeviri-v2.2.0-win.zip",
+                     "notes":  "Uretir Masaüstü Paketi v2.2.1 — uretir.com tek tık güncelleme, açık kaynak lisans uyumu ve hata bildirim sistemi.",
+                     "zipName":  "UretirCeviri-v2.2.1-win.zip",
+                     "sizeBytes":  182540,
+                     "sha256":  "662d930f77d05bf9df00416aae459d6b51ea9cda1c23ee58c015a8bd2b104971",
+                     "downloadUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.1.0/UretirCeviri-v2.2.1-win.zip",
                      "sumsUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.1.0/SHA256SUMS.txt",
                      "pageUrl":  "https://www.uretir.com/uretir-ai#uretir-ceviri"
                  }

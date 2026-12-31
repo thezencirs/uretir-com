@@ -27,6 +27,7 @@ export function GalaxyIntro() {
   const hoverIdRef = useRef<string | null>(null);
   const openGroupIdRef = useRef<string | null>(null);
   const travelingRef = useRef(false);
+  const boundsRef = useRef({ width: 0, height: 0 });
 
   const [mode, setMode] = useState<Mode>("loading");
   const [hoverId, setHoverId] = useState<string | null>(null);
@@ -93,13 +94,19 @@ export function GalaxyIntro() {
     const lowCore = (navigator.hardwareConcurrency || 8) <= 4;
     targetRef.current = 0;
 
+    const updateBounds = () => {
+      const rect = root.getBoundingClientRect();
+      boundsRef.current = { width: rect.width, height: rect.height };
+    };
+    updateBounds();
+
     function updateFrame(info: { progress: number; planets: PlanetScreen[] }) {
       if (root!.dataset.stage !== "orbit") root!.dataset.stage = "orbit";
       if (fillRef.current) {
         const cycle = ((info.progress % 1) + 1) % 1;
         fillRef.current.style.transform = `scaleY(${cycle.toFixed(4)})`;
       }
-      const bounds = root!.getBoundingClientRect();
+      const bounds = boundsRef.current;
       for (const planet of info.planets) {
         screensRef.current[planet.id] = planet;
         const el = labelRefs.current[planet.id];
@@ -115,8 +122,8 @@ export function GalaxyIntro() {
       const card = hoverCardRef.current;
       const active = hoverIdRef.current ? screensRef.current[hoverIdRef.current] : null;
       if (card && active && !openGroupIdRef.current) {
-        const cardWidth = card.offsetWidth || 260;
-        const cardHeight = card.offsetHeight || 110;
+        const cardWidth = 260;
+        const cardHeight = 114;
         const rightSpace = bounds.width - (active.x + active.r + 24);
         const cx =
           rightSpace >= cardWidth + 16
@@ -127,26 +134,31 @@ export function GalaxyIntro() {
       }
     }
 
-    (async () => {
-      try {
-        const mod = await import("./galaxy/galaxy-scene");
-        if (cancelled) return;
-        const scene = mod.createGalaxyScene({
-          canvas,
-          planets: galaxyPlanets,
-          quality: small || lowCore ? "low" : "high",
-          reducedMotion: reduced,
-          onFrame: updateFrame,
-          onHover: (id) => {
-            setHoverId(id);
-          },
-        });
-        sceneRef.current = scene;
-        scene.snapTo(0);
-        setMode("webgl");
+    const startTimer = window.setTimeout(() => {
+      if (cancelled) return;
+      (async () => {
+        try {
+          const mod = await import("./galaxy/galaxy-scene");
+          if (cancelled) return;
+          const scene = mod.createGalaxyScene({
+            canvas,
+            planets: galaxyPlanets,
+            quality: small || lowCore ? "low" : "high",
+            reducedMotion: reduced,
+            onFrame: updateFrame,
+            onHover: (id) => {
+              setHoverId(id);
+            },
+          });
+          sceneRef.current = scene;
+          scene.snapTo(0);
+          setMode("webgl");
 
-        const resizeObserver = new ResizeObserver(() => scene.resize());
-        resizeObserver.observe(root);
+          const resizeObserver = new ResizeObserver(() => {
+            updateBounds();
+            scene.resize();
+          });
+          resizeObserver.observe(root);
 
         let visible = true;
         const syncActive = () => scene.setActive(visible && !document.hidden);
@@ -264,10 +276,12 @@ export function GalaxyIntro() {
         root.dataset.stage = "orbit";
         setMode("fallback");
       }
-    })();
+      })();
+    }, 80);
 
     return () => {
       cancelled = true;
+      window.clearTimeout(startTimer);
       cleanup();
     };
   }, [router, setProgress]);

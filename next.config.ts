@@ -12,6 +12,15 @@ const nextConfig: NextConfig = {
       { source: "/fiyatai", destination: "/fiyat-ai", permanent: true },
       { source: "/ihracatai", destination: "/ihracat-ai", permanent: true },
       { source: "/uretirai", destination: "/uretir-ai", permanent: true },
+      // GSC 404 temizligi: kisa/eski yollar ve birlesik slug+etiket URL'leri (orn. /haber-aiHaberAI -> /haber-ai)
+      { source: "/81", destination: "/81-il", permanent: true },
+      { source: "/puan-ai/uygulama", destination: "/puan-ai", permanent: true },
+      {
+        source:
+          "/:slug(ihracat-ai|haber-ai|finans-ai|emekli-ai|insan-ai|fiyat-ai|araba-ai|insaat-ai|tesvik-ai|beslenme-ai|uretir-ai|mimar-ai|emlak-ai|ev-ai|spor-ai|oyun-ai|puan-ai|indirim-ai|memur-ai|hukuk-ai|saglik-ai|vergi-ai|aile-ai|egitim-ai|kariyer-ai|tarim-ai|tuketici-ai):extra([^/]+)",
+        destination: "/:slug",
+        permanent: true,
+      },
     ];
   },
   async headers() {

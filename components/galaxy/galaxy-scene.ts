@@ -28,15 +28,19 @@ import {
 } from "three";
 import type { GalaxyPlanet, PlanetKind } from "./galaxy-data";
 
-const NOISE = /* glsl */ `
+function buildNoiseGlsl(octaves: number) {
+  return /* glsl */ `
 float hash(vec3 p){ p = fract(p * 0.3183099 + .1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float noise(vec3 x){
   vec3 i = floor(x); vec3 f = fract(x); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(mix(hash(i + vec3(0,0,0)), hash(i + vec3(1,0,0)), f.x), mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
              mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x), mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z);
 }
-float fbm(vec3 p){ float a = .5, s = 0.; for (int i = 0; i < 5; i++) { s += a * noise(p); p = p * 2.03 + vec3(1.7, 9.2, 3.1); a *= .5; } return s; }
+float fbm(vec3 p){ float a = .5, s = 0.; for (int i = 0; i < ${octaves}; i++) { s += a * noise(p); p = p * 2.03 + vec3(1.7, 9.2, 3.1); a *= .5; } return s; }
 `;
+}
+
+const NOISE_RING = buildNoiseGlsl(2);
 
 const STAR_VERT = /* glsl */ `
 uniform float uTime; uniform float uPixelRatio; uniform float uScale;
@@ -62,61 +66,12 @@ void main(){
 }
 `;
 
-const HAZE_VERT = /* glsl */ `
-varying vec2 vP;
-void main(){ vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
-`;
-
-const HAZE_FRAG = /* glsl */ `
-uniform float uTime; uniform float uHaze;
-varying vec2 vP;
-${NOISE}
-float arms(float r, float th){
-  float s = 0.0;
-  float phase = log(max(r, 0.5)) / 0.32;
-  for (int i = 0; i < 4; i++) {
-    float off = float(i) * 1.5707963;
-    float d = mod(th - phase - off + 3.14159265, 6.2831853) - 3.14159265;
-    float w = 0.30 + 0.12 * (r / 40.0);
-    float amp = (i == 0 || i == 2) ? 1.0 : 0.55;
-    s += amp * exp(-d * d / (w * w));
-  }
-  return s;
-}
-void main(){
-  float r = length(vP);
-  float th = atan(vP.y, vP.x);
-  float fall = exp(-r / 13.0) * smoothstep(40.0, 24.0, r);
-  float a = arms(r, th);
-  float n = fbm(vec3(vP * 0.16, uTime * 0.008));
-  float dens = fall * (0.22 + 1.25 * a) * (0.5 + 0.95 * n);
-  float lane = smoothstep(0.55, 0.88, fbm(vec3(vP * 0.33 + 7.0, 3.0))) * clamp(a, 0.0, 1.0) * 0.65;
-  dens *= (1.0 - lane);
-  float core = exp(-r * r / (2.0 * 3.0 * 3.0)) * 1.55 + exp(-r * r / (2.0 * 9.0 * 9.0)) * 0.32;
-  vec3 coreCol = vec3(1.0, 0.80, 0.52);
-  vec3 armCol = mix(vec3(0.50, 0.64, 1.0), vec3(0.78, 0.86, 1.0), n);
-  vec3 hii = vec3(1.0, 0.42, 0.68);
-  vec3 col = armCol * dens * 0.50 + coreCol * core + hii * pow(clamp(a * n * fall, 0.0, 1.0), 3.0) * 0.55;
-  gl_FragColor = vec4(col * uHaze, 1.0);
-}
-`;
-
-const PLANET_VERT = /* glsl */ `
-varying vec3 vObj; varying vec3 vNormalW; varying vec3 vWorld;
-void main(){
-  vObj = position;
-  vNormalW = normalize(mat3(modelMatrix) * normal);
-  vec4 w = modelMatrix * vec4(position, 1.0);
-  vWorld = w.xyz;
-  gl_Position = projectionMatrix * viewMatrix * w;
-}
-`;
-
-const PLANET_FRAG = /* glsl */ `
+function buildPlanetFrag(octaves: number) {
+  return /* glsl */ `
 uniform vec3 uColA; uniform vec3 uColB; uniform vec3 uColC; uniform vec3 uAtmo;
 uniform float uStyle; uniform float uSeed; uniform float uHover; uniform float uTime; uniform vec3 uLight;
 varying vec3 vObj; varying vec3 vNormalW; varying vec3 vWorld;
-${NOISE}
+${buildNoiseGlsl(octaves)}
 void main(){
   vec3 p = normalize(vObj);
   vec3 N = normalize(vNormalW);
@@ -169,6 +124,7 @@ void main(){
   gl_FragColor = vec4(col, 1.0);
 }
 `;
+}
 
 const ATMO_VERT = /* glsl */ `
 varying vec3 vN; varying vec3 vNW; varying vec3 vW;
@@ -192,6 +148,17 @@ void main(){
 }
 `;
 
+const PLANET_VERT = /* glsl */ `
+varying vec3 vObj; varying vec3 vNormalW; varying vec3 vWorld;
+void main(){
+  vObj = position;
+  vNormalW = normalize(mat3(modelMatrix) * normal);
+  vec4 w = modelMatrix * vec4(position, 1.0);
+  vWorld = w.xyz;
+  gl_Position = projectionMatrix * viewMatrix * w;
+}
+`;
+
 const RING_VERT = /* glsl */ `
 varying vec2 vXY;
 void main(){ vXY = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
@@ -200,7 +167,7 @@ void main(){ vXY = position.xy; gl_Position = projectionMatrix * modelViewMatrix
 const RING_FRAG = /* glsl */ `
 uniform float uInner; uniform float uOuter;
 varying vec2 vXY;
-${NOISE}
+${NOISE_RING}
 void main(){
   float t = (length(vXY) - uInner) / (uOuter - uInner);
   float a = smoothstep(0.0, 0.06, t) * smoothstep(1.0, 0.86, t);
@@ -345,10 +312,77 @@ export type GalaxyScene = {
   dispose: () => void;
 };
 
+function galaxyHazeTexture() {
+  const size = 256;
+  const half = size / 2;
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    ctx.globalCompositeOperation = "lighter";
+    // Golden galactic core + soft halo
+    const coreGrad = ctx.createRadialGradient(half, half, 0, half, half, half * 0.95);
+    coreGrad.addColorStop(0, "rgba(255, 212, 148, 0.95)");
+    coreGrad.addColorStop(0.11, "rgba(255, 198, 132, 0.56)");
+    coreGrad.addColorStop(0.28, "rgba(162, 188, 255, 0.24)");
+    coreGrad.addColorStop(0.62, "rgba(105, 142, 235, 0.08)");
+    coreGrad.addColorStop(1, "rgba(80, 115, 210, 0)");
+    ctx.fillStyle = coreGrad;
+    ctx.fillRect(0, 0, size, size);
+
+    // 4 logarithmic spiral nebula arms + pink HII knots (pre-baked once -> 0.05 ms/frame)
+    const rand = mulberry32(20261231);
+    for (let arm = 0; arm < 4; arm++) {
+      const major = arm === 0 || arm === 2;
+      const baseAngle = (arm * Math.PI) / 2;
+      const steps = major ? 44 : 28;
+      for (let i = 0; i < steps; i++) {
+        const t = i / steps;
+        const r = 6 + t * (half * 0.84);
+        const theta = Math.log(Math.max(r * 0.32, 0.5)) / 0.32 + baseAngle + (rand() - 0.5) * 0.22;
+        const x = half + Math.cos(theta) * r;
+        const y = half - Math.sin(theta) * r;
+        const rad = (10 + t * 22) * (major ? 1.05 : 0.82);
+        const alpha = (1 - t) * (major ? 0.17 : 0.10);
+        const isHii = rand() < 0.18;
+        const g = ctx.createRadialGradient(x, y, 0, x, y, rad);
+        if (isHii) {
+          g.addColorStop(0, `rgba(255, 112, 178, ${(alpha * 0.85).toFixed(3)})`);
+          g.addColorStop(1, "rgba(255, 112, 178, 0)");
+        } else {
+          g.addColorStop(0, `rgba(148, 182, 255, ${alpha.toFixed(3)})`);
+          g.addColorStop(1, "rgba(120, 158, 245, 0)");
+        }
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(x, y, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+  return new CanvasTexture(canvas);
+}
+
+function detectSoftwareRenderer(renderer: WebGLRenderer): boolean {
+  try {
+    const gl = renderer.getContext();
+    const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+    const unmasked = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || "") : "";
+    const vendor = String(gl.getParameter(gl.RENDERER) || "");
+    return /swiftshader|llvmpipe|software|basic render|mesa offscreen|subzero/i.test(`${unmasked} ${vendor}`);
+  } catch {
+    return false;
+  }
+}
+
 export function createGalaxyScene(options: GalaxySceneOptions): GalaxyScene {
   const { canvas, planets, quality, reducedMotion, onFrame, onHover } = options;
   const renderer = new WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: "high-performance" });
-  const pixelRatio = Math.min(window.devicePixelRatio || 1, quality === "high" ? 1.75 : 1.25);
+  const isSoftware = detectSoftwareRenderer(renderer);
+  const effQuality: "high" | "low" = isSoftware ? "low" : quality;
+  const pixelRatio = isSoftware
+    ? 1
+    : Math.min(window.devicePixelRatio || 1, effQuality === "high" ? 1.5 : 1.2);
   renderer.setPixelRatio(pixelRatio);
   renderer.setClearColor(0x02030a, 1);
 
@@ -362,10 +396,10 @@ export function createGalaxyScene(options: GalaxySceneOptions): GalaxyScene {
   galaxy.position.copy(galaxyCenter);
   scene.add(galaxy);
 
-  const starCount = quality === "high" ? 100000 : 38000;
+  const starCount = isSoftware ? 4200 : (effQuality === "high" ? 26000 : 11000);
   const starGeometry = buildGalaxyGeometry(starCount);
   const starMaterial = new ShaderMaterial({
-    uniforms: { uTime: { value: 0 }, uPixelRatio: { value: pixelRatio }, uScale: { value: 190 }, uAlpha: { value: quality === "high" ? 0.62 : 0.8 } },
+    uniforms: { uTime: { value: 0 }, uPixelRatio: { value: pixelRatio }, uScale: { value: 190 }, uAlpha: { value: effQuality === "high" ? 0.78 : 0.88 } },
     vertexShader: STAR_VERT,
     fragmentShader: STAR_FRAG,
     transparent: true,
@@ -375,11 +409,11 @@ export function createGalaxyScene(options: GalaxySceneOptions): GalaxyScene {
   });
   galaxy.add(new Points(starGeometry, starMaterial));
 
-  const hazeMaterial = new ShaderMaterial({
-    uniforms: { uTime: { value: 0 }, uHaze: { value: 1 } },
-    vertexShader: HAZE_VERT,
-    fragmentShader: HAZE_FRAG,
+  const hazeTexture = galaxyHazeTexture();
+  const hazeMaterial = new MeshBasicMaterial({
+    map: hazeTexture,
     transparent: true,
+    opacity: 0.44,
     depthWrite: false,
     blending: AdditiveBlending,
     side: DoubleSide,
@@ -390,7 +424,7 @@ export function createGalaxyScene(options: GalaxySceneOptions): GalaxyScene {
   galaxy.add(haze);
 
   // Distant background stars, independent from galaxy geometry.
-  const bgCount = quality === "high" ? 4200 : 1800;
+  const bgCount = isSoftware ? 700 : (effQuality === "high" ? 2200 : 1200);
   const bgPos = new Float32Array(bgCount * 3);
   const bgCol = new Float32Array(bgCount * 3);
   const bgRand = mulberry32(77);
@@ -451,6 +485,13 @@ export function createGalaxyScene(options: GalaxySceneOptions): GalaxyScene {
     hover: number;
     angle: number;
   };
+  const planetFragShader = buildPlanetFrag(isSoftware ? 2 : (effQuality === "high" ? 4 : 3));
+  const planetSegW = isSoftware ? 24 : (effQuality === "high" ? 48 : 36);
+  const planetSegH = isSoftware ? 16 : (effQuality === "high" ? 32 : 24);
+  const atmoSegW = isSoftware ? 18 : (effQuality === "high" ? 32 : 24);
+  const atmoSegH = isSoftware ? 12 : (effQuality === "high" ? 24 : 18);
+  const ringSeg = isSoftware ? 48 : (effQuality === "high" ? 96 : 72);
+
   const runtimes: PlanetRuntime[] = planets.map((data, index) => {
     const group = new Group();
     const uniforms = {
@@ -464,17 +505,17 @@ export function createGalaxyScene(options: GalaxySceneOptions): GalaxyScene {
       uTime: { value: 0 },
       uLight: { value: lightPos },
     };
-    const body = new Mesh(new SphereGeometry(data.radius, 72, 48), new ShaderMaterial({ uniforms, vertexShader: PLANET_VERT, fragmentShader: PLANET_FRAG }));
+    const body = new Mesh(new SphereGeometry(data.radius, planetSegW, planetSegH), new ShaderMaterial({ uniforms, vertexShader: PLANET_VERT, fragmentShader: planetFragShader }));
     body.rotation.z = 0.25 + (index % 3) * 0.12;
     group.add(body);
     const atmoUniforms = { uAtmo: uniforms.uAtmo, uHover: uniforms.uHover, uLight: uniforms.uLight };
-    const atmosphere = new Mesh(new SphereGeometry(data.radius * 1.16, 48, 32), new ShaderMaterial({
+    const atmosphere = new Mesh(new SphereGeometry(data.radius * 1.16, atmoSegW, atmoSegH), new ShaderMaterial({
       uniforms: atmoUniforms, vertexShader: ATMO_VERT, fragmentShader: ATMO_FRAG, side: BackSide, blending: AdditiveBlending, transparent: true, depthWrite: false,
     }));
     group.add(atmosphere);
     if (data.ringed) {
       const inner = data.radius * 1.45, outer = data.radius * 2.45;
-      const ring = new Mesh(new RingGeometry(inner, outer, 128, 1), new ShaderMaterial({
+      const ring = new Mesh(new RingGeometry(inner, outer, ringSeg, 1), new ShaderMaterial({
         uniforms: { uInner: { value: inner }, uOuter: { value: outer } }, vertexShader: RING_VERT, fragmentShader: RING_FRAG, transparent: true, side: DoubleSide, depthWrite: false,
       }));
       ring.rotation.x = Math.PI / 2 - 0.42;
@@ -614,8 +655,7 @@ export function createGalaxyScene(options: GalaxySceneOptions): GalaxyScene {
     camera.lookAt(camLook);
 
     starMaterial.uniforms.uTime.value = time;
-    hazeMaterial.uniforms.uTime.value = time;
-    hazeMaterial.uniforms.uHaze.value = 0.28;
+    haze.rotation.z = time * 0.012;
     background.position.copy(camera.position);
 
     const appear = smooth(0.15, 0.85, intro);
@@ -647,13 +687,27 @@ export function createGalaxyScene(options: GalaxySceneOptions): GalaxyScene {
 
   function hoverChanged(id: string | null) { onHover(id); }
 
+  let minFrameGapMs = isSoftware ? 65 : 0;
+  let lastRenderAt = 0;
+
   function loop(now: number) {
     if (disposed) return;
     frame = 0;
+    if (minFrameGapMs > 0 && lastRenderAt > 0 && now - lastRenderAt < minFrameGapMs) {
+      if (active) frame = requestAnimationFrame(loop);
+      return;
+    }
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
+    const t0 = performance.now();
     update(dt);
     renderer.render(scene, camera);
+    const renderCost = performance.now() - t0;
+    lastRenderAt = now;
+    // Yazilim/yavas GPU tespitinde ana is parcacigini asla kilitleme (TBT korumasi)
+    if (renderCost > 32) {
+      minFrameGapMs = Math.min(180, Math.max(minFrameGapMs, Math.round(renderCost * 2.4)));
+    }
     if (active) frame = requestAnimationFrame(loop);
   }
 
@@ -693,6 +747,7 @@ export function createGalaxyScene(options: GalaxySceneOptions): GalaxyScene {
         if (Array.isArray(material)) material.forEach((m) => m.dispose?.()); else material?.dispose?.();
       });
       sunTexture.dispose();
+      hazeTexture.dispose();
       renderer.dispose();
     },
   };

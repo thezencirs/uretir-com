@@ -15,7 +15,7 @@ const FORBIDDEN_GLOBAL_REGEX =
 
 const PAGE_CHECKS = [
   { path: "/", minBytes: 5000, mustContain: ["uretir", "ca-pub-6221523566311714", "google-consent-default"] },
-  { path: "/ads.txt", minBytes: 30, mustContain: ["google.com, pub-6221523566311714, DIRECT, f08c475fec0942fa"], skipForbiddenScan: true },
+  { path: "/ads.txt", minBytes: 30, mustContain: ["google.com, pub-6221523566311714, DIRECT, f08c47fec0942fa0"], skipForbiddenScan: true },
   { path: "/robots.txt", minBytes: 40, mustContain: ["Sitemap:", "https://www.uretir.com/sitemap.xml"], skipForbiddenScan: true },
   { path: "/sitemap.xml", minBytes: 2000, mustContain: ["https://www.uretir.com/gizlilik-politikasi", "https://www.uretir.com/uretir-ai"], skipForbiddenScan: true },
   { path: "/llms.txt", minBytes: 300, mustContain: ["7 ücretsiz", "Uretir Teleprompter"] },
@@ -100,15 +100,15 @@ async function runPageChecks() {
 }
 
 async function runApiChecks() {
-  // 1. Desktop 7-app manifest check
+  // 1. Desktop 8-app manifest check
   try {
     const { status, text } = await fetchWithRetry(`${SITE_URL}/api/masaustu/manifest`);
     const issues = [];
     if (status !== 200) issues.push(`HTTP ${status}`);
     const data = JSON.parse(text);
     const apps = Array.isArray(data.apps) ? data.apps : [];
-    if (apps.length !== 7) issues.push(`Manifestte 7 yerine ${apps.length} uygulama var`);
-    const expectedSlugs = ["uretir-pin", "uretir-line", "uretir-ref", "uretir-arsiv", "uretir-oku", "uretir-studio", "uretir-teleprompter"];
+    if (apps.length !== 8) issues.push(`Manifestte 8 yerine ${apps.length} uygulama var`);
+    const expectedSlugs = ["uretir-pin", "uretir-line", "uretir-ref", "uretir-arsiv", "uretir-oku", "uretir-studio", "uretir-teleprompter", "uretir-ceviri"];
     for (const slug of expectedSlugs) {
       const app = apps.find((a) => a.slug === slug);
       if (!app) {

@@ -1,5 +1,5 @@
 {
-    "updatedAt":  "2026-12-31T10:52:10.1328657Z",
+    "updatedAt":  "2026-12-31T11:30:53.1591426Z",
     "releaseTag":  "v2.1.0",
     "runtimeUrl":  "https://dotnet.microsoft.com/en-us/download/dotnet/10.0",
     "apps":  [
@@ -135,8 +135,8 @@
                                     ],
                      "notes":  "Uretir Masaüstü Paketi v2.3.0 — uretir.com tek tık güncelleme, açık kaynak lisans uyumu ve hata bildirim sistemi.",
                      "zipName":  "UretirStudio-v2.3.0-win.zip",
-                     "sizeBytes":  357419,
-                     "sha256":  "5ce3720a692307cd826190f4a80c7c7da6b5781fb9c15ccf566b0f829c7982dd",
+                     "sizeBytes":  357649,
+                     "sha256":  "0357f12fc93a61ece557d40d32f2d8e69e1f697d2aeee991afddb1c31905dc82",
                      "downloadUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.1.0/UretirStudio-v2.3.0-win.zip",
                      "sumsUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.1.0/SHA256SUMS.txt",
                      "pageUrl":  "https://www.uretir.com/uretir-ai#uretir-studio",
@@ -162,8 +162,8 @@
                                     ],
                      "notes":  "Uretir Masaüstü Paketi v2.2.0 — uretir.com tek tık güncelleme, açık kaynak lisans uyumu ve hata bildirim sistemi.",
                      "zipName":  "UretirTeleprompter-v2.2.0-win.zip",
-                     "sizeBytes":  241317,
-                     "sha256":  "df02dd2564ceefcc058b7dc11cdb58a7558d291772f067531dac96028409fc5f",
+                     "sizeBytes":  241642,
+                     "sha256":  "f07b7ec6146f1bb8b4044524c15d132a961a89967cbf26ff9b6c0a2b16dcc9c9",
                      "downloadUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.1.0/UretirTeleprompter-v2.2.0-win.zip",
                      "sumsUrl":  "https://github.com/thezencirs/uretir-masaustu/releases/download/v2.1.0/SHA256SUMS.txt",
                      "pageUrl":  "https://www.uretir.com/uretir-ai#uretir-teleprompter"

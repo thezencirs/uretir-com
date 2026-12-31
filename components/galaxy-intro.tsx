@@ -277,7 +277,7 @@ export function GalaxyIntro() {
         setMode("fallback");
       }
       })();
-    }, 80);
+    }, small ? 220 : 100);
 
     return () => {
       cancelled = true;

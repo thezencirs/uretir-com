@@ -375,6 +375,70 @@ function detectSoftwareRenderer(renderer: WebGLRenderer): boolean {
   }
 }
 
+function planetCanvasTexture(data: GalaxyPlanet, index: number): CanvasTexture {
+  const w = 128;
+  const h = 64;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    const grad = ctx.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, data.colors[0]);
+    grad.addColorStop(0.5, data.colors[1]);
+    grad.addColorStop(1, data.colors[2]);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    const rand = mulberry32(9101 + index * 313);
+    if (data.kind === "gas" || data.kind === "violet") {
+      for (let b = 0; b < 11; b++) {
+        const y = (b / 11) * h;
+        ctx.fillStyle = b % 2 === 0 ? data.colors[1] : data.colors[2];
+        ctx.globalAlpha = 0.28 + rand() * 0.28;
+        ctx.fillRect(0, y, w, 3 + rand() * 5);
+      }
+    } else {
+      for (let p = 0; p < 24; p++) {
+        ctx.fillStyle = p % 3 === 0 ? data.colors[2] : data.colors[1];
+        ctx.globalAlpha = 0.35 + rand() * 0.4;
+        ctx.beginPath();
+        ctx.ellipse(rand() * w, rand() * h, 6 + rand() * 18, 3 + rand() * 9, rand() * Math.PI, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+    // Soft sun-side lighting gradient so planets retain 3D depth on software renderers
+    const shade = ctx.createRadialGradient(w * 0.35, h * 0.35, 4, w * 0.5, h * 0.5, w * 0.65);
+    shade.addColorStop(0, "rgba(255,255,245,0.28)");
+    shade.addColorStop(0.65, "rgba(0,0,0,0)");
+    shade.addColorStop(1, "rgba(2,4,14,0.62)");
+    ctx.fillStyle = shade;
+    ctx.fillRect(0, 0, w, h);
+  }
+  return new CanvasTexture(canvas);
+}
+
+function planetRingTexture(): CanvasTexture {
+  const size = 128;
+  const half = size / 2;
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    const g = ctx.createRadialGradient(half, half, half * 0.55, half, half, half);
+    g.addColorStop(0, "rgba(220,184,118,0)");
+    g.addColorStop(0.18, "rgba(220,184,118,0.72)");
+    g.addColorStop(0.54, "rgba(182,146,92,0.55)");
+    g.addColorStop(0.60, "rgba(20,16,12,0.08)");
+    g.addColorStop(0.68, "rgba(214,176,112,0.62)");
+    g.addColorStop(1, "rgba(158,126,82,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, size, size);
+  }
+  return new CanvasTexture(canvas);
+}
+
 export function createGalaxyScene(options: GalaxySceneOptions): GalaxyScene {
   const { canvas, planets, quality, reducedMotion, onFrame, onHover } = options;
   const renderer = new WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: "high-performance" });
@@ -396,16 +460,27 @@ export function createGalaxyScene(options: GalaxySceneOptions): GalaxyScene {
   galaxy.position.copy(galaxyCenter);
   scene.add(galaxy);
 
-  const starCount = isSoftware ? 4200 : (effQuality === "high" ? 26000 : 11000);
+  const starCount = isSoftware ? 3200 : (effQuality === "high" ? 26000 : 11000);
   const starGeometry = buildGalaxyGeometry(starCount);
-  const starMaterial = new ShaderMaterial({
-    uniforms: { uTime: { value: 0 }, uPixelRatio: { value: pixelRatio }, uScale: { value: 190 }, uAlpha: { value: effQuality === "high" ? 0.78 : 0.88 } },
-    vertexShader: STAR_VERT,
-    fragmentShader: STAR_FRAG,
+  const starShaderMat = isSoftware
+    ? null
+    : new ShaderMaterial({
+        uniforms: { uTime: { value: 0 }, uPixelRatio: { value: pixelRatio }, uScale: { value: 190 }, uAlpha: { value: effQuality === "high" ? 0.78 : 0.88 } },
+        vertexShader: STAR_VERT,
+        fragmentShader: STAR_FRAG,
+        transparent: true,
+        depthWrite: false,
+        blending: AdditiveBlending,
+        vertexColors: true,
+      });
+  const starMaterial = starShaderMat ?? new PointsMaterial({
+    size: 1.75,
+    sizeAttenuation: false,
+    vertexColors: true,
     transparent: true,
+    opacity: 0.88,
     depthWrite: false,
     blending: AdditiveBlending,
-    vertexColors: true,
   });
   galaxy.add(new Points(starGeometry, starMaterial));
 
@@ -485,12 +560,21 @@ export function createGalaxyScene(options: GalaxySceneOptions): GalaxyScene {
     hover: number;
     angle: number;
   };
-  const planetFragShader = buildPlanetFrag(isSoftware ? 2 : (effQuality === "high" ? 4 : 3));
+  const planetFragShader = isSoftware ? "" : buildPlanetFrag(effQuality === "high" ? 4 : 3);
   const planetSegW = isSoftware ? 24 : (effQuality === "high" ? 48 : 36);
   const planetSegH = isSoftware ? 16 : (effQuality === "high" ? 32 : 24);
-  const atmoSegW = isSoftware ? 18 : (effQuality === "high" ? 32 : 24);
+  const atmoSegW = isSoftware ? 16 : (effQuality === "high" ? 32 : 24);
   const atmoSegH = isSoftware ? 12 : (effQuality === "high" ? 24 : 18);
   const ringSeg = isSoftware ? 48 : (effQuality === "high" ? 96 : 72);
+
+  // Paylasilan birim geometriler (5 ayri kure yerine 1 paylasilan geometri -> sifir bellek/derleme israfi)
+  const sharedUnitSphere = new SphereGeometry(1, planetSegW, planetSegH);
+  const sharedUnitAtmo = new SphereGeometry(1.16, atmoSegW, atmoSegH);
+  const sharedUnitHit = new SphereGeometry(1.35, 12, 8);
+  const sharedHitMat = new MeshBasicMaterial({ visible: false });
+  const extraTextures: CanvasTexture[] = [];
+  const softRingTex = isSoftware ? planetRingTexture() : null;
+  if (softRingTex) extraTextures.push(softRingTex);
 
   const runtimes: PlanetRuntime[] = planets.map((data, index) => {
     const group = new Group();
@@ -505,24 +589,55 @@ export function createGalaxyScene(options: GalaxySceneOptions): GalaxyScene {
       uTime: { value: 0 },
       uLight: { value: lightPos },
     };
-    const body = new Mesh(new SphereGeometry(data.radius, planetSegW, planetSegH), new ShaderMaterial({ uniforms, vertexShader: PLANET_VERT, fragmentShader: planetFragShader }));
-    body.rotation.z = 0.25 + (index % 3) * 0.12;
-    group.add(body);
     const atmoUniforms = { uAtmo: uniforms.uAtmo, uHover: uniforms.uHover, uLight: uniforms.uLight };
-    const atmosphere = new Mesh(new SphereGeometry(data.radius * 1.16, atmoSegW, atmoSegH), new ShaderMaterial({
-      uniforms: atmoUniforms, vertexShader: ATMO_VERT, fragmentShader: ATMO_FRAG, side: BackSide, blending: AdditiveBlending, transparent: true, depthWrite: false,
-    }));
-    group.add(atmosphere);
+
+    let body: Mesh;
+    if (isSoftware) {
+      const tex = planetCanvasTexture(data, index);
+      extraTextures.push(tex);
+      body = new Mesh(sharedUnitSphere, new MeshBasicMaterial({ map: tex }));
+      body.scale.setScalar(data.radius);
+      body.rotation.z = 0.25 + (index % 3) * 0.12;
+      group.add(body);
+      const halo = new Sprite(new SpriteMaterial({
+        map: sunTexture,
+        color: new Color(data.atmosphere),
+        blending: AdditiveBlending,
+        transparent: true,
+        opacity: 0.42,
+        depthWrite: false,
+      }));
+      halo.scale.set(data.radius * 3.1, data.radius * 3.1, 1);
+      group.add(halo);
+    } else {
+      const bodyMat = new ShaderMaterial({ uniforms, vertexShader: PLANET_VERT, fragmentShader: planetFragShader });
+      bodyMat.customProgramCacheKey = () => `uretir-planet-${effQuality}`;
+      body = new Mesh(sharedUnitSphere, bodyMat);
+      body.scale.setScalar(data.radius);
+      body.rotation.z = 0.25 + (index % 3) * 0.12;
+      group.add(body);
+      const atmoMat = new ShaderMaterial({
+        uniforms: atmoUniforms, vertexShader: ATMO_VERT, fragmentShader: ATMO_FRAG, side: BackSide, blending: AdditiveBlending, transparent: true, depthWrite: false,
+      });
+      atmoMat.customProgramCacheKey = () => "uretir-atmo";
+      const atmosphere = new Mesh(sharedUnitAtmo, atmoMat);
+      atmosphere.scale.setScalar(data.radius);
+      group.add(atmosphere);
+    }
     if (data.ringed) {
       const inner = data.radius * 1.45, outer = data.radius * 2.45;
-      const ring = new Mesh(new RingGeometry(inner, outer, ringSeg, 1), new ShaderMaterial({
-        uniforms: { uInner: { value: inner }, uOuter: { value: outer } }, vertexShader: RING_VERT, fragmentShader: RING_FRAG, transparent: true, side: DoubleSide, depthWrite: false,
-      }));
+      const ringMat = isSoftware && softRingTex
+        ? new MeshBasicMaterial({ map: softRingTex, transparent: true, opacity: 0.85, side: DoubleSide, depthWrite: false })
+        : new ShaderMaterial({
+            uniforms: { uInner: { value: inner }, uOuter: { value: outer } }, vertexShader: RING_VERT, fragmentShader: RING_FRAG, transparent: true, side: DoubleSide, depthWrite: false,
+          });
+      const ring = new Mesh(isSoftware ? new PlaneGeometry(outer * 2, outer * 2, 1, 1) : new RingGeometry(inner, outer, ringSeg, 1), ringMat);
       ring.rotation.x = Math.PI / 2 - 0.42;
       ring.rotation.y = 0.18;
       group.add(ring);
     }
-    const hit = new Mesh(new SphereGeometry(data.radius * 1.35, 12, 8), new MeshBasicMaterial({ visible: false }));
+    const hit = new Mesh(sharedUnitHit, sharedHitMat);
+    hit.scale.setScalar(data.radius);
     hit.userData.id = data.id;
     group.add(hit);
     system.add(group);
@@ -553,7 +668,9 @@ export function createGalaxyScene(options: GalaxySceneOptions): GalaxyScene {
     renderer.setSize(width, height, false);
     camera.aspect = aspect;
     camera.updateProjectionMatrix();
-    starMaterial.uniforms.uScale.value = 190 * Math.min(1.25, Math.max(0.8, height / 760));
+    if (starShaderMat) {
+      starShaderMat.uniforms.uScale.value = 190 * Math.min(1.25, Math.max(0.8, height / 760));
+    }
   }
 
   const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
@@ -654,7 +771,9 @@ export function createGalaxyScene(options: GalaxySceneOptions): GalaxyScene {
     camera.position.copy(camPos);
     camera.lookAt(camLook);
 
-    starMaterial.uniforms.uTime.value = time;
+    if (starShaderMat) {
+      starShaderMat.uniforms.uTime.value = time;
+    }
     haze.rotation.z = time * 0.012;
     background.position.copy(camera.position);
 
@@ -748,6 +867,7 @@ export function createGalaxyScene(options: GalaxySceneOptions): GalaxyScene {
       });
       sunTexture.dispose();
       hazeTexture.dispose();
+      extraTextures.forEach((tex) => tex.dispose());
       renderer.dispose();
     },
   };

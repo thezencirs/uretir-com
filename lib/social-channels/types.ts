@@ -6,7 +6,8 @@ export type SocialChannelSlug =
   | "kariyer-ai"
   | "aile-ai"
   | "vergi-ai"
-  | "tarim-ai";
+  | "tarim-ai"
+  | "simulasyon-ai";
 
 export type OfficialInstitution = {
   name: string;

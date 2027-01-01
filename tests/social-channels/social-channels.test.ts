@@ -19,12 +19,12 @@ const FORBIDDEN_BRAND_PATTERNS = [
 ];
 
 describe("Üretir Sosyal Medya Formatlı Dikey AI Profilleri & Ajanları", () => {
-  it("8 temel günlük yaşam AI profilini benzersiz slug ve handle ile içerir", () => {
-    expect(SOCIAL_AI_CHANNELS).toHaveLength(8);
+  it("9 temel günlük yaşam ve mühendislik AI profilini benzersiz slug ve handle ile içerir", () => {
+    expect(SOCIAL_AI_CHANNELS).toHaveLength(9);
     const slugs = new Set(SOCIAL_AI_CHANNELS.map((c) => c.slug));
     const handles = new Set(SOCIAL_AI_CHANNELS.map((c) => c.handle));
-    expect(slugs.size).toBe(8);
-    expect(handles.size).toBe(8);
+    expect(slugs.size).toBe(9);
+    expect(handles.size).toBe(9);
     expect(slugs.has("hukuk-ai")).toBe(true);
     expect(slugs.has("saglik-ai")).toBe(true);
     expect(slugs.has("tuketici-ai")).toBe(true);
@@ -33,6 +33,7 @@ describe("Üretir Sosyal Medya Formatlı Dikey AI Profilleri & Ajanları", () =>
     expect(slugs.has("aile-ai")).toBe(true);
     expect(slugs.has("vergi-ai")).toBe(true);
     expect(slugs.has("tarim-ai")).toBe(true);
+    expect(slugs.has("simulasyon-ai")).toBe(true);
   });
 
   it("her profilde 3 dikey 4:5 kaydırmalı post ve her postta yasal uyarı kapanış slaytı vardır", () => {
@@ -98,6 +99,20 @@ describe("Üretir Sosyal Medya Formatlı Dikey AI Profilleri & Ajanları", () =>
     expect(tahlil.mandatoryDisclaimer).toContain("1219");
   });
 
+  it("SimülasyonAI ajanı deprem, çarpışma ve hidrolik pres sorularını doğru eşleştirir ve acil kolon uyarısını tetikler", () => {
+    const sim = getSocialChannelBySlug("simulasyon-ai")!;
+    const eqRes = runChannelResearchAgent(sim, "Depremde yumuşak kat bina neden 4 saniyede çöker?");
+    expect(eqRes.matchMode).toBe("playbook");
+    expect(eqRes.matchedPlaybookId).toBe("sim-soft-story-earthquake");
+    expect(eqRes.mandatoryDisclaimer).toContain("bilirkişi");
+
+    const pressRes = runChannelResearchAgent(sim, "1000 ton hidrolik pres betonu kaç MPa basınçta kırar?");
+    expect(pressRes.matchedPlaybookId).toBe("sim-hydraulic-press-materials");
+
+    const emergency = runChannelResearchAgent(sim, "Binamda kolon çatladı ve çatırdama sesi geliyor");
+    expect(emergency.emergencyAlert?.severity).toBe("critical");
+  });
+
   it("tüm kanallarda sıfır üçüncü parti AI/rakip marka adı kuralını sağlar", () => {
     const filesToCheck = [
       "lib/social-channels/types.ts",
@@ -106,6 +121,8 @@ describe("Üretir Sosyal Medya Formatlı Dikey AI Profilleri & Ajanları", () =>
       "lib/social-channels/data-tuketici-egitim.ts",
       "lib/social-channels/data-kariyer-aile.ts",
       "lib/social-channels/data-vergi-tarim.ts",
+      "lib/social-channels/data-simulasyon.ts",
+      "components/simulasyon-physics-lab.tsx",
       "components/social-channels/social-channel-profile.tsx",
       "components/social-channels/vertical-carousel-card.tsx",
       "components/social-channels/vertical-reel-player.tsx",

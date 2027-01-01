@@ -33,7 +33,8 @@ export const siteNavigation = [
     items: [
       { label: "UretirAI", href: "/uretir-ai" },
       { label: "Uretir Çeviri", href: "/ceviri" },
-      { label: "AI Profilleri (8)", href: "/kanallar" },
+      { label: "AI Profilleri (9)", href: "/kanallar" },
+      { label: "SimülasyonAI", href: "/simulasyon-ai" },
       { label: "HukukAI", href: "/hukuk-ai" },
       { label: "SağlıkAI", href: "/saglik-ai" },
       { label: "TüketiciAI", href: "/tuketici-ai" },

@@ -27,6 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: absoluteUrl("/"), lastModified: now, changeFrequency: "hourly", priority: 1.0 },
     { url: absoluteUrl("/uretir-ai"), lastModified: now, changeFrequency: "daily", priority: 0.99 },
+    { url: absoluteUrl("/grafik-ai"), lastModified: now, changeFrequency: "weekly", priority: 0.97 },
     { url: absoluteUrl("/ceviri"), lastModified: now, changeFrequency: "weekly", priority: 0.97 },
     { url: absoluteUrl("/spor-kocu"), lastModified: now, changeFrequency: "weekly", priority: 0.97 },
     { url: absoluteUrl("/profil"), lastModified: now, changeFrequency: "weekly", priority: 0.96 },

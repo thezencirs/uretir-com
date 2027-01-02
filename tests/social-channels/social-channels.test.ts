@@ -113,6 +113,14 @@ describe("Üretir Sosyal Medya Formatlı Dikey AI Profilleri & Ajanları", () =>
     expect(emergency.emergencyAlert?.severity).toBe("critical");
   });
 
+  it("AileAI ajanı aile hafızası ve sesli anı kasası sorularını doğru eşleştirir", () => {
+    const aile = getSocialChannelBySlug("aile-ai")!;
+    const memRes = runChannelResearchAgent(aile, "Dedemin gerçek sesini ve soy ağacımızı 100 yıl nasıl saklarız?");
+    expect(memRes.matchMode).toBe("playbook");
+    expect(memRes.matchedPlaybookId).toBe("aile-hafizasi-sesli-ani-kasasi");
+    expect(memRes.mandatoryDisclaimer).toContain("ALO 183");
+  });
+
   it("tüm kanallarda sıfır üçüncü parti AI/rakip marka adı kuralını sağlar", () => {
     const filesToCheck = [
       "lib/social-channels/types.ts",
@@ -123,6 +131,7 @@ describe("Üretir Sosyal Medya Formatlı Dikey AI Profilleri & Ajanları", () =>
       "lib/social-channels/data-vergi-tarim.ts",
       "lib/social-channels/data-simulasyon.ts",
       "components/simulasyon-physics-lab.tsx",
+      "components/aile-ani-studyo.tsx",
       "components/social-channels/social-channel-profile.tsx",
       "components/social-channels/vertical-carousel-card.tsx",
       "components/social-channels/vertical-reel-player.tsx",

@@ -396,7 +396,7 @@ export const KARIYER_AND_AILE_CHANNELS: SocialAiChannel[] = [
         shortChip: "ATS uyumlu CV",
         keywords: ["cv", "özgeçmiş", "ats", "dönüş almıyorum", "iş başvurusu", "linkedin", "portföy"],
         situationSummary:
-          "Birçok yetkin aday, süslü çok sütunlu şablonlar veya genel görev cümleleri yüzünden otomatik aday takip sistemlerinde (ATS) ilk saniyelerde elenmektedir.",
+          "Birçok yetkin aday, süslü çok sütunlu şablonlar veya genel görev cümleleri yüzünden otomatik aday takip sistemlerinde (ATS) ilk saniyelerde elenir.",
         rightsCheck:
           "Özgeçmişte dürüstlük ve ölçülebilir etki esastır; kişisel veri güvenliği için T.C. kimlik no veya tam açık ev adresi yazılmamalıdır.",
         legalOrOfficialBasis: [
@@ -504,7 +504,7 @@ export const KARIYER_AND_AILE_CHANNELS: SocialAiChannel[] = [
         shortChip: "İŞKUR işsizlik maaşı",
         keywords: ["işsizlik", "işkur", "600 gün", "120 gün", "çıkış kodu", "ödenek", "işsizlik maaşı"],
         situationSummary:
-          "İşten ayrılan birçok çalışan, SGK çıkış kodunu veya 30 günlük başvuru penceresini gözden kaçırdığı için işsizlik ödeneğinde hak kaybı yaşamaktadır.",
+          "İşten ayrılan birçok çalışan, SGK çıkış kodunu veya 30 günlük başvuru penceresini gözden kaçırdığı için işsizlik ödeneğinde hak kaybı yaşar.",
         rightsCheck:
           "4447 sayılı Kanun uyarınca kendi istek ve kusuru dışında işsiz kalan, son 120 gün hizmet akdine tabi ve son 3 yılda en az 600 gün primi bulunan sigortalılar İŞKUR üzerinden değerlendirilir.",
         legalOrOfficialBasis: [
@@ -637,9 +637,9 @@ export const KARIYER_AND_AILE_CHANNELS: SocialAiChannel[] = [
     slug: "aile-ai",
     name: "AileAI",
     handle: "@aile.ai",
-    category: "Dijital Aile Güvenliği, Bütçe & Ev Düzeni",
-    shortTagline: "Çocuk dijital güvenliği, ev bütçesi & afet hazırlığı",
-    bio: "Çocuklarda sağlıklı ekran sınırı ve güvenli internet, aile bütçesi düzeni, yaşlı/hasta yakını destek kapıları ve deprem/afet aile planı için dikey postlar, Reels ve aile rehber ajanı.",
+    category: "Özel Aile Müzesi, Dijital Güvenlik & Ev Düzeni",
+    shortTagline: "Her ailenin özel müzesi, ilk araba & yadigâr, bütçe & afet planı",
+    bio: "Sadece büyük ailelerin değil, her ailenin kendi özel müzesi olsun. Büyüklerin gerçek sesi, eski fotoğraflar, ilk aile arabası, dedenin aletleri ve eski ev hatıraları 100 yıllık çevrimdışı 3B aile müzesinde yaşar. Çocuk güvenliği, sade ev bütçesi ve deprem planı da tek yerde.",
     monogram: "AL",
     accent: "#f472b6",
     bgStart: "#26121e",
@@ -706,6 +706,8 @@ export const KARIYER_AND_AILE_CHANNELS: SocialAiChannel[] = [
       "Yaşlı veya hasta yakınım için evde bakım ve resmî sosyal destek yolları nelerdir?",
       "Ailemiz için eksiksiz deprem/afet acil çantası ve toplanma planı nasıl hazırlanır?",
       "Aile büyüklerimizi sahte arama, ses klonlama ve dolandırıcılık linklerinden nasıl koruruz?",
+      "Aile büyüklerimizin gerçek sesini, eski fotoğraflarını ve soy ağacımızı 100 yıl bozulmadan nasıl saklarız?",
+      "İlk arabamızı, dedemin aletlerini, eski evimizi ve aile yadigârlarını 100 yıllık 3B aile müzemizde nasıl saklarız?",
     ],
     carousels: [
       {
@@ -1202,7 +1204,7 @@ export const KARIYER_AND_AILE_CHANNELS: SocialAiChannel[] = [
         shortChip: "Aile dolandırıcılık kalkanı",
         keywords: ["aile büyüğü", "anne baba dolandırıcılık", "sahte polis", "sahte savcı", "ses klonlama", "aile parolası", "sms linki"],
         situationSummary:
-          "Sahte polis/savcı aramaları, 'kargonuz teslim edilemedi' SMS linkleri ve yapay zekâ destekli ses klonlama aramaları özellikle aile büyüklerini hedef almaktadır.",
+          "Sahte polis/savcı aramaları, 'kargonuz teslim edilemedi' SMS linkleri ve yapay zekâ destekli ses klonlama aramaları özellikle aile büyüklerini hedef alır.",
         rightsCheck:
           "Hiçbir polis, savcı, hâkim veya banka çalışanı telefonda sizden para, altın, IBAN transferi veya SMS şifresi istemez. Şüpheli durumda telefonu kapatıp doğrudan 112'yi arayın.",
         legalOrOfficialBasis: [
@@ -1232,6 +1234,60 @@ export const KARIYER_AND_AILE_CHANNELS: SocialAiChannel[] = [
         relatedPostId: "cocuk-dijital-guvenlik-ai",
         relatedReelId: "reel-cocukla-ai-3-adim",
       },
+      {
+        id: "aile-hafizasi-sesli-ani-kasasi",
+        title: "Her Ailenin Kendi Özel Müzesi: Gerçek Ses, İlk Araba ve Yadigârları 100 Yıl Saklama Rehberi",
+        shortChip: "Özel aile müzesi & yadigâr",
+        keywords: [
+          "aile hafızası",
+          "soy ağacı",
+          "sesli anı",
+          "dede",
+          "nine",
+          "aile kitabı",
+          "eski fotoğraf",
+          "anı müzesi",
+          "aile müzesi",
+          "özel müze",
+          "yadigâr",
+          "ilk araba",
+          "eski ev",
+          "alet",
+          "eşya",
+          "metaverse",
+          "aile kasası",
+        ],
+        situationSummary:
+          "Sadece büyük ailelerin değil, her ailenin kendi özel müzesi olabilir. Telefon değiştiğinde, hesap kapandığında ya da bir büyüğümüz aramızdan ayrıldığında en çok özlenen şey onların gerçek sesi, ilk aile arabasının hikâyesi, dedenin marangoz aletleri ve eski evin odaları olur. Bu hazineyi tek bir bulut uygulamasına hapsetmek yerine açık dosyalarda yerel olarak saklamak 100 yıl dayanır.",
+        rightsCheck:
+          "Aile büyüklerinin ses, fotoğraf ve yadigâr arşivini tutarken rızalarını alın; kişisel verileri ve sağlık/tapu notlarını internete açık klasörlerde değil kendi şifreli yerel diskinizde saklayın.",
+        legalOrOfficialBasis: [
+          "6698 sayılı KVKK: Aile bireylerinin kişisel ses ve görüntü kayıtlarını rıza ve mahremiyet içinde koruma ilkesi.",
+          "e-Devlet Alt-Üst Soy Bilgisi Sorgulama: Resmî nüfus kayıtlarına dayalı temel soy ağacı kaynağı.",
+        ],
+        safeSteps: [
+          "Bir akşam çay eşliğinde 10 dakika ayırıp büyüklerinize çocukluk kokuları, ilk aile arabası ve eski evin odalarıyla ilgili 3 sıcak soru sorun.",
+          "Ses kayıtlarını sıkıştırılmış sohbet mesajları yerine kayıpsız WAV dosyası olarak tarih ve kişi adıyla kaydedin.",
+          "İlk arabanın fotoğrafını, dedenin el aletlerini veya eski mektupları yıl ve kısa hikâyesiyle aynı yadigâr klasörüne ekleyin.",
+          "Arşivi en az iki ayrı yerde (bilgisayar diski + harici USB disk) açık HTML 3B aile müzesiyle birlikte yedekleyin. Böylece ileride gezilebilir 3B/VR aile evine geçişte hiçbir kayıt boşa gitmez.",
+        ],
+        commonMistakes: [
+          "Tüm aile fotoğraflarını, yadigâr kayıtlarını ve sesleri yalnızca tek bir telefon hafızasında yedeksiz bırakmak.",
+          "'Nasıl olsa sonra sorarım' diyerek büyüklerle sesli sohbeti yıllarca ertelemek.",
+          "Özel aile anılarını herkesin görebileceği sosyal medya hesaplarına izinsiz yüklemek.",
+        ],
+        expertPrepChecklist: [
+          "e-Devlet alt-üst soy belgesi çıktısı",
+          "Aile büyükleriyle sorulacak 5–10 sıcak anı sorusu",
+          "İlk araba, eski ev ve yadigâr eşyaların net fotoğrafları",
+          "Harici USB yedek disk (3-2-1 yedek kuralı)",
+        ],
+        draftTemplateTitle: "Özel Aile Müzesi İlk 10 Dakikalık Sesli Anı & Yadigâr Kartı",
+        draftTemplateBody:
+          "AİLE MÜZESİ KAYIT KARTI\n\n- Konuşan Büyüğümüz: [AD SOYAD · YAKINLIK]\n- Kayıt Tarihi & Şehir: [TARİH · ŞEHİR]\n- Yadigâr / İlk Araba Notu: [Örn. İlk Arabamız: 1986 Sedan · Dedenin marangoz rendesi]\n- Soru 1: Çocukluğunuzda gözünüzü kapatınca burnunuza gelen ilk koku hangisi?\n- Soru 2: İlk aile arabamızı ya da eski evimizi bir kelimeyle nasıl anlatırsınız?\n- Soru 3: 50 yıl sonra bu sesi dinleyecek torunlarınıza tek cümle ne bırakmak istersiniz?\n\nNot: Kaydı telefon yerine yerel diske .wav olarak saklayın ve ikinci bir diske yedekleyin.",
+        relatedPostId: "cocuk-ekran-suresi-sozlesme",
+        relatedReelId: "reel-yasli-bakim-destek",
+      },
     ],
     relatedExistingTools: [
       {
@@ -1251,11 +1307,23 @@ export const KARIYER_AND_AILE_CHANNELS: SocialAiChannel[] = [
       },
     ],
     seo: {
-      title: "AileAI — Çocuk Dijital Güvenliği, Ev Bütçesi ve Afet Planı Ajanı",
+      title: "AileAI · Her Ailenin Kendi Özel Müzesi, Dijital Güvenlik ve Afet Planı",
       description:
-        "Çocuklarda ekran süresi, dijital güvenlik, ev bütçesi, yaşlı bakım destek kapıları ve deprem aile planı için dikey 4:5 postlar, 9:16 Reels ve ön araştırma ajanı.",
-      keywords: ["aile ai", "çocuk ekran süresi", "dijital güvenlik", "ev bütçesi", "deprem aile planı"],
+        "Sadece büyük ailelerin değil, her ailenin kendi özel 3B aile müzesi: gerçek ses kayıtları, ilk araba ve dede yadigârları, soy ağacı, çocuk güvenliği, ev bütçesi ve deprem aile planı.",
+      keywords: [
+        "aile ai",
+        "özel aile müzesi",
+        "aile hafıza kasası",
+        "yadigâr vitrini",
+        "ilk araba hatırası",
+        "soy ağacı",
+        "sesli anı kaydı",
+        "çocuk ekran süresi",
+        "dijital güvenlik",
+        "ev bütçesi",
+        "deprem aile planı",
+      ],
     },
-    updatedAt: "2026-12-21",
+    updatedAt: "2027-01-02",
   },
 ];
